@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lincoln Dads: emails</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF;color:#141B2D;font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.5}
+a{color:#1F4E9C}a:hover{color:#133266}
+h1,h2,h3{font-family:'Bricolage Grotesque',Inter,sans-serif;letter-spacing:-0.01em;margin:0;line-height:1.15}
+p{margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px;box-sizing:border-box}
+.nav{background:#FFFFFF;border-bottom:1px solid #E2E7EF}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;min-height:72px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#141B2D;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:20px}
+.brand:hover{color:#141B2D}
+.navlinks{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.navlink{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:8px;text-decoration:none;color:#141B2D;font-weight:500}
+.navlink:hover{background:#F0F4FA;color:#141B2D}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;font:600 15px Inter,sans-serif;text-decoration:none;cursor:pointer;border:1px solid transparent;box-sizing:border-box}
+.btn-primary{background:#1F4E9C;color:#FFFFFF}.btn-primary:hover{background:#173D7A;color:#FFFFFF}
+.btn-secondary{background:#FFFFFF;color:#141B2D;border-color:#C9D2DF}.btn-secondary:hover{background:#F0F4FA;color:#141B2D}
+.btn-danger{background:#A33A2A;color:#FFFFFF}.btn-danger:hover{background:#86301F;color:#FFFFFF}
+.btn-ghost-danger{background:#FFFFFF;color:#A33A2A;border-color:#E3B9B1}.btn-ghost-danger:hover{background:#FBEFEC;color:#86301F}
+.btn-sm{min-height:44px;padding:0 12px;font-size:14px}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.card{background:#FFFFFF;border:1px solid #E2E7EF;border-radius:16px;box-sizing:border-box}
+.label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.input{box-sizing:border-box;width:100%;min-height:48px;padding:10px 14px;border:1px solid #AFBACB;border-radius:10px;font:16px Inter,sans-serif;color:#141B2D;background:#FFFFFF}
+.input:focus{outline:3px solid #9DB9E6;border-color:#1F4E9C}
+.input[disabled]{background:#F5F7FB;color:#566174}
+textarea.input{min-height:96px;resize:vertical}
+.combo{display:flex;align-items:stretch;width:100%}
+.combo .input{border-top-right-radius:0;border-bottom-right-radius:0;border-right:0;flex:1 1 auto;min-width:0;width:auto}
+.combo .btn{border-top-left-radius:0;border-bottom-left-radius:0;flex:none}
+.sr{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.err{color:#A33A2A;font-size:14px;margin-top:6px}
+.muted{color:#566174}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:600}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#566174}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #C9D2DF;background:#FFFFFF;font:600 14px Inter,sans-serif;color:#141B2D;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.pg{min-width:44px;min-height:44px;border-radius:10px;border:1px solid #C9D2DF;background:#FFFFFF;font:600 15px Inter,sans-serif;color:#141B2D;cursor:pointer}
+.mrow{display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:16px 20px;border-top:1px solid #EBEEF3;text-decoration:none;color:#141B2D}
+.mrow:hover{background:#F7F9FC;color:#141B2D}
+.stat{padding:18px 20px;display:flex;flex-direction:column;gap:2px}
+.stat strong{font-family:'Bricolage Grotesque',sans-serif;font-size:34px;line-height:1}
+.person{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;border-top:1px solid #EBEEF3}
+.avatar{width:36px;height:36px;border-radius:999px;background:#E7EEFA;color:#1F4E9C;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex:none}
+.switch{position:relative;width:52px;height:30px;border-radius:999px;border:0;cursor:pointer;flex:none;padding:0}
+.switch span{position:absolute;top:3px;width:24px;height:24px;border-radius:999px;background:#FFFFFF;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.email{border:1px solid #E2E7EF;border-radius:12px;overflow:hidden;background:#FFFFFF}
+.email-head{padding:12px 16px;background:#F7F9FC;border-bottom:1px solid #EBEEF3;font-size:13px;display:flex;flex-direction:column;gap:2px}
+.subnav{display:flex;gap:4px;flex-wrap:wrap}
+.subnav a,.subnav button{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 14px;text-decoration:none;color:#3F4A5A;font:600 16px Inter,sans-serif;background:none;border:0;border-bottom:3px solid transparent;cursor:pointer}
+.subnav a:hover,.subnav button:hover{color:#141B2D}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th{text-align:left;font-size:13px;font-weight:600;color:#566174;padding:12px 16px;border-bottom:1px solid #EBEEF3;white-space:nowrap}
+.tbl td{padding:14px 16px;border-bottom:1px solid #EBEEF3;vertical-align:middle}
+.line{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid #EBEEF3}
+.app{display:flex;align-items:center;gap:16px;width:100%;text-align:left;padding:18px 20px;border:0;border-top:1px solid #EBEEF3;background:#FFFFFF;font:inherit;color:#141B2D;cursor:pointer;box-sizing:border-box}
+.app:first-child{border-top:0}
+.app:hover{background:#F7F9FC}
+.linkbtn{background:none;border:0;padding:0;font:600 14px Inter,sans-serif;color:#1F4E9C;cursor:pointer;min-height:44px;text-align:left}
+@media (max-width: 640px){.wrap{padding-left:16px !important;padding-right:16px !important}h1{font-size:34px !important}h2{font-size:24px !important}.nav-inner{padding-top:8px;padding-bottom:8px}.navlink{padding:0 10px}}
+</style>
+</helmet>
+<div style="width: 720px; box-sizing: border-box; padding: 32px 24px 48px; display: flex; flex-direction: column; gap: 14px; margin: 0 auto">
+  <div style="display: flex; flex-direction: column; gap: 4px">
+    <p class="eyebrow">Email</p>
+    <h1 style="font-size: 28px; font-weight: 800">{{ name }}</h1>
+    <p class="muted" style="font-size: 14px">{{ trigger }}</p>
+  </div>
+
+  <div class="email">
+    <div class="email-head">
+      <span><strong>From:</strong> Lincoln Dads &lt;meetups@lincolndads.com&gt;</span>
+      <span><strong>To:</strong> {{ to }}</span>
+      <span><strong>Subject:</strong> {{ subject }}</span>
+    </div>
+    <div style="padding: 28px; display: flex; flex-direction: column; gap: 16px; font-size: 15px">
+
+      <sc-if value="{{ isSignin }}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; flex-direction: column; gap: 16px">
+          <p style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 800">Finish signing in</p>
+          <p>Someone asked to sign in to Lincoln Dads with this email address. Use the button to open the sign-in page, then confirm there.</p>
+          <a class="btn btn-primary" href="SignIn.dc.html" style="align-self: flex-start">Finish signing in</a>
+          <p class="muted" style="font-size: 14px">The button opens a page where you finish signing in. Opening the email or the page doesn’t sign you in; you confirm with the button on that page. The link works once and expires in 15 minutes.</p>
+          <p class="muted" style="font-size: 14px">If you did not ask to sign in, ignore this email. Nothing will happen and no one gets into your account.</p>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isSubscribe }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 16px">
+          <p style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 800">One more step to subscribe</p>
+          <p>You asked to get meetup invitations from <strong>Drinking Lincoln Dads</strong> in Denver, Colorado. Your subscription starts once you confirm it.</p>
+          <a class="btn btn-primary" href="SignIn.dc.html" style="align-self: flex-start">Confirm subscription</a>
+          <p class="muted" style="font-size: 14px">The button opens a page where you confirm your subscription. Confirming also signs you in on that device. The link works once and expires in 15 minutes.</p>
+          <p class="muted" style="font-size: 14px">If this wasn’t you, ignore this email. You won’t be subscribed and you won’t hear from us again.</p>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isChange }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 16px">
+          <p style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 800">Verify your new email address</p>
+          <p>Alex, you asked to change the email on your Lincoln Dads account from <strong>alex@example.com</strong> to this address.</p>
+          <a class="btn btn-primary" href="Landing.dc.html" style="align-self: flex-start">Verify new email address</a>
+          <p class="muted" style="font-size: 14px">The button opens a page where you confirm the change. Until you confirm there, you keep signing in with alex@example.com. Your subscriptions, RSVPs and roles stay with you either way. The link works once.</p>
+          <p class="muted" style="font-size: 14px">If you didn’t ask for this, ignore this email. Your account stays as it is.</p>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isInvitation }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 16px">
+          <p style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800">You’re invited</p>
+          <p><strong>January DLD</strong><br>Origins Sports Bar and Grill · 266 S Downing St Unit B, Denver, CO 80209<br>Thursday, January 28, 2027 · 8:00 PM MST</p>
+          <p class="muted">Fourth Thursday, back at Origins. Enter on the alley side. I’ll be there around 9. New dads always welcome.</p>
+          <a class="btn btn-primary" href="Meetup.dc.html" style="align-self: flex-start">View the meetup and RSVP</a>
+          <p class="muted" style="font-size: 12px; border-top: 1px solid #EBEEF3; padding-top: 10px">You get this because you subscribed to Drinking Lincoln Dads. <a href="Landing.dc.html">Unsubscribe from this chapter</a>, which opens a page where you confirm.</p>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isUpdate }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 16px">
+          <p style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800">November DLD has changed</p>
+          <div style="padding: 14px 16px; border-radius: 12px; background: #F5F7FB">
+            <p class="eyebrow" style="margin-bottom: 4px">What changed</p>
+            <p>Start time: <span style="text-decoration: line-through" class="muted">8:00 PM</span> now <strong>7:30 PM</strong></p>
+          </div>
+          <p><strong>November DLD</strong><br>Joe Wily’s · 1310 S Broadway, Denver, CO 80210<br>Thursday, November 19, 2026 · 7:30 PM MST</p>
+          <p class="muted">Your RSVP is kept. You can change it on the meetup page until it starts.</p>
+          <a class="btn btn-primary" href="Meetup.dc.html" style="align-self: flex-start">View the meetup and RSVP</a>
+          <p class="muted" style="font-size: 12px; border-top: 1px solid #EBEEF3; padding-top: 10px">{{ noticeFooter }} <sc-if value="{{ canUnsubscribe }}" hint-placeholder-val="{{ true }}"><a href="Landing.dc.html">Unsubscribe from this chapter</a>. Unsubscribing won’t stop notices about meetups you RSVPed to.</sc-if></p>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isCancel }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 16px">
+          <p style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800">Trunk-or-treat meetup is canceled</p>
+          <p><strong>Trunk-or-treat meetup</strong><br>Washington Park south lot · E Louisiana Ave and S Franklin St, Denver, CO 80209<br>Saturday, October 31, 2026 · 5:30 PM MDT</p>
+          <sc-if value="{{ withText }}" hint-placeholder-val="{{ true }}">
+            <div style="padding: 14px 16px; border-radius: 12px; background: #F5F7FB">
+              <p class="eyebrow" style="margin-bottom: 4px">Reason from the organizer</p>
+              <p>“The park closed the lot for a school event.”</p>
+            </div>
+          </sc-if>
+          <p class="muted">RSVPs are closed. If plans come together again, the organizer will post a new meetup with its own link.</p>
+          <a class="btn btn-secondary" href="Meetup.dc.html" style="align-self: flex-start">See the canceled meetup</a>
+          <p class="muted" style="font-size: 12px; border-top: 1px solid #EBEEF3; padding-top: 10px">{{ noticeFooter }} <sc-if value="{{ canUnsubscribe }}" hint-placeholder-val="{{ true }}"><a href="Landing.dc.html">Unsubscribe from this chapter</a>. Unsubscribing won’t stop notices about meetups you RSVPed to.</sc-if></p>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isApproved }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 16px">
+          <p style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 800">Your chapter request was approved</p>
+          <p>Alex, your request to start a chapter in <strong>Colorado Springs, Colorado</strong> was approved. We created a private draft and made you its leader. Only you and administrators can see it until you publish.</p>
+          <sc-if value="{{ withText }}" hint-placeholder-val="{{ true }}">
+            <div style="padding: 14px 16px; border-radius: 12px; background: #F5F7FB">
+              <p class="eyebrow" style="margin-bottom: 4px">Note from the administrator</p>
+              <p>Welcome. Pick a name that says who you are, and post a first meetup soon.</p>
+            </div>
+          </sc-if>
+          <p>Next, name the chapter, choose its time zone and publish when you’re ready.</p>
+          <a class="btn btn-primary" href="SignIn.dc.html" style="align-self: flex-start">Set up your chapter</a>
+          <p class="muted" style="font-size: 14px">The button opens a page where you finish signing in, and then takes you to your chapter setup. The link works once and expires in 15 minutes. If it has expired, sign in with this email address at lincolndads.com and open the leader dashboard.</p>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isDeclined }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 16px">
+          <p style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 800">About your chapter request</p>
+          <p>Sam, thanks for offering to start a chapter in <strong>Boulder, Colorado</strong>. We aren’t able to approve it right now, so no chapter was created.</p>
+          <sc-if value="{{ withText }}" hint-placeholder-val="{{ true }}">
+            <div style="padding: 14px 16px; border-radius: 12px; background: #F5F7FB">
+              <p class="eyebrow" style="margin-bottom: 4px">Note from the administrator</p>
+              <p>Denver’s chapter is within 25 miles and has room. Come to the next DLD and we can revisit a Boulder chapter in the spring.</p>
+            </div>
+          </sc-if>
+          <a class="btn btn-secondary" href="Main.dc.html" style="align-self: flex-start">Find a chapter near you</a>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isTakeoverApproved }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 16px">
+          <p style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 800">You now lead Park Hill Dads</p>
+          <p>Jordan, your request to lead <strong>Park Hill Dads</strong> in Denver was approved. The chapter keeps its page, its 17 subscribers and its meetup history. You can manage its meetups and see its RSVP lists.</p>
+          <sc-if value="{{ withText }}" hint-placeholder-val="{{ true }}">
+            <div style="padding: 14px 16px; border-radius: 12px; background: #F5F7FB">
+              <p class="eyebrow" style="margin-bottom: 4px">Note from the administrator</p>
+              <p>The Saturday coffee on Nov 21 is already on the calendar. Say hello to the dads who RSVPed.</p>
+            </div>
+          </sc-if>
+          <a class="btn btn-primary" href="SignIn.dc.html" style="align-self: flex-start">Open your leader dashboard</a>
+          <p class="muted" style="font-size: 14px">The button opens a page where you finish signing in, and then takes you to the dashboard. The link works once and expires in 15 minutes. If it has expired, sign in with this email address at lincolndads.com.</p>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isTakeoverDeclined }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 16px">
+          <p style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 800">About your request to lead Park Hill Dads</p>
+          <p>Jordan, thanks for offering to lead <strong>Park Hill Dads</strong>. We didn’t approve this request.</p>
+          <sc-if value="{{ withText }}" hint-placeholder-val="{{ true }}">
+            <div style="padding: 14px 16px; border-radius: 12px; background: #F5F7FB">
+              <p class="eyebrow" style="margin-bottom: 4px">Note from the administrator</p>
+              <p>Another dad was approved as the leader a few minutes before we got to yours. Please keep coming to the Saturday coffees and help them out.</p>
+            </div>
+          </sc-if>
+          <a class="btn btn-secondary" href="Chapter.dc.html" style="align-self: flex-start">Go to the Park Hill Dads page</a>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["sign-in-link","subscription-confirmation","email-change","invitation","update","cancellation","application-approved","application-declined","takeover-approved","takeover-declined"],"default":"sign-in-link"},"recipient":{"editor":"enum","options":["subscriber-rsvped","subscriber-invited","rsvp-only"],"default":"subscriber-invited"},"withText":{"editor":"boolean","default":true},"$preview":{"width":720,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var st = this.props.state ?? 'sign-in-link';
+    var rec = this.props.recipient ?? 'subscriber-invited';
+    var withText = this.props.withText ?? true;
+    var M = {
+      'sign-in-link': { name: 'Sign-in link', trigger: 'Sent when someone enters their email to sign in, or to RSVP.', to: 'alex@example.com', subject: 'Your Lincoln Dads sign-in link' },
+      'subscription-confirmation': { name: 'Subscription confirmation', trigger: 'Sent when someone subscribes to a chapter. It is a sign-in link that also carries the subscribe choice.', to: 'alex@example.com', subject: 'Confirm your subscription to Drinking Lincoln Dads' },
+      'email-change': { name: 'Email change verification', trigger: 'Sent to the new address when a member changes their email.', to: 'alex.martinez@example.com', subject: 'Verify your new email address for Lincoln Dads' },
+      'invitation': { name: 'Meetup invitation', trigger: 'Sent once per meetup to active subscribers, when the leader publishes with email on or sends it later.', to: 'ben@example.com', subject: 'Drinking Lincoln Dads: January DLD, Thu Jan 28 at 8:00 PM' },
+      'update': { name: 'Meetup update', trigger: 'Sent when a leader or administrator changes a published meetup’s date, time or venue. Choose who is receiving it with the recipient setting.', to: 'ben@example.com', subject: 'Drinking Lincoln Dads: November DLD moved to Thu Nov 19 at 7:30 PM' },
+      'cancellation': { name: 'Meetup cancellation', trigger: 'Sent when a leader or administrator cancels a meetup. The reason is optional. Choose who is receiving it with the recipient setting.', to: 'ben@example.com', subject: 'Canceled: Trunk-or-treat meetup, Sat Oct 31' },
+      'application-approved': { name: 'New chapter application approved', trigger: 'Sent to the applicant when an administrator approves a new chapter request. The note is optional.', to: 'alex@example.com', subject: 'Your Lincoln Dads chapter request was approved' },
+      'application-declined': { name: 'New chapter application declined', trigger: 'Sent to the applicant when an administrator declines a new chapter request. The note is optional.', to: 'sam@example.com', subject: 'About your Lincoln Dads chapter request' },
+      'takeover-approved': { name: 'Takeover application approved', trigger: 'Sent when an administrator approves someone to lead a chapter that has no leader. The note is optional.', to: 'jordan@example.com', subject: 'You now lead Park Hill Dads' },
+      'takeover-declined': { name: 'Takeover application declined', trigger: 'Sent when an administrator declines a request to lead a chapter. The note is optional.', to: 'jordan@example.com', subject: 'About your request to lead Park Hill Dads' }
+    };
+    var m = M[st] || M['sign-in-link'];
+    var footers = {
+      'subscriber-rsvped': ['You’re getting this because you RSVPed to this meetup. You’re also subscribed to Drinking Lincoln Dads.', true],
+      'subscriber-invited': ['You’re getting this because you were sent the invitation to this meetup and you’re still subscribed to Drinking Lincoln Dads.', true],
+      'rsvp-only': ['You’re getting this because you RSVPed to this meetup. You’re not subscribed to this chapter, so there is nothing to unsubscribe from.', false]
+    };
+    var f = footers[rec] || footers['subscriber-invited'];
+    return {
+      name: m.name, trigger: m.trigger, to: m.to, subject: m.subject,
+      isSignin: st === 'sign-in-link', isSubscribe: st === 'subscription-confirmation', isChange: st === 'email-change', isInvitation: st === 'invitation',
+      isUpdate: st === 'update', isCancel: st === 'cancellation', isApproved: st === 'application-approved', isDeclined: st === 'application-declined',
+      isTakeoverApproved: st === 'takeover-approved', isTakeoverDeclined: st === 'takeover-declined',
+      withText: withText,
+      noticeFooter: f[0],
+      canUnsubscribe: f[1],
+      takeoverReason: withText ? '' : ' this time'
+    };
+  }
+}
+</script>
+</body>
+</html>

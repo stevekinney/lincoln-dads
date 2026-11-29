@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lincoln Dads: leader meetup history</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF;color:#141B2D;font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.5}
+a{color:#1F4E9C}a:hover{color:#133266}
+h1,h2,h3{font-family:'Bricolage Grotesque',Inter,sans-serif;letter-spacing:-0.01em;margin:0;line-height:1.15}
+p{margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px;box-sizing:border-box}
+.nav{background:#FFFFFF;border-bottom:1px solid #E2E7EF}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;min-height:72px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#141B2D;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:20px}
+.brand:hover{color:#141B2D}
+.navlinks{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.navlink{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:8px;text-decoration:none;color:#141B2D;font-weight:500}
+.navlink:hover{background:#F0F4FA;color:#141B2D}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;font:600 15px Inter,sans-serif;text-decoration:none;cursor:pointer;border:1px solid transparent;box-sizing:border-box}
+.btn-primary{background:#1F4E9C;color:#FFFFFF}.btn-primary:hover{background:#173D7A;color:#FFFFFF}
+.btn-secondary{background:#FFFFFF;color:#141B2D;border-color:#C9D2DF}.btn-secondary:hover{background:#F0F4FA;color:#141B2D}
+.btn-danger{background:#A33A2A;color:#FFFFFF}.btn-danger:hover{background:#86301F;color:#FFFFFF}
+.btn-ghost-danger{background:#FFFFFF;color:#A33A2A;border-color:#E3B9B1}.btn-ghost-danger:hover{background:#FBEFEC;color:#86301F}
+.btn-sm{min-height:44px;padding:0 12px;font-size:14px}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.card{background:#FFFFFF;border:1px solid #E2E7EF;border-radius:16px;box-sizing:border-box}
+.label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.input{box-sizing:border-box;width:100%;min-height:48px;padding:10px 14px;border:1px solid #AFBACB;border-radius:10px;font:16px Inter,sans-serif;color:#141B2D;background:#FFFFFF}
+.input:focus{outline:3px solid #9DB9E6;border-color:#1F4E9C}
+.input[disabled]{background:#F5F7FB;color:#566174}
+textarea.input{min-height:96px;resize:vertical}
+.combo{display:flex;align-items:stretch;width:100%}
+.combo .input{border-top-right-radius:0;border-bottom-right-radius:0;border-right:0;flex:1 1 auto;min-width:0;width:auto}
+.combo .btn{border-top-left-radius:0;border-bottom-left-radius:0;flex:none}
+.sr{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.err{color:#A33A2A;font-size:14px;margin-top:6px}
+.muted{color:#566174}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:600}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#566174}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #C9D2DF;background:#FFFFFF;font:600 14px Inter,sans-serif;color:#141B2D;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.pg{min-width:44px;min-height:44px;border-radius:10px;border:1px solid #C9D2DF;background:#FFFFFF;font:600 15px Inter,sans-serif;color:#141B2D;cursor:pointer}
+.mrow{display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:16px 20px;border-top:1px solid #EBEEF3;text-decoration:none;color:#141B2D}
+.mrow:hover{background:#F7F9FC;color:#141B2D}
+.stat{padding:18px 20px;display:flex;flex-direction:column;gap:2px}
+.stat strong{font-family:'Bricolage Grotesque',sans-serif;font-size:34px;line-height:1}
+.person{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;border-top:1px solid #EBEEF3}
+.avatar{width:36px;height:36px;border-radius:999px;background:#E7EEFA;color:#1F4E9C;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex:none}
+.switch{position:relative;width:52px;height:30px;border-radius:999px;border:0;cursor:pointer;flex:none;padding:0}
+.switch span{position:absolute;top:3px;width:24px;height:24px;border-radius:999px;background:#FFFFFF;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.email{border:1px solid #E2E7EF;border-radius:12px;overflow:hidden;background:#FFFFFF}
+.email-head{padding:12px 16px;background:#F7F9FC;border-bottom:1px solid #EBEEF3;font-size:13px;display:flex;flex-direction:column;gap:2px}
+.subnav{display:flex;gap:4px;flex-wrap:wrap}
+.subnav a,.subnav button{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 14px;text-decoration:none;color:#3F4A5A;font:600 16px Inter,sans-serif;background:none;border:0;border-bottom:3px solid transparent;cursor:pointer}
+.subnav a:hover,.subnav button:hover{color:#141B2D}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th{text-align:left;font-size:13px;font-weight:600;color:#566174;padding:12px 16px;border-bottom:1px solid #EBEEF3;white-space:nowrap}
+.tbl td{padding:14px 16px;border-bottom:1px solid #EBEEF3;vertical-align:middle}
+.line{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid #EBEEF3}
+.app{display:flex;align-items:center;gap:16px;width:100%;text-align:left;padding:18px 20px;border:0;border-top:1px solid #EBEEF3;background:#FFFFFF;font:inherit;color:#141B2D;cursor:pointer;box-sizing:border-box}
+.app:first-child{border-top:0}
+.app:hover{background:#F7F9FC}
+.linkbtn{background:none;border:0;padding:0;font:600 14px Inter,sans-serif;color:#1F4E9C;cursor:pointer;min-height:44px;text-align:left}
+@media (max-width: 640px){.wrap{padding-left:16px !important;padding-right:16px !important}h1{font-size:34px !important}h2{font-size:24px !important}.nav-inner{padding-top:8px;padding-bottom:8px}.navlink{padding:0 10px}}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-direction: column">
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="Main.dc.html">
+        Lincoln Dads
+      </a>
+      <nav class="navlinks" aria-label="Main">
+        <a class="navlink" href="Main.dc.html">Find a chapter</a>
+        <a class="navlink" href="LeaderDashboard.dc.html" aria-current="page" style="background: #F0F4FA">Leader dashboard</a>
+        <a class="navlink" href="Profile.dc.html">Alex M.</a>
+      </nav>
+    </div>
+  </header>
+
+  <main style="flex: 1">
+    <section class="wrap" style="max-width: 820px; padding-top: 40px; padding-bottom: 72px; display: flex; flex-direction: column; gap: 24px">
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <a href="LeaderDashboard.dc.html" style="font-size: 14px; font-weight: 600; text-decoration: none">← {{ chapterName }} dashboard</a>
+        <h1 style="font-size: 40px; font-weight: 800">Past and canceled meetups</h1>
+        <p class="muted">{{ chapterName }}. Newest first. Open a meetup to see who responded.</p>
+      </div>
+
+      <sc-if value="{{ hasAny }}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; flex-direction: column; gap: 24px">
+          <div class="tabs" role="group" aria-label="Which meetups">
+            <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3">
+              <button class="tab" type="button" onClick="{{ t.pick }}" aria-pressed="{{ t.pressed }}" style="{{ t.style }}">{{ t.label }} <span class="badge" style="{{ t.badgeStyle }}">{{ t.count }}</span></button>
+            </sc-for>
+          </div>
+
+          <div class="card" style="overflow: hidden">
+            <sc-for list="{{ rows }}" as="r" hint-placeholder-count="10">
+              <a class="mrow" href="MeetupManage.dc.html" style="{{ r.rowStyle }}">
+                <p style="flex: none; width: 108px; font-size: 14px; font-weight: 600; color: #3F4A5A; font-variant-numeric: tabular-nums">{{ r.date }}</p>
+                <div style="flex: 1 1 220px; min-width: 0">
+                  <p style="font-weight: 600">{{ r.title }}</p>
+                  <p class="muted" style="font-size: 14px">{{ r.sub }}</p>
+                </div>
+                <span class="badge" style="{{ r.badgeStyle }}">{{ r.badge }}</span>
+                <p style="font-size: 14px; min-width: 72px; text-align: right">{{ r.counts }}</p>
+              </a>
+            </sc-for>
+          </div>
+
+          <nav aria-label="Pages" style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between">
+            <p class="muted" style="font-size: 14px">Showing {{ rangeText }}</p>
+            <sc-if value="{{ hasPages }}" hint-placeholder-val="{{ true }}">
+              <div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center">
+                <button class="btn btn-secondary" type="button" onClick="{{ prev }}" disabled="{{ atFirst }}">Newer</button>
+                <sc-for list="{{ pages }}" as="g" hint-placeholder-count="3">
+                  <button class="pg" type="button" onClick="{{ g.go }}" aria-current="{{ g.current }}" aria-label="Page {{ g.n }}" style="{{ g.style }}">{{ g.n }}</button>
+                </sc-for>
+                <button class="btn btn-secondary" type="button" onClick="{{ next }}" disabled="{{ atLast }}">Older</button>
+              </div>
+            </sc-if>
+          </nav>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
+        <div class="card" style="padding: 32px 24px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start">
+          <h2 style="font-size: 22px">Nothing here yet</h2>
+          <p class="muted">Meetups move here after they happen or when they are canceled. {{ chapterName }} has none of either, so for now everything lives on your dashboard.</p>
+          <a class="btn btn-secondary" href="LeaderDashboard.dc.html">Back to the dashboard</a>
+        </div>
+      </sc-if>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["list","empty"],"default":"list"},"$preview":{"width":1280,"height":1200}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {};
+  }
+  cur() {
+    var p = this.props.state ?? 'list';
+    if (this.state.__p === p) return this.state;
+    return { __p: p, tab: 'all', page: 0 };
+  }
+  put(patch) { this.setState(Object.assign({}, this.cur(), patch)); }
+  renderVals() {
+    var self = this;
+    var p = this.props.state ?? 'list';
+    var s = this.cur();
+    var empty = p === 'empty';
+    var all = empty ? [] : [
+      { date: 'Oct 31, 2026', title: 'Trunk-or-treat meetup', sub: 'Saturday · canceled Oct 28 · “The park closed the lot for a school event.”', kind: 'c', going: 4 },
+      { date: 'Oct 22, 2026', title: 'Spot Bar and Grill', sub: 'Thursday · 8:00 PM MDT', kind: 'p', going: 9 },
+      { date: 'Sep 24, 2026', title: 'The Couloir at Meier Ski Shop', sub: 'Thursday · 8:00 PM MDT', kind: 'p', going: 12 },
+      { date: 'Aug 27, 2026', title: 'Back to school DLD', sub: 'Thursday · 8:00 PM MDT', kind: 'p', going: 10 },
+      { date: 'Jul 23, 2026', title: 'Dive Inn', sub: 'Thursday · 8:00 PM MDT', kind: 'p', going: 8 },
+      { date: 'Jun 25, 2026', title: 'Origins Sports Bar and Grill', sub: 'Thursday · canceled Jun 22 · no reason given', kind: 'c', going: 7 },
+      { date: 'May 28, 2026', title: 'Last DLD of the school year', sub: 'Thursday · 8:00 PM MDT', kind: 'p', going: 14 },
+      { date: 'Apr 23, 2026', title: 'The Couloir at Meier Ski Shop', sub: 'Thursday · 8:00 PM MDT', kind: 'p', going: 11 },
+      { date: 'Mar 26, 2026', title: 'Bar 404', sub: 'Thursday · 8:00 PM MDT', kind: 'p', going: 9 },
+      { date: 'Feb 26, 2026', title: 'Skylark Lounge', sub: 'Thursday · 8:00 PM MST', kind: 'p', going: 10 },
+      { date: 'Jan 22, 2026', title: 'The Saint Mary', sub: 'Thursday · 8:00 PM MST', kind: 'p', going: 6 },
+      { date: 'Dec 18, 2025', title: 'SOBO 151', sub: 'Thursday · 8:30 PM MST', kind: 'p', going: 13 }
+    ];
+    var nPast = all.filter(function (m) { return m.kind === 'p'; }).length;
+    var nCan = all.length - nPast;
+    var list = s.tab === 'past' ? all.filter(function (m) { return m.kind === 'p'; }) : s.tab === 'canceled' ? all.filter(function (m) { return m.kind === 'c'; }) : all;
+    var size = 5;
+    var pageCount = Math.max(1, Math.ceil(list.length / size));
+    var page = Math.min(s.page, pageCount - 1);
+    var start = page * size;
+    var slice = list.slice(start, start + size);
+    var on = 'background: #141B2D; color: #FFFFFF; border-color: #141B2D';
+    var tabDefs = [['all', 'All', all.length], ['past', 'Past', nPast], ['canceled', 'Canceled', nCan]];
+    var pages = [];
+    for (var i = 0; i < pageCount; i++) {
+      (function (n) {
+        var c = n === page;
+        pages.push({ n: n + 1, current: c ? 'page' : 'false', style: c ? on : '', go: function () { self.put({ page: n }); } });
+      })(i);
+    }
+    return {
+      chapterName: 'Drinking Lincoln Dads',
+      hasAny: !empty,
+      isEmpty: empty,
+      tabs: tabDefs.map(function (t) {
+        var sel = s.tab === t[0];
+        return { label: t[1], count: String(t[2]), pressed: sel ? 'true' : 'false', style: sel ? on : '', badgeStyle: sel ? 'background: rgba(255,255,255,.18); color: #FFFFFF' : 'background: #EEF1F5; color: #3F4A5A', pick: function () { self.put({ tab: t[0], page: 0 }); } };
+      }),
+      rows: slice.map(function (r, idx) {
+        var c = r.kind === 'c';
+        return {
+          date: r.date, title: r.title, sub: r.sub,
+          rowStyle: idx === 0 ? 'border-top: 0' : '',
+          badge: c ? 'Canceled' : 'Past',
+          badgeStyle: c ? 'background: #F5E3DF; color: #8A2E20' : 'background: #EEF1F5; color: #3F4A5A',
+          counts: c ? (r.going + ' had said going') : (r.going + ' went')
+        };
+      }),
+      rangeText: list.length ? (start + 1) + '–' + (start + slice.length) + ' of ' + list.length : '0 meetups',
+      hasPages: pageCount > 1,
+      pages: pages,
+      atFirst: page === 0,
+      atLast: page === pageCount - 1,
+      prev: function () { self.put({ page: Math.max(0, page - 1) }); },
+      next: function () { self.put({ page: Math.min(pageCount - 1, page + 1) }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

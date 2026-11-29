@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lincoln Dads: chapters and people</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF;color:#141B2D;font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.5}
+a{color:#1F4E9C}a:hover{color:#133266}
+h1,h2,h3{font-family:'Bricolage Grotesque',Inter,sans-serif;letter-spacing:-0.01em;margin:0;line-height:1.15}
+p{margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px;box-sizing:border-box}
+.nav{background:#FFFFFF;border-bottom:1px solid #E2E7EF}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;min-height:72px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#141B2D;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:20px}
+.brand:hover{color:#141B2D}
+.navlinks{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.navlink{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:8px;text-decoration:none;color:#141B2D;font-weight:500}
+.navlink:hover{background:#F0F4FA;color:#141B2D}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;font:600 15px Inter,sans-serif;text-decoration:none;cursor:pointer;border:1px solid transparent;box-sizing:border-box}
+.btn-primary{background:#1F4E9C;color:#FFFFFF}.btn-primary:hover{background:#173D7A;color:#FFFFFF}
+.btn-secondary{background:#FFFFFF;color:#141B2D;border-color:#C9D2DF}.btn-secondary:hover{background:#F0F4FA;color:#141B2D}
+.btn-danger{background:#A33A2A;color:#FFFFFF}.btn-danger:hover{background:#86301F;color:#FFFFFF}
+.btn-ghost-danger{background:#FFFFFF;color:#A33A2A;border-color:#E3B9B1}.btn-ghost-danger:hover{background:#FBEFEC;color:#86301F}
+.btn-sm{min-height:44px;padding:0 12px;font-size:14px}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.card{background:#FFFFFF;border:1px solid #E2E7EF;border-radius:16px;box-sizing:border-box}
+.label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.input{box-sizing:border-box;width:100%;min-height:48px;padding:10px 14px;border:1px solid #AFBACB;border-radius:10px;font:16px Inter,sans-serif;color:#141B2D;background:#FFFFFF}
+.input:focus{outline:3px solid #9DB9E6;border-color:#1F4E9C}
+.input[disabled]{background:#F5F7FB;color:#566174}
+textarea.input{min-height:96px;resize:vertical}
+.combo{display:flex;align-items:stretch;width:100%}
+.combo .input{border-top-right-radius:0;border-bottom-right-radius:0;border-right:0;flex:1 1 auto;min-width:0;width:auto}
+.combo .btn{border-top-left-radius:0;border-bottom-left-radius:0;flex:none}
+.sr{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.err{color:#A33A2A;font-size:14px;margin-top:6px}
+.muted{color:#566174}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:600}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#566174}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #C9D2DF;background:#FFFFFF;font:600 14px Inter,sans-serif;color:#141B2D;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.pg{min-width:44px;min-height:44px;border-radius:10px;border:1px solid #C9D2DF;background:#FFFFFF;font:600 15px Inter,sans-serif;color:#141B2D;cursor:pointer}
+.mrow{display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:16px 20px;border-top:1px solid #EBEEF3;text-decoration:none;color:#141B2D}
+.mrow:hover{background:#F7F9FC;color:#141B2D}
+.stat{padding:18px 20px;display:flex;flex-direction:column;gap:2px}
+.stat strong{font-family:'Bricolage Grotesque',sans-serif;font-size:34px;line-height:1}
+.person{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;border-top:1px solid #EBEEF3}
+.avatar{width:36px;height:36px;border-radius:999px;background:#E7EEFA;color:#1F4E9C;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex:none}
+.switch{position:relative;width:52px;height:30px;border-radius:999px;border:0;cursor:pointer;flex:none;padding:0}
+.switch span{position:absolute;top:3px;width:24px;height:24px;border-radius:999px;background:#FFFFFF;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.email{border:1px solid #E2E7EF;border-radius:12px;overflow:hidden;background:#FFFFFF}
+.email-head{padding:12px 16px;background:#F7F9FC;border-bottom:1px solid #EBEEF3;font-size:13px;display:flex;flex-direction:column;gap:2px}
+.subnav{display:flex;gap:4px;flex-wrap:wrap}
+.subnav a,.subnav button{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 14px;text-decoration:none;color:#3F4A5A;font:600 16px Inter,sans-serif;background:none;border:0;border-bottom:3px solid transparent;cursor:pointer}
+.subnav a:hover,.subnav button:hover{color:#141B2D}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th{text-align:left;font-size:13px;font-weight:600;color:#566174;padding:12px 16px;border-bottom:1px solid #EBEEF3;white-space:nowrap}
+.tbl td{padding:14px 16px;border-bottom:1px solid #EBEEF3;vertical-align:middle}
+.line{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid #EBEEF3}
+.app{display:flex;align-items:center;gap:16px;width:100%;text-align:left;padding:18px 20px;border:0;border-top:1px solid #EBEEF3;background:#FFFFFF;font:inherit;color:#141B2D;cursor:pointer;box-sizing:border-box}
+.app:first-child{border-top:0}
+.app:hover{background:#F7F9FC}
+.linkbtn{background:none;border:0;padding:0;font:600 14px Inter,sans-serif;color:#1F4E9C;cursor:pointer;min-height:44px;text-align:left}
+@media (max-width: 640px){.wrap{padding-left:16px !important;padding-right:16px !important}h1{font-size:34px !important}h2{font-size:24px !important}.nav-inner{padding-top:8px;padding-bottom:8px}.navlink{padding:0 10px}}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-direction: column">
+  <header style="background: #141B2D; color: #FFFFFF">
+    <div class="wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; min-height: 64px; max-width: 1240px">
+      <a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; color: #FFFFFF; text-decoration: none; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 18px">
+        Lincoln Dads <span class="badge" style="background: #F2B544; color: #141B2D">Administration</span>
+      </a>
+      <div style="display: flex; gap: 18px; align-items: center; flex-wrap: wrap"><a href="AdminPasskey.dc.html" style="color: #E3EBF8; font-weight: 500; font-size: 14px">Passkeys</a><p style="color: #C9D1DE; font-size: 14px">alex@example.com</p></div>
+    </div>
+  </header>
+  <div style="border-bottom: 1px solid #E2E7EF">
+    <nav class="wrap subnav" aria-label="Administration" style="max-width: 1240px">
+      <a href="AdminQueue.dc.html">Applications <span class="badge" style="background: #1F4E9C; color: #FFFFFF">{{ pendingBadge }}</span></a>
+      <button type="button" onClick="{{ showChapters }}" aria-current="{{ chaptersCurrent }}" style="{{ chaptersTabStyle }}">Chapters</button>
+      <button type="button" onClick="{{ showVacant }}" aria-current="{{ vacantCurrent }}" style="{{ vacantTabStyle }}">Needs a leader <span class="badge" style="background: #FDF0D5; color: #6B4A0B">{{ vacantBadge }}</span></button>
+      <button type="button" onClick="{{ showPeople }}" aria-current="{{ peopleCurrent }}" style="{{ peopleTabStyle }}">People</button>
+    </nav>
+  </div>
+
+  <main class="wrap" style="flex: 1; width: 100%; max-width: 960px; padding-top: 40px; padding-bottom: 64px">
+    <div style="display: flex; flex-direction: column; gap: 24px">
+      <h1 style="font-size: 36px; font-weight: 800">{{ pageTitle }}</h1>
+
+      <sc-if value="{{ isChapters }}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; flex-direction: column; gap: 20px">
+          <div class="tabs" role="group" aria-label="Chapter status">
+            <sc-for list="{{ filters }}" as="f" hint-placeholder-count="4">
+              <button class="tab" type="button" onClick="{{ f.pick }}" aria-pressed="{{ f.pressed }}" style="{{ f.style }}">{{ f.label }} <span class="badge" style="{{ f.badgeStyle }}">{{ f.count }}</span></button>
+            </sc-for>
+          </div>
+          <div class="card" style="overflow-x: auto">
+            <table class="tbl">
+              <thead><tr><th scope="col">Chapter</th><th scope="col">Location</th><th scope="col">Status</th><th scope="col">Leaders</th><th scope="col">Subscribers</th><th scope="col">Upcoming</th></tr></thead>
+              <tbody>
+                <sc-for list="{{ chapterRows }}" as="c" hint-placeholder-count="4">
+                  <tr>
+                    <td><a href="AdminChapterDetail.dc.html" style="font-weight: 700">{{ c.name }}</a><br><span class="muted" style="font-size: 13px">{{ c.slug }}</span></td>
+                    <td>{{ c.location }}<br><span class="muted" style="font-size: 13px">{{ c.tz }}</span></td>
+                    <td><span class="badge" style="{{ c.statusStyle }}">{{ c.status }}</span></td>
+                    <td>{{ c.leaders }}</td>
+                    <td>{{ c.subscribers }}</td>
+                    <td>{{ c.upcoming }}</td>
+                  </tr>
+                </sc-for>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isVacant }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 16px">
+          <p class="muted">Published chapters with no leader. They stay in the directory, signup and RSVPs stay open, and their pages offer “Apply to lead this chapter.”</p>
+          <sc-if value="{{ hasVacant }}" hint-placeholder-val="{{ true }}">
+            <div class="card" style="overflow: hidden">
+              <sc-for list="{{ vacantRows }}" as="v" hint-placeholder-count="1">
+                <div style="padding: 20px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+                  <div>
+                    <a href="AdminChapterDetail.dc.html" style="font-weight: 700; font-size: 18px">{{ v.name }}</a>
+                    <p class="muted" style="font-size: 14px">{{ v.detail }}</p>
+                  </div>
+                  <div style="display: flex; gap: 10px; flex-wrap: wrap">
+                    <a class="btn btn-secondary" href="AdminChapterDetail.dc.html">Manage chapter</a>
+                    <a class="btn btn-primary" href="AdminQueue.dc.html">Review applications</a>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ noVacant }}" hint-placeholder-val="{{ false }}">
+            <div class="card" style="padding: 32px 24px; display: flex; flex-direction: column; gap: 8px">
+              <h2 style="font-size: 20px">Every published chapter has a leader</h2>
+              <p class="muted">If a chapter loses its last leader, it will be listed here until an administrator approves a replacement.</p>
+            </div>
+          </sc-if>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isPeople }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 16px">
+          <form class="combo" onSubmit="{{ doSearch }}" role="search">
+            <label class="sr" for="psearch">Search people by name or email</label>
+            <input id="psearch" class="input" type="search" placeholder="Search by name or email" value="{{ query }}" onChange="{{ onQuery }}">
+            <button class="btn btn-primary" type="submit">Search</button>
+          </form>
+          <sc-if value="{{ hasPeople }}" hint-placeholder-val="{{ true }}">
+            <div class="card" style="overflow-x: auto">
+              <table class="tbl">
+                <thead><tr><th scope="col">Name</th><th scope="col">Email</th><th scope="col">Subscriptions</th><th scope="col">Roles</th></tr></thead>
+                <tbody>
+                  <sc-for list="{{ people }}" as="p" hint-placeholder-count="8">
+                    <tr><td><strong>{{ p.name }}</strong></td><td>{{ p.email }}</td><td>{{ p.subs }}</td><td>{{ p.roles }}</td></tr>
+                  </sc-for>
+                </tbody>
+              </table>
+            </div>
+            <nav aria-label="Pages" style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between">
+              <p class="muted" style="font-size: 14px">Showing {{ rangeText }}. Email addresses are visible to administrators only.</p>
+              <div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center">
+                <button class="btn btn-secondary" type="button" onClick="{{ prev }}" disabled="{{ atFirst }}">Previous</button>
+                <p class="muted" style="font-size: 14px; padding: 0 8px">Page {{ pageNumber }} of {{ pageCount }}</p>
+                <button class="btn btn-secondary" type="button" onClick="{{ next }}" disabled="{{ atLast }}">Next</button>
+              </div>
+            </nav>
+          </sc-if>
+          <sc-if value="{{ noPeople }}" hint-placeholder-val="{{ false }}">
+            <div class="card" style="padding: 32px 24px; display: flex; flex-direction: column; gap: 8px">
+              <h2 style="font-size: 20px">No one matches “{{ query }}”</h2>
+              <p class="muted">Check the spelling, or try part of the person’s email address.</p>
+              <button class="btn btn-secondary" type="button" onClick="{{ clear }}" style="align-self: flex-start">Show everyone</button>
+            </div>
+          </sc-if>
+        </div>
+      </sc-if>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["chapters","needs-leader","needs-leader-empty","people","people-no-results"],"default":"chapters"},"$preview":{"width":1280,"height":1300}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {};
+  }
+  start() {
+    var p = this.props.state ?? 'chapters';
+    var h = '';
+    try { h = window.location.hash; } catch (e) {}
+    if (p === 'chapters' && h === '#needs-leader') return 'needs-leader';
+    if (p === 'chapters' && h === '#people') return 'people';
+    return p;
+  }
+  cur() {
+    var p = this.start();
+    if (this.state.__p === p) return this.state;
+    var view = p.indexOf('needs-leader') === 0 ? 'vacant' : p.indexOf('people') === 0 ? 'people' : 'chapters';
+    return { __p: p, view: view, filter: 'all', query: p === 'people-no-results' ? 'Zorn' : '', applied: p === 'people-no-results' ? 'Zorn' : '', page: 0 };
+  }
+  put(patch) { this.setState(Object.assign({}, this.cur(), patch)); }
+  renderVals() {
+    var self = this;
+    var s = this.cur();
+    var p = s.__p;
+    var parkLed = p === 'needs-leader-empty';
+    var on = 'color: #141B2D; border-bottom-color: #1F4E9C';
+    var chs = [
+      { name: 'Drinking Lincoln Dads', slug: '/chapters/drinking-lincoln-dads', location: 'Denver, CO', tz: 'America/Denver', status: 'Published', leaders: 'Ryan G., Alex Martinez', subscribers: '48', upcoming: '3' },
+      { name: 'Park Hill Dads', slug: '/chapters/park-hill-dads', location: 'Denver, CO', tz: 'America/Denver', status: parkLed ? 'Published' : 'Needs a leader', leaders: parkLed ? 'Jordan Price' : 'None', subscribers: '17', upcoming: '1', vacant: !parkLed },
+      { name: 'Colorado Springs, CO (unnamed draft)', slug: 'Link is set when the leader names it', location: 'Colorado Springs, CO', tz: 'Not set', status: 'Draft', leaders: 'Alex Martinez', subscribers: '0', upcoming: '0' },
+      { name: 'Aurora Dads', slug: '/chapters/aurora-dads', location: 'Aurora, CO', tz: 'America/Denver', status: 'Archived', leaders: 'None', subscribers: '0', upcoming: '0' }
+    ];
+    var statusStyle = { 'Published': 'background: #E7EEFA; color: #1F4E9C', 'Needs a leader': 'background: #FDF0D5; color: #6B4A0B', 'Draft': 'background: #EEF1F5; color: #3F4A5A', 'Archived': 'background: #EEF1F5; color: #3F4A5A' };
+    function baseStatus(c) { return c.status === 'Needs a leader' ? 'published' : c.status.toLowerCase(); }
+    var filterDefs = [['all', 'All'], ['published', 'Published'], ['draft', 'Draft'], ['archived', 'Archived']];
+    var filters = filterDefs.map(function (f) {
+      var n = f[0] === 'all' ? chs.length : chs.filter(function (c) { return baseStatus(c) === f[0]; }).length;
+      var sel = s.filter === f[0];
+      return { label: f[1], count: String(n), pressed: sel ? 'true' : 'false', style: sel ? 'background: #141B2D; color: #FFFFFF; border-color: #141B2D' : '', badgeStyle: sel ? 'background: rgba(255,255,255,.18); color: #FFFFFF' : 'background: #EEF1F5; color: #3F4A5A', pick: function () { self.put({ filter: f[0] }); } };
+    });
+    var rows = chs.filter(function (c) { return s.filter === 'all' || baseStatus(c) === s.filter; }).map(function (c) {
+      return Object.assign({}, c, { statusStyle: statusStyle[c.status] });
+    });
+    var vacant = chs.filter(function (c) { return c.vacant; }).map(function (c) {
+      return { name: c.name, detail: c.location + ' · no leader since Oct 30 · ' + c.subscribers + ' subscribers · ' + c.upcoming + ' upcoming meetup · 2 takeover applications pending' };
+    });
+    var firsts = ['Ben', 'Luis', 'Sam', 'Andre', 'Ray', 'Kevin', 'Eli', 'Nate', 'Owen', 'Mike', 'Dan'];
+    var lasts = ['Olsen', 'Fischer', 'Kim', 'Brooks', 'Hall'];
+    var everyone = [
+      { name: 'Alex Martinez', email: 'alex@example.com', subs: 'Drinking Lincoln Dads', roles: 'Administrator · Leader: Drinking Lincoln Dads, Colorado Springs (draft)' },
+      { name: 'Ryan G.', email: 'ryan@example.com', subs: 'Drinking Lincoln Dads', roles: 'Leader: Drinking Lincoln Dads' },
+      { name: 'Jordan Price', email: 'jordan@example.com', subs: 'Drinking Lincoln Dads, Park Hill Dads', roles: 'Applicant' },
+      { name: 'Marcus Taylor', email: 'marcus@example.com', subs: 'Drinking Lincoln Dads', roles: 'Member' },
+      { name: 'Tom Schultz', email: 'tom@example.com', subs: 'None (RSVP only)', roles: 'Member' },
+      { name: 'Chris Walker', email: 'chris@example.com', subs: 'None', roles: 'Applicant' }
+    ];
+    for (var i = 0; everyone.length < 52; i++) {
+      var f = firsts[i % firsts.length], l = lasts[Math.floor(i / firsts.length) % lasts.length];
+      everyone.push({ name: f + ' ' + l, email: f.toLowerCase() + '.' + l.toLowerCase() + '@example.com', subs: i % 7 === 3 ? 'Park Hill Dads' : i % 11 === 5 ? 'None (RSVP only)' : 'Drinking Lincoln Dads', roles: 'Member' });
+    }
+    var q = s.applied.trim().toLowerCase();
+    var found = everyone.filter(function (x) { return !q || x.name.toLowerCase().indexOf(q) >= 0 || x.email.toLowerCase().indexOf(q) >= 0; });
+    var size = 8;
+    var pageCount = Math.max(1, Math.ceil(found.length / size));
+    var page = Math.min(s.page, pageCount - 1);
+    var start = page * size;
+    var slice = found.slice(start, start + size);
+    var view = s.view;
+    return {
+      pendingBadge: parkLed ? '1' : '3',
+      vacantBadge: parkLed ? '0' : '1',
+      pageTitle: view === 'people' ? 'People' : view === 'vacant' ? 'Needs a leader' : 'Chapters',
+      isChapters: view === 'chapters',
+      isVacant: view === 'vacant',
+      isPeople: view === 'people',
+      chaptersCurrent: view === 'chapters' ? 'page' : 'false',
+      vacantCurrent: view === 'vacant' ? 'page' : 'false',
+      peopleCurrent: view === 'people' ? 'page' : 'false',
+      chaptersTabStyle: view === 'chapters' ? on : '',
+      vacantTabStyle: view === 'vacant' ? on : '',
+      peopleTabStyle: view === 'people' ? on : '',
+      showChapters: function () { self.put({ view: 'chapters' }); },
+      showVacant: function () { self.put({ view: 'vacant' }); },
+      showPeople: function () { self.put({ view: 'people' }); },
+      filters: filters,
+      chapterRows: rows,
+      hasVacant: vacant.length > 0,
+      noVacant: vacant.length === 0,
+      vacantRows: vacant,
+      query: s.query,
+      onQuery: function (e) { self.put({ query: e.target.value }); },
+      doSearch: function (e) { e.preventDefault(); var c = self.cur(); self.put({ applied: c.query, page: 0 }); },
+      clear: function () { self.put({ query: '', applied: '', page: 0 }); },
+      hasPeople: found.length > 0,
+      noPeople: found.length === 0,
+      people: slice,
+      rangeText: found.length ? (start + 1) + '–' + (start + slice.length) + ' of ' + found.length + ' people' : '0 people',
+      pageNumber: String(page + 1),
+      pageCount: String(pageCount),
+      atFirst: page === 0,
+      atLast: page === pageCount - 1,
+      prev: function () { self.put({ page: Math.max(0, page - 1) }); },
+      next: function () { self.put({ page: Math.min(pageCount - 1, page + 1) }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lincoln Dads: leader dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF;color:#141B2D;font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.5}
+a{color:#1F4E9C}a:hover{color:#133266}
+h1,h2,h3{font-family:'Bricolage Grotesque',Inter,sans-serif;letter-spacing:-0.01em;margin:0;line-height:1.15}
+p{margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px;box-sizing:border-box}
+.nav{background:#FFFFFF;border-bottom:1px solid #E2E7EF}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;min-height:72px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#141B2D;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:20px}
+.brand:hover{color:#141B2D}
+.navlinks{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.navlink{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:8px;text-decoration:none;color:#141B2D;font-weight:500}
+.navlink:hover{background:#F0F4FA;color:#141B2D}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;font:600 15px Inter,sans-serif;text-decoration:none;cursor:pointer;border:1px solid transparent;box-sizing:border-box}
+.btn-primary{background:#1F4E9C;color:#FFFFFF}.btn-primary:hover{background:#173D7A;color:#FFFFFF}
+.btn-secondary{background:#FFFFFF;color:#141B2D;border-color:#C9D2DF}.btn-secondary:hover{background:#F0F4FA;color:#141B2D}
+.btn-danger{background:#A33A2A;color:#FFFFFF}.btn-danger:hover{background:#86301F;color:#FFFFFF}
+.btn-ghost-danger{background:#FFFFFF;color:#A33A2A;border-color:#E3B9B1}.btn-ghost-danger:hover{background:#FBEFEC;color:#86301F}
+.btn-sm{min-height:44px;padding:0 12px;font-size:14px}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.card{background:#FFFFFF;border:1px solid #E2E7EF;border-radius:16px;box-sizing:border-box}
+.label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.input{box-sizing:border-box;width:100%;min-height:48px;padding:10px 14px;border:1px solid #AFBACB;border-radius:10px;font:16px Inter,sans-serif;color:#141B2D;background:#FFFFFF}
+.input:focus{outline:3px solid #9DB9E6;border-color:#1F4E9C}
+.input[disabled]{background:#F5F7FB;color:#566174}
+textarea.input{min-height:96px;resize:vertical}
+.combo{display:flex;align-items:stretch;width:100%}
+.combo .input{border-top-right-radius:0;border-bottom-right-radius:0;border-right:0;flex:1 1 auto;min-width:0;width:auto}
+.combo .btn{border-top-left-radius:0;border-bottom-left-radius:0;flex:none}
+.sr{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.err{color:#A33A2A;font-size:14px;margin-top:6px}
+.muted{color:#566174}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:600}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#566174}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #C9D2DF;background:#FFFFFF;font:600 14px Inter,sans-serif;color:#141B2D;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.pg{min-width:44px;min-height:44px;border-radius:10px;border:1px solid #C9D2DF;background:#FFFFFF;font:600 15px Inter,sans-serif;color:#141B2D;cursor:pointer}
+.mrow{display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:16px 20px;border-top:1px solid #EBEEF3;text-decoration:none;color:#141B2D}
+.mrow:hover{background:#F7F9FC;color:#141B2D}
+.stat{padding:18px 20px;display:flex;flex-direction:column;gap:2px}
+.stat strong{font-family:'Bricolage Grotesque',sans-serif;font-size:34px;line-height:1}
+.person{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;border-top:1px solid #EBEEF3}
+.avatar{width:36px;height:36px;border-radius:999px;background:#E7EEFA;color:#1F4E9C;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex:none}
+.switch{position:relative;width:52px;height:30px;border-radius:999px;border:0;cursor:pointer;flex:none;padding:0}
+.switch span{position:absolute;top:3px;width:24px;height:24px;border-radius:999px;background:#FFFFFF;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.email{border:1px solid #E2E7EF;border-radius:12px;overflow:hidden;background:#FFFFFF}
+.email-head{padding:12px 16px;background:#F7F9FC;border-bottom:1px solid #EBEEF3;font-size:13px;display:flex;flex-direction:column;gap:2px}
+.subnav{display:flex;gap:4px;flex-wrap:wrap}
+.subnav a,.subnav button{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 14px;text-decoration:none;color:#3F4A5A;font:600 16px Inter,sans-serif;background:none;border:0;border-bottom:3px solid transparent;cursor:pointer}
+.subnav a:hover,.subnav button:hover{color:#141B2D}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th{text-align:left;font-size:13px;font-weight:600;color:#566174;padding:12px 16px;border-bottom:1px solid #EBEEF3;white-space:nowrap}
+.tbl td{padding:14px 16px;border-bottom:1px solid #EBEEF3;vertical-align:middle}
+.line{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid #EBEEF3}
+.app{display:flex;align-items:center;gap:16px;width:100%;text-align:left;padding:18px 20px;border:0;border-top:1px solid #EBEEF3;background:#FFFFFF;font:inherit;color:#141B2D;cursor:pointer;box-sizing:border-box}
+.app:first-child{border-top:0}
+.app:hover{background:#F7F9FC}
+.linkbtn{background:none;border:0;padding:0;font:600 14px Inter,sans-serif;color:#1F4E9C;cursor:pointer;min-height:44px;text-align:left}
+@media (max-width: 640px){.wrap{padding-left:16px !important;padding-right:16px !important}h1{font-size:34px !important}h2{font-size:24px !important}.nav-inner{padding-top:8px;padding-bottom:8px}.navlink{padding:0 10px}}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-direction: column">
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="Main.dc.html">
+        Lincoln Dads
+      </a>
+      <nav class="navlinks" aria-label="Main">
+        <a class="navlink" href="Main.dc.html">Find a chapter</a>
+        <a class="navlink" href="LeaderDashboard.dc.html" aria-current="page" style="background: #F0F4FA">Leader dashboard</a>
+        <a class="navlink" href="Profile.dc.html">Alex M.</a>
+      </nav>
+    </div>
+  </header>
+
+  <main style="flex: 1">
+    <section class="wrap" style="max-width: 820px; padding-top: 40px; padding-bottom: 72px; display: flex; flex-direction: column; gap: 28px">
+      <sc-if value="{{ showChooser }}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <p class="eyebrow">Chapters you lead</p>
+          <div class="tabs" role="group" aria-label="Choose a chapter">
+            <sc-for list="{{ chapters }}" as="c" hint-placeholder-count="2">
+              <button class="tab" type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.pressed }}" style="{{ c.style }}">{{ c.name }} <span class="badge" style="{{ c.badgeStyle }}">{{ c.status }}</span></button>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isLive }}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; flex-direction: column; gap: 28px">
+          <sc-if value="{{ justPublished }}" hint-placeholder-val="{{ false }}">
+            <div role="status" style="padding: 16px 18px; border-radius: 12px; background: #E7EEFA; color: #133266">
+              <p><strong>{{ liveName }} is published.</strong> It is listed in the directory and signup is open. Your public link is fixed from here on.</p>
+            </div>
+          </sc-if>
+          <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between">
+            <div style="display: flex; flex-direction: column; gap: 6px">
+              <span class="badge" style="background: #E7EEFA; color: #1F4E9C; align-self: flex-start">Published</span>
+              <h1 style="font-size: 40px; font-weight: 800">{{ liveName }}</h1>
+              <a href="Chapter.dc.html" style="font-weight: 600">View public page</a>
+            </div>
+            <a class="btn btn-primary" href="MeetupEditor.dc.html">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+              New meetup
+            </a>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px">
+            <div class="card stat"><strong>{{ subscribers }}</strong><span class="muted">Active subscribers</span></div>
+            <div class="card stat"><strong>{{ upcomingCount }}</strong><span class="muted">Upcoming meetups</span></div>
+            <sc-if value="{{ hasNext }}" hint-placeholder-val="{{ true }}">
+              <div class="card stat"><strong>{{ nextGoing }}</strong><span class="muted">Going to the next meetup</span></div>
+            </sc-if>
+          </div>
+
+          <div class="card" style="overflow: hidden">
+            <div style="padding: 20px 20px 12px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+              <h2 style="font-size: 22px">Drafts and upcoming meetups</h2>
+              <sc-if value="{{ hasHistory }}" hint-placeholder-val="{{ true }}">
+                <a href="LeaderHistory.dc.html" style="font-weight: 600; font-size: 15px">Past and canceled meetups</a>
+              </sc-if>
+            </div>
+            <sc-if value="{{ hasRows }}" hint-placeholder-val="{{ true }}">
+              <div>
+                <sc-for list="{{ rows }}" as="m" hint-placeholder-count="4">
+                  <a class="mrow" href="{{ m.href }}">
+                    <span class="badge" style="{{ m.badgeStyle }}; min-width: 84px; justify-content: center">{{ m.badge }}</span>
+                    <div style="flex: 1 1 240px; min-width: 0"><p style="font-weight: 600">{{ m.title }}</p><p class="muted" style="font-size: 14px">{{ m.meta }}</p></div>
+                    <p style="font-size: 14px">{{ m.counts }}</p>
+                  </a>
+                </sc-for>
+              </div>
+            </sc-if>
+            <sc-if value="{{ noRows }}" hint-placeholder-val="{{ false }}">
+              <div style="padding: 28px 20px 32px; border-top: 1px solid #EBEEF3; display: flex; flex-direction: column; gap: 10px; align-items: flex-start">
+                <h3 style="font-size: 18px">No meetups yet</h3>
+                <p class="muted">Your chapter page is live and signup is open. Draft a meetup once you have a venue and a date. People who subscribe before then get its invitation when you send it.</p>
+                <a class="btn btn-secondary" href="MeetupEditor.dc.html">Draft the first meetup</a>
+              </div>
+            </sc-if>
+          </div>
+
+          <div class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 14px">
+            <h2 style="font-size: 20px">Chapter description</h2>
+            <label class="label" for="desc" style="margin: 0">Shown on the public chapter page</label>
+            <textarea id="desc" class="input" placeholder="What your chapter is like, who it’s for, how often you meet." value="{{ descValue }}" onChange="{{ onDesc }}"></textarea>
+            <button class="btn btn-secondary" type="button" onClick="{{ saveDesc }}" style="align-self: flex-start">{{ descButton }}</button>
+            <p class="muted" style="font-size: 13px">Name, city, state and time zone are managed by an administrator. To ask for a change, email hello@lincolndads.com.</p>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isDraft }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 24px">
+          <form class="card" onSubmit="{{ publish }}" style="padding: 28px; display: flex; flex-direction: column; gap: 18px">
+            <div style="display: flex; flex-direction: column; gap: 6px">
+              <span class="badge" style="background: #EEF1F5; color: #3F4A5A; align-self: flex-start">Private draft</span>
+              <h1 style="font-size: 34px; font-weight: 800">Set up your chapter</h1>
+              <p class="muted">Only you and administrators can see this. Save as you go. Publishing lists it in the directory and opens signup.</p>
+            </div>
+            <sc-if value="{{ hasErrors }}" hint-placeholder-val="{{ false }}">
+              <div role="alert" style="padding: 14px 16px; border-radius: 10px; background: #FBEFEC; border: 1px solid #E3B9B1; color: #6E2418">
+                <p style="font-weight: 700">Add these before publishing:</p>
+                <ul style="margin: 4px 0 0; padding-left: 20px">
+                  <sc-for list="{{ errors }}" as="e" hint-placeholder-count="4">
+                    <li>{{ e.text }}</li>
+                  </sc-for>
+                </ul>
+              </div>
+            </sc-if>
+            <div>
+              <label class="label" for="cn">Chapter name <span class="muted" style="font-weight: 400">(required)</span></label>
+              <input id="cn" class="input" type="text" value="{{ name }}" onChange="{{ onName }}" aria-invalid="{{ nameInvalid }}" style="{{ nameStyle }}">
+              <p class="err">{{ nameError }}</p>
+              <p class="muted" style="font-size: 13px; margin-top: 6px">{{ linkLine }}</p>
+              <p class="muted" style="font-size: 13px">{{ linkNote }}</p>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px">
+              <div>
+                <label class="label" for="dc">City <span class="muted" style="font-weight: 400">(required)</span></label>
+                <input id="dc" class="input" type="text" value="{{ city }}" onChange="{{ onCity }}" aria-invalid="{{ cityInvalid }}" style="{{ cityStyle }}">
+                <p class="err">{{ cityError }}</p>
+              </div>
+              <div>
+                <label class="label" for="ds">State <span class="muted" style="font-weight: 400">(required)</span></label>
+                <select id="ds" class="input" value="{{ usState }}" onChange="{{ onState }}" aria-invalid="{{ stateInvalid }}" style="{{ stateStyle }}">
+                  <option value="">Choose…</option>
+                  <sc-for list="{{ stateOptions }}" as="o" hint-placeholder-count="3">
+                    <option value="{{ o.v }}">{{ o.v }}</option>
+                  </sc-for>
+                </select>
+                <p class="err">{{ stateError }}</p>
+              </div>
+              <div>
+                <label class="label" for="tz">Time zone <span class="muted" style="font-weight: 400">(required)</span></label>
+                <select id="tz" class="input" value="{{ tz }}" onChange="{{ onTz }}" aria-invalid="{{ tzInvalid }}" style="{{ tzStyle }}">
+                  <option value="">Choose…</option>
+                  <option value="America/New_York">Eastern (America/New_York)</option>
+                  <option value="America/Chicago">Central (America/Chicago)</option>
+                  <option value="America/Denver">Mountain (America/Denver)</option>
+                  <option value="America/Phoenix">Mountain, no daylight time (America/Phoenix)</option>
+                  <option value="America/Los_Angeles">Pacific (America/Los_Angeles)</option>
+                  <option value="America/Anchorage">Alaska (America/Anchorage)</option>
+                  <option value="Pacific/Honolulu">Hawaii (Pacific/Honolulu)</option>
+                </select>
+                <p class="err">{{ tzError }}</p>
+              </div>
+            </div>
+            <div>
+              <label class="label" for="dd">Description <span class="muted" style="font-weight: 400">(optional)</span></label>
+              <textarea id="dd" class="input" placeholder="What your chapter is like, who it’s for, how often you meet." value="{{ descValue }}" onChange="{{ onDesc }}"></textarea>
+            </div>
+            <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center">
+              <button class="btn btn-primary" type="submit">Publish chapter</button>
+              <button class="btn btn-secondary" type="button" onClick="{{ saveDraft }}">Save draft</button>
+              <p class="muted" style="font-size: 14px">{{ draftNote }}</p>
+            </div>
+            <p class="muted" style="font-size: 13px">Publishing needs a name, city, state and time zone. The description and a first meetup are optional, and you don’t need another review to publish.</p>
+          </form>
+          <div class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 10px">
+            <h2 style="font-size: 18px">Optional before launch</h2>
+            <p class="muted" style="font-size: 14px">You can publish without a description or a first meetup and add them later.</p>
+            <a class="btn btn-secondary" href="MeetupEditor.dc.html" style="align-self: flex-start">Draft a first meetup</a>
+          </div>
+        </div>
+      </sc-if>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["published","published-single","published-empty","draft","draft-errors"],"default":"published"},"$preview":{"width":1280,"height":1500}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {};
+  }
+  defaults() {
+    return { __p: '', view: 'dld', csPublished: false, name: '', city: 'Colorado Springs', usState: 'Colorado', tz: '', desc: '', attempted: false, justPublished: false, descSaved: false, draftSaved: false, dldDesc: 'The founding chapter. A few Lincoln dads in south Denver started getting together in October 2015, and we’ve kept at it ever since: the fourth Thursday of the month, unless it lands on a holiday, usually at a bar along South Broadway. Members call it DLD. No dues, no agenda. Show up when you can.' };
+  }
+  cur() {
+    var p = this.props.state ?? 'published';
+    if (this.state.__p === p) return this.state;
+    var init = {
+      'published': { view: 'dld' },
+      'published-single': { view: 'dld' },
+      'published-empty': { view: 'cs', csPublished: true, name: 'Colorado Springs Dads', tz: 'America/Denver' },
+      'draft': { view: 'cs' },
+      'draft-errors': { view: 'cs', city: '', usState: '', attempted: true }
+    };
+    return Object.assign(this.defaults(), init[p], { __p: p });
+  }
+  put(patch) { this.setState(Object.assign({}, this.cur(), patch)); }
+  renderVals() {
+    var self = this;
+    var p = this.props.state ?? 'published';
+    var s = this.cur();
+    var single = p === 'published-single';
+    var onStyle = 'background: #141B2D; color: #FFFFFF; border-color: #141B2D';
+    var csDraft = s.view === 'cs' && !s.csPublished;
+    var csLabel = s.csPublished ? s.name : ((s.city && s.usState) ? s.city + ', ' + s.usState : 'Colorado Springs, CO');
+    var chapters = [
+      { id: 'dld', name: 'Drinking Lincoln Dads', status: 'Published' },
+      { id: 'cs', name: csLabel, status: s.csPublished ? 'Published' : 'Draft' }
+    ].map(function (c) {
+      var sel = s.view === c.id;
+      var pub = c.status === 'Published';
+      return {
+        name: c.name, status: c.status, pressed: sel ? 'true' : 'false', style: sel ? onStyle : '',
+        badgeStyle: sel ? 'background: rgba(255,255,255,.18); color: #FFFFFF' : (pub ? 'background: #E7EEFA; color: #1F4E9C' : 'background: #EEF1F5; color: #3F4A5A'),
+        pick: function () { self.put({ view: c.id, attempted: false, justPublished: false }); }
+      };
+    });
+    var slug = (s.name || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    var taken = ['drinking-lincoln-dads', 'park-hill-dads'];
+    var finalSlug = slug, suffixed = false;
+    if (slug && taken.indexOf(slug) >= 0) { finalSlug = slug + '-2'; suffixed = true; }
+    var missing = { name: !s.name.trim(), city: !s.city.trim(), usState: !s.usState, tz: !s.tz };
+    var errs = [];
+    if (s.attempted) {
+      if (missing.name) errs.push({ text: 'Chapter name' });
+      if (missing.city) errs.push({ text: 'City' });
+      if (missing.usState) errs.push({ text: 'State' });
+      if (missing.tz) errs.push({ text: 'Time zone' });
+    }
+    function bad(k) { return s.attempted && missing[k]; }
+    var redBorder = 'border-color: #A33A2A';
+    var states = ['Alabama','Alaska','Arizona','Arkansas','California','Colorado','Connecticut','Delaware','Florida','Georgia','Hawaii','Idaho','Illinois','Indiana','Iowa','Kansas','Kentucky','Louisiana','Maine','Maryland','Massachusetts','Michigan','Minnesota','Mississippi','Missouri','Montana','Nebraska','Nevada','New Hampshire','New Jersey','New Mexico','New York','North Carolina','North Dakota','Ohio','Oklahoma','Oregon','Pennsylvania','Rhode Island','South Carolina','South Dakota','Tennessee','Texas','Utah','Vermont','Virginia','Washington','West Virginia','Wisconsin','Wyoming'];
+    var isDld = s.view === 'dld';
+    var rows = isDld ? [
+      { href: 'MeetupEditor.dc.html', badge: 'Draft', badgeStyle: 'background: #EEF1F5; color: #3F4A5A', title: 'January DLD', meta: 'Thu, Jan 28 · 8:00 PM MST · not public, no email sent', counts: '' },
+      { href: 'MeetupManage.dc.html', badge: 'Upcoming', badgeStyle: 'background: #E7EEFA; color: #1F4E9C', title: 'November DLD', meta: 'Thu, Nov 19 · 8:00 PM MST · invitation sent Nov 2 to 46 people', counts: '11 going · 4 can’t go' },
+      { href: 'MeetupManage.dc.html', badge: 'Upcoming', badgeStyle: 'background: #E7EEFA; color: #1F4E9C', title: 'Saturday morning at Wash Park, kids welcome', meta: 'Sat, Dec 5 · 9:30 AM MST · invitation not sent', counts: '2 going · 1 can’t go' },
+      { href: 'MeetupManage.dc.html', badge: 'Upcoming', badgeStyle: 'background: #E7EEFA; color: #1F4E9C', title: 'Holiday DLD', meta: 'Thu, Dec 17 · 8:00 PM MST · invitation sent Nov 2 to 46 people', counts: '6 going' }
+    ] : [];
+    return {
+      showChooser: !single,
+      chapters: chapters,
+      isDraft: csDraft,
+      isLive: !csDraft,
+      justPublished: s.justPublished,
+      liveName: isDld ? 'Drinking Lincoln Dads' : s.name,
+      subscribers: isDld ? '48' : '0',
+      upcomingCount: isDld ? '3' : '0',
+      hasNext: isDld,
+      nextGoing: '11',
+      rows: rows,
+      hasRows: rows.length > 0,
+      noRows: rows.length === 0,
+      hasHistory: isDld,
+      descValue: isDld ? s.dldDesc : s.desc,
+      onDesc: function (e) { if (self.cur().view === 'dld') self.put({ dldDesc: e.target.value, descSaved: false }); else self.put({ desc: e.target.value, descSaved: false }); },
+      descButton: s.descSaved ? 'Saved' : 'Save description',
+      saveDesc: function () { self.put({ descSaved: true }); },
+      name: s.name,
+      onName: function (e) { self.put({ name: e.target.value }); },
+      nameStyle: bad('name') ? redBorder : '',
+      nameInvalid: bad('name') ? 'true' : 'false',
+      nameError: bad('name') ? 'Enter a chapter name.' : '',
+      linkLine: finalSlug ? 'Public link: lincolndads.com/chapters/' + finalSlug : 'Public link: appears once you enter a name.',
+      linkNote: suffixed ? 'A chapter already uses that link, so we added -2. The link is fixed when you publish.' : 'The link comes from the name, and it is fixed when you publish. Later renames by an administrator don’t change it.',
+      city: s.city,
+      onCity: function (e) { self.put({ city: e.target.value }); },
+      cityStyle: bad('city') ? redBorder : '',
+      cityInvalid: bad('city') ? 'true' : 'false',
+      cityError: bad('city') ? 'Enter a city.' : '',
+      usState: s.usState,
+      onState: function (e) { self.put({ usState: e.target.value }); },
+      stateOptions: states.map(function (n) { return { v: n }; }),
+      stateStyle: bad('usState') ? redBorder : '',
+      stateInvalid: bad('usState') ? 'true' : 'false',
+      stateError: bad('usState') ? 'Choose a state.' : '',
+      tz: s.tz,
+      onTz: function (e) { self.put({ tz: e.target.value }); },
+      tzStyle: bad('tz') ? redBorder : '',
+      tzInvalid: bad('tz') ? 'true' : 'false',
+      tzError: bad('tz') ? 'Choose a time zone.' : '',
+      hasErrors: errs.length > 0,
+      errors: errs,
+      draftNote: s.draftSaved ? 'Draft saved. Nothing is public.' : 'Saving a draft keeps it private.',
+      saveDraft: function () { self.put({ draftSaved: true }); },
+      publish: function (e) {
+        e.preventDefault();
+        var c = self.cur();
+        var ok = c.name.trim() && c.city.trim() && c.usState && c.tz;
+        if (ok) self.put({ attempted: false, csPublished: true, justPublished: true });
+        else self.put({ attempted: true });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>
