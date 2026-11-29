@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lincoln Dads mobile wireframes</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 1350px; padding: 24px; background: #eee; color: #181818; font: 16px/1.45 system-ui, sans-serif; }
+main { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px; }
+article { background: white; border: 2px solid; padding: 16px; border-radius: 14px; }
+header { border-bottom: 1px solid #999; padding-bottom: 8px; }
+h2 { font-size: 21px; line-height: 1.2; }
+h3 { font-size: 17px; }
+small { display: block; margin-bottom: 8px; }
+.box { border: 1px solid #999; padding: 12px; margin-block: 10px; }
+.button, .field { display: block; padding: 9px; border: 1px solid; margin-block: 8px; }
+.button { text-align: center; font-weight: 600; }
+.primary { background: #252525; color: white; }
+.tag { font-size: 13px; font-weight: 700; text-transform: uppercase; }
+</style>
+<h1>Lincoln Dads mobile wireframes</h1>
+<p>Read each frame as a mobile screen. The meetup, venue, and date are illustrative.</p>
+<main>
+<article>
+<small>01 · Directory on arrival</small><header>Lincoln Dads</header>
+<h2>Find a chapter</h2><p>Meet other dads in your community.</p>
+<label>ZIP code or city and state</label><span class="field">e.g. Denver, CO</span><span class="button primary">Search</span>
+<div class="box"><span class="tag">Founding chapter</span><h3>Drinking Lincoln Dads</h3><p>Denver, Colorado</p><span class="button">View chapter</span></div>
+<p><u>Start a chapter</u></p>
+</article>
+<article>
+<small>02 · Nearby result</small><header>Lincoln Dads</header>
+<h2>Chapters near Denver, CO</h2><label>ZIP code or city and state</label><span class="field">Denver, CO</span><span class="button">Search</span>
+<div class="box"><h3>Drinking Lincoln Dads</h3><p>Denver, Colorado · Less than 1 mile away</p><span class="button primary">View chapter</span></div>
+</article>
+<article>
+<small>03 · No nearby chapter</small><header>Lincoln Dads</header>
+<h2>No chapters within 50 miles of Seattle, WA</h2><label>ZIP code or city and state</label><span class="field">Seattle, WA</span><span class="button">Search</span>
+<p>Want to bring Lincoln Dads to your community? Apply to start and lead a chapter.</p>
+<span class="button primary">Start a chapter</span><span class="button">See closest chapters</span>
+<small>“See closest chapters” reveals the Denver chapter with its approximate distance.</small>
+</article>
+<article>
+<small>04 · Public chapter</small><header>Lincoln Dads · Find a chapter</header>
+<h2>Drinking Lincoln Dads</h2><p>Denver, Colorado</p>
+<h3>Next meetup</h3><div class="box"><span class="tag">Example meetup</span><h3>November get-together</h3><p>November 19 · 7:00 PM Mountain Time<br>Example Taproom · Denver, CO<br>Venue address goes here</p><span class="button primary">View meetup</span></div>
+<h3>Get chapter emails</h3><p>Get an invitation when this chapter announces a meetup.</p><span class="button">Sign up for chapter emails</span>
+<p>Past meetups</p>
+</article>
+<article>
+<small>05 · Public meetup and first RSVP</small><header>Lincoln Dads · Drinking Lincoln Dads</header>
+<p class="tag">Example meetup</p><h2>November get-together</h2><p>November 19 · 7:00 PM Mountain Time<br>Example Taproom · Denver, CO<br>Venue address goes here</p>
+<h3>Can you make it?</h3><p>◉ Going &nbsp;&nbsp; ○ Can’t go</p>
+<label>Email address</label><span class="field">you@example.com</span><span class="button primary">Email me a verification link</span>
+<small>Visitors already signed in can submit their response here.</small>
+</article>
+<article>
+<small>06 · Verification pending</small><header>Lincoln Dads</header>
+<h2>Check your email to finish your RSVP</h2><p>We sent a link to you@example.com. Open it to return to the meetup and confirm your response.</p>
+<div class="box"><span class="tag">Example meetup</span><p>November get-together<br>Your choice · Going</p></div><p><u>Change email address</u></p>
+<small>If the link expires, return to the meetup to request a fresh one.</small>
+</article>
+<article>
+<small>07 · Return from email</small><header>Lincoln Dads</header>
+<p class="tag">Example meetup</p><h2>Confirm your RSVP</h2><p>November get-together<br>November 19 · 7:00 PM Mountain Time<br>Example Taproom · Denver, CO</p>
+<p>◉ Going &nbsp;&nbsp; ○ Can’t go</p><span class="button primary">Save RSVP</span>
+</article>
+<article>
+<small>08 · Response saved</small><header>Lincoln Dads</header>
+<h2>You’re going</h2><p>Your RSVP is saved.</p><div class="box"><span class="tag">Example meetup</span><p>November get-together<br>November 19 · 7:00 PM Mountain Time<br>Example Taproom · Denver, CO</p></div>
+<span class="button">Change response</span><h3>Want future invitations?</h3><p>Get meetup announcements from Drinking Lincoln Dads.</p><span class="button">Subscribe to chapter emails</span>
+</article>
+</main>

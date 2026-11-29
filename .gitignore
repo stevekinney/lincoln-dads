@@ -1,0 +1,25 @@
+# Dependencies and build output
+node_modules/
+.svelte-kit/
+build/
+.wrangler/
+.output/
+coverage/
+playwright-report/
+test-results/
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+/.codex/environments/
+.claude/settings.local.json
+
+# Local planning drafts (planning skill)
+/planning/
+
+# Operating system
+.DS_Store

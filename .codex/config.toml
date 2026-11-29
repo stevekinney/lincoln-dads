@@ -1,0 +1,5 @@
+[plugins."peanut-gallery@lostgradient"]
+enabled = true
+
+[plugins."historian@lostgradient"]
+enabled = true
