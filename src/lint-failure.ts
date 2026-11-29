@@ -1,1 +1,0 @@
-const unusedLintFailure = 1;
