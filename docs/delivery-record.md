@@ -75,6 +75,7 @@ Here `NEON_PROJECT_ID` is `aged-truth-62678960`. Check the result with `curl -sS
 ### Scaffold evidence
 
 - Pull request stage: `GET /health` on the preview, deployed from the pull request branch, returned HTTP 200 with `{"status":"ok","database":"ok"}` on 2026-11-29.
+- CI gate: the deliberately failing lint commit `a3db744094ce50cac5f81814789645b71f514c29` showed the `lint` job and `gate` with conclusion `failure` (`gh api repos/stevekinney/lincoln-dads/commits/a3db744094ce50cac5f81814789645b71f514c29/check-runs`). It was reverted in `d1d9e669fb0a30eac3898ac1f69af1e646b72729`. The coordinator records the branch protection read-back after merge.
 
 ## Queue
 
