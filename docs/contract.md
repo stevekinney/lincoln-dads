@@ -280,7 +280,7 @@ Every issue builds against these exactly. Each is a planner decision the owner m
 
 **Readiness review round 2 decisions (2026-11-29):**
 - Test runtimes: `vitest.config.ts` defines two projects, created by LD-14.
-  - `workers` runs `tests/**/*.test.ts` in the Workers runtime through `@cloudflare/vitest-plugin`.
+  - `workers` runs `tests/**/*.test.ts` except `tests/node/**` (an explicit exclude, so the two projects' files never overlap) in the Workers runtime through `@cloudflare/vitest-plugin`.
   - `node` runs `tests/node/**/*.test.ts` in Node with the Svelte Vite plugin. It is used for tests that read repository files, run commands, or render `.svelte` components with `svelte/server`.
   - `npm run test:unit` runs both. LD-4, which isn't blocked by LD-14, keeps its tests in the Workers project under `tests/`.
 - Header variants: `site-header.svelte` takes `{ viewer, variant }`, and each page passes its variant explicitly, never derived from the path:
