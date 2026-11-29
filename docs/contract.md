@@ -278,6 +278,41 @@ Every issue builds against these exactly. Each is a planner decision the owner m
 
 **Profile RSVPs:** "Your RSVPs" lists upcoming meetups first, then past ones, newest first. A canceled meetup the person answered appears among the past ones with a "Canceled" note. Counts in the PROF-13 and PROF-14 deletion panels are active subscriptions and RSVPs to upcoming published meetups. A zero count's bullet is left out.
 
+**Readiness review round 2 decisions (2026-11-29):**
+- Test runtimes: `vitest.config.ts` defines two projects, created by LD-14.
+  - `workers` runs `tests/**/*.test.ts` except `tests/node/**` (an explicit exclude, so the two projects' files never overlap) in the Workers runtime through `@cloudflare/vitest-plugin`.
+  - `node` runs `tests/node/**/*.test.ts` in Node with the Svelte Vite plugin. It is used for tests that read repository files, run commands, or render `.svelte` components with `svelte/server`.
+  - `npm run test:unit` runs both. LD-4, which isn't blocked by LD-14, keeps its tests in the Workers project under `tests/`.
+- Header variants: `site-header.svelte` takes `{ viewer, variant }`, and each page passes its variant explicitly, never derived from the path:
+  - `public` is NAV-01, for signed-out visitors and landing pages;
+  - `signed-in` is NAV-02;
+  - `sign-in` is NAV-03, for `/sign-in` and `/sign-in/finish`;
+  - `profile` is NAV-04;
+  - `subscribed` is NAV-05, for `/subscribed?chapter=`;
+  - `subscribed-recovery` is NAV-06, for the expired and resent states;
+  - `start` is NAV-07, for `/start`.
+- Rate limits in tests: outside production, the limiter keys on the `x-test-client-ip` request header when it is present, so parallel specs each use their own address. Production ignores the header. The `/__test/rate-limits/reset` route remains.
+- Sign-in intent before redemption: LD-15 exports `peekSignInIntent(token)`. It returns the stored intent and label without consuming the token, so the finish page's GET can render the subscribe variant (SIGN-08).
+- Approval links:
+  - The sign-in label on an approval email is valid until the chapter-setup label expires, 30 days after `reviewed_at`, not 7 days.
+  - LD-6 alone mints both labels in the consumer. LD-7 does not edit the consumer.
+  - On `/setup/{chapterId}`, a signed-in person who doesn't lead that chapter sees LAND-07 without an email or place, exactly as a visitor without a label does.
+- Permissions: a fourth requirement kind, `{ kind: "self", personId }`, is satisfied by that person or a verified administrator. Signed-out requests to the member and leader routes listed above are redirected to sign-in for every method, including requests about draft meetups, before any visibility check.
+- Administrator passkeys: a successful enrollment also starts a verification, so PASS-13's "Continue" opens the page with no second ceremony.
+  - Outside production, `POST /__test/administrator-verification` creates a synthetic test passkey row when the person has none, then records the verification.
+  - The `/admin` return-path check first resolves dot segments and percent-decoding, and refuses any path containing a `..` segment.
+- Email provider (LD-4): `findProviderMessage(environment, providerMessageId)` returns `{ id, status, to }`, where `status` is `accepted`, `delivered`, `bounced`, `failed` or `unknown`.
+  - The provider key comes from `environment` in the Worker and from the process environment in Node.
+  - The spike records the lookup endpoint and how send-time IDs map to lookup IDs.
+  - The spike ends its idempotency section with the line `Idempotency key honored ({provider}): yes` or `no`, which LD-6 parses.
+  - An in-request authentication email uses a fresh UUID as its `deliveryId`.
+  - LD-4 configures only the preview environment; LD-13 adds production.
+- Outbox: the preview queue is `lincoln-dads-preview-email`, created and read back by LD-6. Invitation recipients for update and cancellation notices are people with an invitation delivery row whose status is `sent` or `unknown`.
+- Distance uses an Earth radius of 3958.8 miles.
+- The reserved no-match search location is "Bismarck, ND". No fixture, seed or test may create a published chapter within 50 miles of it. Launch tests archive the chapters they create.
+- Preview checks that rely on seeded meetups name, as their trigger, the coordinator re-running `npm run db:seed` on the preview first. Checks that can create their own fixtures do so instead.
+- Test fixtures on the preview: `POST /__test/vacant-chapter` (LD-7) creates a published chapter with no leader and returns its ID, so takeover tests never depend on the seeded vacancy.
+
 ### Account deletion
 
 `deleteAccount(personId)` runs in one transaction and deletes:
