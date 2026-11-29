@@ -154,6 +154,7 @@ In addition to the codes named in each operation:
 - `missing_fields` (meetups, alongside chapters)
 - `location_not_found`
 - `rate_limited` (logged only; the visitor sees the normal answer)
+- `invalid_local_time`
 
 ### Email delivery
 
@@ -169,6 +170,111 @@ In addition to the codes named in each operation:
 - **Recipient rules for update and cancellation**: everyone who RSVPed (either response, subscribed or not), plus initial invitation recipients whose subscription is still active, deduplicated by person.
   - Unsubscribing removes only the invitation-based eligibility.
 - **Account deletion** discards pending and sending deliveries for the person and deletes their recipient-level delivery rows. Mailing rows keep only aggregate content.
+
+### Shared implementation interfaces (readiness review, 2026-11-29)
+
+Every issue builds against these exactly. Each is a planner decision the owner may overturn.
+
+**Permissions** (`src/lib/server/permissions.ts`, created by LD-14):
+- `getViewer(event): Promise<Viewer | null>` never throws.
+- `requireRole(event, requirement): Promise<Viewer>`, where `requirement` is `{ kind: "member" }`, `{ kind: "leader", chapterId }` or `{ kind: "administrator" }`.
+- `Viewer` is `{ personId, email, displayName, isAdministrator, isVerifiedAdministrator, leaderOf: string[] }`. `isAdministrator` comes from the `administrators` row; `isVerifiedAdministrator` adds the passkey window.
+- Status rule: if the target resource is not visible to the viewer (a draft chapter, a draft meetup, another person's data), every read and every action returns 404, including actions. 403 is only for an action on a resource the viewer can already see. Pages that need any signed-in member redirect a signed-out visitor to `/sign-in?returnTo=` with the current path.
+- A chapter's leader always gets the leader view of their chapter's pages. A verified administrator who doesn't lead the chapter gets the administrator variant where one exists (MANAGE administrator rows), and otherwise the same view a leader sees. An unverified administrator is treated as a member outside `/admin`.
+- Header and profile role links (NAV-04, PROF-09, PROF-10) key on `isAdministrator` and `leaderOf`, not on passkey verification.
+
+**Administrator gate** (`src/hooks.server.ts`, LD-10):
+- It covers `/admin` and everything under it. `/admin` itself redirects to `/admin/applications`.
+- Signed out: 404. Signed-in non-administrator: 404 everywhere, except `/admin/passkey`, which renders PASS-11 (denied).
+- Administrator without a passkey: redirect to `/admin/passkey` (enroll). Administrator outside the verification window: redirect to `/admin/passkey?returnTo=`. `/admin/passkey` is exempt from the window.
+
+**Signed labels** (`src/lib/server/signed-label.ts`, LD-14):
+- `signLabel(payload, expiresInSeconds)` and `verifyLabel(token)` use HMAC-SHA256 with the Worker secret `LABEL_SIGNING_SECRET`, declared in `.dev.vars.example` and generated types.
+- Payload kinds:
+  - `{ kind: "sign-in", email, returnTo, chapterName? }`: carried on every sign-in and confirmation link as the `label` query value, valid 7 days. It lets the expired-link page (SIGN-10) show "We’ll send it to {email}" and lets SIGN-02 and SIGN-07 show a draft chapter name.
+  - `{ kind: "chapter-setup", chapterId, email, city, state }`: minted at approval, valid 30 days. LAND-07 shows the email and place only from a valid label for the same chapter.
+- The return path query parameter is always `returnTo`.
+
+**Sign-in links** (`src/lib/server/sign-in.ts`, LD-15):
+- `requestSignIn(email, returnTo, intent?)` sends now, through the email transport.
+- `createSignInLink({ email, returnTo, intent?, label? }): Promise<string>` creates a single-use 15-minute link without sending. The outbox consumer calls it at send time for decision emails, so the approval email's MAIL-12 promise holds from the moment it is sent.
+- `registerSignInIntent(kind, handler)` is the hook LD-18 uses for `subscribe`.
+
+**Email transport** (`src/lib/server/email-transport.ts`, LD-4):
+- `deliverEmail(message)` routes every email.
+- Unless `APP_ENVIRONMENT` is exactly `production`: a `lincolndads.test` recipient is written to the capture inbox (`test_inbox`) and returns `sent`; an allowlisted recipient goes to `sendEmail`; anyone else is refused (`failed`).
+- In production, everything goes to `sendEmail`.
+- Authentication emails and the outbox consumer both use `deliverEmail`, never `sendEmail` directly.
+
+**Outbox** (`src/lib/server/outbox.ts`, LD-6):
+- `createMailing(transaction, { type, meetupId?, applicationId?, requesterPersonId, snapshot, recipients })` inserts one mailing and one delivery per recipient inside the caller's transaction, and returns `{ mailingId, deliveryIds }`, or `null` when `recipients` is empty.
+- Each recipient carries `{ personId, address, subject, html, text, unsubscribeUrl? }`, already rendered by the caller. The placeholder `{{signInLink}}` in decision emails is replaced at send time through `createSignInLink`.
+- The caller calls `enqueueDeliveries(deliveryIds)` only after its transaction commits. The consumer acknowledges an ID with no row.
+
+**Delivery columns** (LD-14):
+- `meetup_email_deliveries` has `id`, `mailing_id`, `person_id` (nullable), `address`, `status`, `attempt_count` (starts at 0), `sending_started_at`, `sent_at`, `failed_at`, `unknown_at`, `discarded_at`, `provider_message_id`, `last_error`, `subject`, `html`, `text`, `unsubscribe_url`, `created_at` and `updated_at`.
+- An `unknown` delivery returns to `pending` only when the selected provider honors an idempotency key, and at most until `attempt_count` reaches 3.
+- `meetup_mailings.recipient_count` records the count at queue time, so "Invitation sent to 46" never changes after a later account deletion.
+
+**Chapters** (LD-14):
+- `chapters.leader_vacated_at` is set when the last leader is removed and cleared when a leader is assigned. The seed sets it for vacant fixtures, and QUEUE-12 and ADMCH-07 read it.
+- `chapter_subscriptions.created_at` never changes on resubscribe.
+- Archival leaves subscription rows as they are. "Active requires a published chapter" applies only when a subscription is created or reactivated.
+
+**Test harness**, preview and development only. Every route here is guarded as LD-3's AC-10 guards the capture inbox: 404 unless `APP_ENVIRONMENT` is `preview` or `development`, and only with the `TEST_INBOX_TOKEN` header.
+- `POST /__test/session { email }` (LD-14): creates or finds a verified person and returns a session cookie, so pages can be tested signed in before the sign-in user interface exists.
+- `POST /__test/rate-limits/reset` (LD-15): clears rate-limit counters. Specs reset before each test that requests links.
+- `POST /__test/administrator-verification { email, ageSeconds }` (LD-10): backdates a verification, so the window can be observed on the preview.
+- `POST /__test/outbox` and `GET /__test/deliveries?mailingId=` (LD-6): create a stranded pending mailing for the recovery check, and read delivery rows.
+- `tests/database-helpers.ts` (LD-14) exposes `createPerson`, `createChapter`, `createMeetup`, `setRsvp`, `subscribe` and `reset` for local and CI runs against the CI PostgreSQL service. Specs that need a particular state create their own fixtures instead of relying on shared seed rows being unchanged.
+- Time-zone formatting (MST and MDT names) is verified in unit tests with fixed instants, never through seed dates relative to the run time.
+- Preview runs of owner commands read `DATABASE_URL` from the coordinator's environment (`neonctl connection-string preview`); specs never hold credentials.
+
+**Meetup times:**
+- Draft meetups store `local_date`, `local_time` and `time_zone` as entered, so any subset can be saved. `start_at` is computed when the meetup is published.
+- A draft's time zone defaults from the chapter when the chapter has one, and is set from the chapter at meetup publication otherwise.
+- A local time that doesn't exist (spring forward) is refused with `invalid_local_time`. An ambiguous time (fall back) takes the earlier instant.
+
+**Slugs:**
+- A slug is lowercased, with diacritics removed, apostrophes dropped, and every run of characters other than letters and digits replaced by one hyphen, trimmed of hyphens.
+- If that leaves nothing, the slug is `chapter`. Taken slugs get `-2`, `-3` and so on.
+- Examples:
+  - "St. Paul Dads" becomes `st-paul-dads`.
+  - "Dad's Night Out" becomes `dads-night-out`.
+  - "Señor Dads" becomes `senor-dads`.
+  - "!!!" becomes `chapter`.
+
+**Leader dashboard:** chapters are ordered published before draft, then by name. Draft meetups list before upcoming ones, each by start or creation time. An unnamed draft is labeled "{city}, {state}", or "New chapter" when either is empty. A draft meetup with no title or venue is labeled "New meetup".
+
+**Time zones:** the administrator details form offers the same seven LEAD-19 options as setup, and any other value is refused with `missing_fields`.
+
+**Takeover:** `approveTakeover` also requires a published chapter, otherwise it fails with `chapter_not_published`.
+
+**Unsubscribe links** (LD-18):
+- An unsubscribe link carries a signed label `{ kind: "unsubscribe", personId, chapterId }` with no expiry, verified with `LABEL_SIGNING_SECRET`.
+- `/unsubscribe` serves the LAND-01 confirm page on GET and unsubscribes on POST.
+- The RFC 8058 one-click POST (`List-Unsubscribe=One-Click`) is accepted with no `Origin` header when its label is valid. This is the only route exempt from the server's cross-site form check, which the hook otherwise enforces.
+- Preview specs get a link through the token-guarded `GET /__test/unsubscribe-link?email=&chapter=` (LD-18).
+- CI and local runs generate `.dev.vars` from `.dev.vars.example`, which holds non-secret placeholder values for every declared secret. The coordinator sets preview Worker secrets.
+
+**Subscriptions** (`src/lib/server/subscriptions.ts`, LD-18): `subscribe(transaction, { personId, chapterId })` and `unsubscribe(transaction, { personId, chapterId })` are idempotent. Both refuse a chapter that isn't published with `chapter_not_published`, except that unsubscribing from an archived chapter is always allowed.
+
+**Concurrency:**
+- `setRsvp` locks the meetup row (`FOR SHARE`). `cancelMeetup`, `updateMeetup`, `publishMeetup` and `sendInitialInvitation` lock it `FOR UPDATE`, so an RSVP either lands before a cancellation's recipient selection or is refused as canceled.
+- `deleteAccount` locks the chapters the person leads (`FOR UPDATE`, in id order) before deciding vacancies and sole-led draft deletion.
+
+**Applications:** a decided application keeps `reviewed_at` and its status even when the reviewer is later deleted, and `reviewer_person_id` becomes null. No database rule requires a reviewer on a decided row.
+
+**Personal data in retained rows:**
+- Mailing snapshots hold meetup and chapter content only, never a recipient's name or address. Decision emails keep personal content only on their delivery rows, which deletion removes.
+- Rate-limit keys are HMAC-SHA256 digests keyed with `LABEL_SIGNING_SECRET`, so they can't be reversed.
+- Account deletion also removes the person's `test_inbox` rows outside production.
+
+**Captures and walkthroughs:**
+- Every row with a frozen capture is compared with it. The interaction-only rule applies only to states with no frozen capture.
+- Email rows are captured at 720 and 375. Built emails stay within 600px and must not scroll sideways at 375.
+
+**Profile RSVPs:** "Your RSVPs" lists upcoming meetups first, then past ones, newest first. A canceled meetup the person answered appears among the past ones with a "Canceled" note. Counts in the PROF-13 and PROF-14 deletion panels are active subscriptions and RSVPs to upcoming published meetups. A zero count's bullet is left out.
 
 ### Account deletion
 
