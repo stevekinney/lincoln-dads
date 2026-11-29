@@ -1,0 +1,11 @@
+package-lock.json
+.svelte-kit/
+build/
+worker-configuration.d.ts
+design/
+planning/
+public-flow-wireframes.html
+.claude/
+.codex/
+REQUIREMENTS.md
+docs/
