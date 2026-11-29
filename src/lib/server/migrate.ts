@@ -1,19 +1,9 @@
 import { readdir, readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import pg from 'pg';
+import { explicitSslMode } from './connection-string.ts';
 
 const migrationsDirectory = fileURLToPath(new URL('../../../migrations/', import.meta.url));
-
-/**
- * `pg` treats `sslmode=require` as `verify-full` and warns that the meaning changes in the next
- * major version. Spell out the behavior it applies today, so the warning has nothing to say.
- */
-export function explicitSslMode(connectionString: string): string {
-	return connectionString.replace(
-		/([?&])sslmode=(require|prefer|verify-ca)(?=&|$)/,
-		'$1sslmode=verify-full'
-	);
-}
 
 /** Names of the SQL files in `directory`, in filename order. */
 export async function listMigrationFiles(directory: string): Promise<string[]> {

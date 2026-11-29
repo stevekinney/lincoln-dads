@@ -5,10 +5,10 @@
 	"compatibility_flags": ["nodejs_compat"],
 	"observability": { "enabled": true },
 	// The default configuration serves local development and tests. The id below is the
-	// preview Hyperdrive configuration, whose id is not a secret. Locally the binding
-	// points at localConnectionString, a local PostgreSQL address. In testing, Miniflare's local Hyperdrive
-	// proxy could not reach Neon (a TLS-only origin), so /health reports 503 locally unless a plain local
-	// PostgreSQL listens there; the deployed preview is where the live query is verified.
+	// preview Hyperdrive configuration, whose id is not a secret. Locally the binding connects
+	// to localConnectionString, a local PostgreSQL address, unless the
+	// CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE value is set in the process
+	// environment or the ignored .env file (not .dev.vars). See docs/delivery-record.md.
 	"hyperdrive": [
 		{
 			"binding": "HYPERDRIVE",

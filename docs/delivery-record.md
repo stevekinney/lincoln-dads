@@ -59,7 +59,9 @@ Recorded by the scaffold issue (LD-2) on 2026-11-29.
 - Neon project `lincoln-dads` (`aged-truth-62678960`) in the Lost Gradient organization (`org-silent-bread-02130439`). Branches: `production` (`br-jolly-cloud-bfniru43`, the default, renamed from `main`), `preview` (`br-falling-snow-bf67b7ez`) and `development` (`br-calm-bar-bfpwxeiz`).
 - Cloudflare Hyperdrive configuration `lincoln-dads-preview` (`deb18464387b49c684467177e8dc7637`) points at the Neon `preview` branch. Its id is not a secret and is committed in `wrangler.jsonc`; the connection string lives only in Hyperdrive.
 - Preview Worker `lincoln-dads-preview` at `https://lincoln-dads-preview.lostgradient.workers.dev`, deployed from `wrangler.jsonc` environment `preview`.
-- Local development: copy `.dev.vars.example` to the ignored `.dev.vars` and set `DATABASE_URL` from `neonctl connection-string development --project-id aged-truth-62678960`.
+- Local development against Neon: set `DATABASE_URL` in the ignored `.dev.vars` (copy `.dev.vars.example`) for `npm run db:migrate`, and set `CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE` in the ignored `.env` (copy `.env.example`) or the process environment for `wrangler dev`. Both take `neonctl connection-string development --project-id aged-truth-62678960`.
+  - Cause of the earlier local `/health` 503: `wrangler dev` does not read `.dev.vars` for that variable, so the binding used the `localConnectionString` in `wrangler.jsonc` (`127.0.0.1:5432`). Nothing listens there (`pg` reports `ECONNREFUSED 127.0.0.1:5432`), and workerd reports it as `connection attempt failed`. It was not a TLS limit: with the variable in `.env` or the process environment, the local Worker reached Neon and `/health` returned 200 `{"status":"ok","database":"ok"}`. Putting it in `.dev.vars` returned 503 again.
+  - `wrangler dev` runs the last build, so run `npm run build` first, and rebuild without `CLOUDFLARE_ENV` after `npm run deploy:preview`, whose build omits `localConnectionString`.
 
 ### Preview migration and deployment sequence
 
