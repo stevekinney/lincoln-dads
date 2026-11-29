@@ -126,6 +126,25 @@ describe('sign-in links', () => {
 		expect(await sessionCount(email)).toBe(1);
 	});
 
+	it('refuses a redeemed link again after the person has signed in with newer links', async () => {
+		const email = uniqueEmail('replay');
+		const first = await sendLink(email);
+		expect((await finishSignIn(auth, { token: first, headers: new Headers() })).ok).toBe(true);
+		const second = await sendLink(email);
+		expect((await finishSignIn(auth, { token: second, headers: new Headers() })).ok).toBe(true);
+		expect(await sessionCount(email)).toBe(2);
+
+		expect(await finishSignIn(auth, { token: first, headers: new Headers() })).toEqual({
+			ok: false,
+			error: 'token_expired'
+		});
+		expect(await finishSignIn(auth, { token: second, headers: new Headers() })).toEqual({
+			ok: false,
+			error: 'token_expired'
+		});
+		expect(await sessionCount(email)).toBe(2);
+	});
+
 	it('refuses a link redeemed after 15 minutes without a session', async () => {
 		expect(signInLinkLifetimeSeconds).toBe(15 * 60);
 		const email = uniqueEmail('expired');
@@ -230,7 +249,7 @@ describe('email change', () => {
 		expect(before.email).toBe(oldEmail);
 
 		const token = link.searchParams.get('token')!;
-		await confirmEmailChange(auth, { token, headers });
+		await confirmEmailChange(auth, database, { token, headers });
 
 		const after = await database
 			.selectFrom('people')
@@ -249,10 +268,60 @@ describe('email change', () => {
 		const newEmail = uniqueEmail('replay-after');
 		await requestEmailChange(auth, database, { personId, newEmail, headers });
 		const token = (await latestLink(database, newEmail)).searchParams.get('token')!;
-		await confirmEmailChange(auth, { token, headers });
-		await expect(confirmEmailChange(auth, { token, headers })).rejects.toMatchObject({
+		await confirmEmailChange(auth, database, { token, headers });
+		await expect(confirmEmailChange(auth, database, { token, headers })).rejects.toMatchObject({
 			code: 'token_expired'
 		});
+	});
+
+	it('refuses the first link again after the address changes A to B and back to A', async () => {
+		const emailA = uniqueEmail('cycle-a');
+		const emailB = uniqueEmail('cycle-b');
+		const { headers, personId } = await signIn(emailA);
+
+		await requestEmailChange(auth, database, { personId, newEmail: emailB, headers });
+		const firstToken = (await latestLink(database, emailB)).searchParams.get('token')!;
+		await confirmEmailChange(auth, database, { token: firstToken, headers });
+
+		await requestEmailChange(auth, database, { personId, newEmail: emailA, headers });
+		const secondToken = (await latestLink(database, emailA)).searchParams.get('token')!;
+		await confirmEmailChange(auth, database, { token: secondToken, headers });
+
+		const email = () =>
+			database
+				.selectFrom('people')
+				.select('email')
+				.where('id', '=', personId)
+				.executeTakeFirstOrThrow()
+				.then((person) => person.email);
+		expect(await email()).toBe(emailA);
+
+		// The A to B link's old-address binding matches again, but it was already used.
+		await expect(
+			confirmEmailChange(auth, database, { token: firstToken, headers })
+		).rejects.toMatchObject({ code: 'token_expired' });
+		expect(await email()).toBe(emailA);
+	});
+
+	it('releases the claim when the confirmation fails, so the link can be retried', async () => {
+		const { headers, personId } = await signIn(uniqueEmail('retry-before'));
+		const target = uniqueEmail('retry-target');
+		await requestEmailChange(auth, database, { personId, newEmail: target, headers });
+		const token = (await latestLink(database, target)).searchParams.get('token')!;
+		// Someone else takes the address, so the first attempt fails on the unique constraint.
+		const taker = await signIn(target);
+		await expect(confirmEmailChange(auth, database, { token, headers })).rejects.toMatchObject({
+			code: 'email_in_use'
+		});
+		// The taker goes away; the same link now works.
+		await database.deleteFrom('people').where('id', '=', taker.personId).execute();
+		await confirmEmailChange(auth, database, { token, headers });
+		const person = await database
+			.selectFrom('people')
+			.select('email')
+			.where('id', '=', personId)
+			.executeTakeFirstOrThrow();
+		expect(person.email).toBe(target);
 	});
 
 	it('refuses a confirmation link after 24 hours', async () => {
@@ -262,7 +331,7 @@ describe('email change', () => {
 		const token = (await latestLink(database, newEmail)).searchParams.get('token')!;
 		vi.useFakeTimers({ toFake: ['Date'] });
 		vi.setSystemTime(Date.now() + 24 * 60 * minute + 1000);
-		await expect(confirmEmailChange(auth, { token, headers })).rejects.toMatchObject({
+		await expect(confirmEmailChange(auth, database, { token, headers })).rejects.toMatchObject({
 			code: 'token_expired'
 		});
 		const person = await database
@@ -319,11 +388,11 @@ describe('email change', () => {
 		const token = (await latestLink(database, target)).searchParams.get('token')!;
 		// Someone else takes the address between the request and the confirmation.
 		await signIn(target);
-		await expect(confirmEmailChange(auth, { token, headers: first.headers })).rejects.toMatchObject(
-			{
-				code: 'email_in_use'
-			}
-		);
+		await expect(
+			confirmEmailChange(auth, database, { token, headers: first.headers })
+		).rejects.toMatchObject({
+			code: 'email_in_use'
+		});
 	});
 });
 

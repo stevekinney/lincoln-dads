@@ -66,6 +66,10 @@ export type DatabaseSchema = {
 		verifiedAt: Date;
 		lastRequestAt: Date;
 	};
+	consumedEmailChangeTokens: {
+		tokenHash: string;
+		consumedAt: Generated<Date>;
+	};
 	testInbox: {
 		id: Generated<string>;
 		toAddress: string;

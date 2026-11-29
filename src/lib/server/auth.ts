@@ -281,18 +281,47 @@ export async function requestEmailChange(
 	await auth.api.changeEmail({ body: { newEmail }, headers: input.headers });
 }
 
+async function sha256Base64Url(value: string): Promise<string> {
+	const digest = new Uint8Array(
+		await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value))
+	);
+	return btoa(String.fromCharCode(...digest))
+		.replaceAll('+', '-')
+		.replaceAll('/', '_')
+		.replaceAll('=', '');
+}
+
 /**
- * Applies an email change. Call it only from a POST. The token is bound to the old address, so
- * once the email has changed it cannot be used again; an expired, used or unknown token comes
- * back as `token_expired`.
+ * Applies an email change. Call it only from a POST. The token is a signed value bound to the
+ * old address, which alone would let A to B, B to A and then the first link redeem again, so the
+ * token's hash is claimed first in `consumed_email_change_tokens` (a primary key makes the claim
+ * atomic) and a token already claimed is refused. A failed attempt releases its claim. An
+ * expired, used or unknown token comes back as `token_expired`.
  */
 export async function confirmEmailChange(
 	auth: Auth,
+	database: Database,
 	input: { token: string; headers: Headers }
 ): Promise<void> {
+	const tokenHash = await sha256Base64Url(input.token);
+	await database
+		.deleteFrom('consumedEmailChangeTokens')
+		.where('consumedAt', '<', new Date(Date.now() - 2 * emailChangeLinkLifetimeSeconds * 1000))
+		.execute();
+	const claim = await database
+		.insertInto('consumedEmailChangeTokens')
+		.values({ tokenHash })
+		.onConflict((conflict) => conflict.column('tokenHash').doNothing())
+		.returning('tokenHash')
+		.executeTakeFirst();
+	if (!claim) throw new EmailChangeError('token_expired');
 	try {
 		await auth.api.verifyEmail({ query: { token: input.token }, headers: input.headers });
 	} catch (error) {
+		await database
+			.deleteFrom('consumedEmailChangeTokens')
+			.where('tokenHash', '=', tokenHash)
+			.execute();
 		if (isAPIError(error)) throw new EmailChangeError('token_expired');
 		// The unique constraint on `people.email` is the last line of defense for a race.
 		if (typeof error === 'object' && error !== null && 'code' in error && error.code === '23505') {

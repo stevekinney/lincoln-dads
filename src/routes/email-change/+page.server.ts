@@ -14,7 +14,7 @@ export const actions: Actions = {
 		const token = String(form.get('token') ?? '');
 		if (!token) return fail(410, { error: 'token_expired' });
 		try {
-			await confirmEmailChange(locals.auth, { token, headers: request.headers });
+			await confirmEmailChange(locals.auth, locals.database, { token, headers: request.headers });
 		} catch (error) {
 			if (error instanceof EmailChangeError) {
 				return fail(error.code === 'email_in_use' ? 409 : 410, { error: error.code });
