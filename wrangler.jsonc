@@ -16,10 +16,21 @@
 			"localConnectionString": "postgres://postgres:postgres@127.0.0.1:5432/lincoln_dads"
 		}
 	],
+	// `vars` are not inherited by an environment, so each one repeats them. The secrets
+	// BETTER_AUTH_SECRET and TEST_INBOX_TOKEN are set per environment with
+	// `wrangler secret put` and kept in .dev.vars locally.
+	"vars": {
+		"APP_ENVIRONMENT": "development",
+		"APP_ORIGIN": "http://localhost:4173"
+	},
 	"env": {
 		"preview": {
 			"name": "lincoln-dads-preview",
 			"workers_dev": true,
+			"vars": {
+				"APP_ENVIRONMENT": "preview",
+				"APP_ORIGIN": "https://lincoln-dads-preview.lostgradient.workers.dev"
+			},
 			"hyperdrive": [
 				{
 					"binding": "HYPERDRIVE",

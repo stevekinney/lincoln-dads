@@ -1,3 +1,7 @@
 # Copy to .dev.vars (ignored). Use the Neon development branch:
 #   neonctl connection-string development --project-id <project id>
 DATABASE_URL=postgres://user:password@host/database
+# Generate with: openssl rand -base64 32
+BETTER_AUTH_SECRET=replace-with-a-random-value
+# Guards GET /__test/inbox. Generate with: openssl rand -hex 24
+TEST_INBOX_TOKEN=replace-with-a-random-value
