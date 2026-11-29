@@ -1,0 +1,276 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-11-04T17:00:00Z"
+  },
+  "title": "Lincoln Dads prototype",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 1700,
+      "title": "Home and chapter directory",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Chapter.dc.html": {
+      "x": 1360,
+      "y": 0,
+      "w": 1280,
+      "h": 1500,
+      "title": "Chapter page",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "ChapterHistory.dc.html": {
+      "x": 5440,
+      "y": 0,
+      "w": 1280,
+      "h": 1400,
+      "title": "Past and canceled meetups",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Meetup.dc.html": {
+      "x": 2720,
+      "y": 0,
+      "w": 1280,
+      "h": 1500,
+      "title": "Meetup detail and RSVP",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "StartChapter.dc.html": {
+      "x": 4080,
+      "y": 0,
+      "w": 1280,
+      "h": 1500,
+      "title": "Start or lead a chapter",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "SignIn.dc.html": {
+      "x": 0,
+      "y": 4100,
+      "w": 1280,
+      "h": 960,
+      "title": "Email-link sign-in",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Subscribed.dc.html": {
+      "x": 1360,
+      "y": 4100,
+      "w": 1280,
+      "h": 1100,
+      "title": "Subscription confirmed",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Profile.dc.html": {
+      "x": 2720,
+      "y": 4100,
+      "w": 1280,
+      "h": 1800,
+      "title": "Profile and subscriptions",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "LeaderDashboard.dc.html": {
+      "x": 0,
+      "y": 6300,
+      "w": 1280,
+      "h": 1500,
+      "title": "Leader dashboard",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "MeetupEditor.dc.html": {
+      "x": 1360,
+      "y": 6300,
+      "w": 1280,
+      "h": 1900,
+      "title": "Meetup editor and invitation",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "MeetupManage.dc.html": {
+      "x": 2720,
+      "y": 6300,
+      "w": 1280,
+      "h": 1700,
+      "title": "RSVP list, update and cancel",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "AdminPasskey.dc.html": {
+      "x": 0,
+      "y": 8600,
+      "w": 1280,
+      "h": 1000,
+      "title": "Administrator passkey check",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "AdminQueue.dc.html": {
+      "x": 1360,
+      "y": 8600,
+      "w": 1280,
+      "h": 1200,
+      "title": "Application queue and review",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "AdminChapters.dc.html": {
+      "x": 2720,
+      "y": 8600,
+      "w": 1280,
+      "h": 1300,
+      "title": "Chapters, vacancies and archive",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Landing.dc.html": {
+      "x": 6800,
+      "y": 0,
+      "w": 1280,
+      "h": 760,
+      "title": "Link landing and error pages",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "PhoneHome.dc.html": {
+      "x": 0,
+      "y": 2200,
+      "w": 375,
+      "h": 1300,
+      "title": "Home on a phone",
+      "is_interactive": true
+    },
+    "PhoneChapter.dc.html": {
+      "x": 455,
+      "y": 2200,
+      "w": 375,
+      "h": 1250,
+      "title": "Chapter page on a phone",
+      "is_interactive": true
+    },
+    "PhoneMeetup.dc.html": {
+      "x": 910,
+      "y": 2200,
+      "w": 375,
+      "h": 1500,
+      "title": "Meetup and RSVP on a phone",
+      "is_interactive": true
+    },
+    "PhoneSignIn.dc.html": {
+      "x": 1365,
+      "y": 2200,
+      "w": 375,
+      "h": 812,
+      "title": "Sign in on a phone",
+      "is_interactive": true
+    },
+    "LeaderHistory.dc.html": {
+      "x": 4080,
+      "y": 6300,
+      "w": 1280,
+      "h": 1200,
+      "title": "Leader meetup history",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "AdminChapterDetail.dc.html": {
+      "x": 4080,
+      "y": 8600,
+      "w": 1280,
+      "h": 2600,
+      "title": "Chapter detail",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Emails.dc.html": {
+      "x": 0,
+      "y": 11600,
+      "w": 720,
+      "h": 900,
+      "title": "Emails",
+      "is_interactive": true
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Chapter.dc.html",
+    "Meetup.dc.html",
+    "StartChapter.dc.html",
+    "ChapterHistory.dc.html",
+    "SignIn.dc.html",
+    "Subscribed.dc.html",
+    "Profile.dc.html",
+    "LeaderDashboard.dc.html",
+    "MeetupEditor.dc.html",
+    "MeetupManage.dc.html",
+    "AdminPasskey.dc.html",
+    "AdminQueue.dc.html",
+    "AdminChapters.dc.html",
+    "Landing.dc.html",
+    "PhoneHome.dc.html",
+    "PhoneChapter.dc.html",
+    "PhoneMeetup.dc.html",
+    "PhoneSignIn.dc.html",
+    "LeaderHistory.dc.html",
+    "AdminChapterDetail.dc.html",
+    "Emails.dc.html"
+  ],
+  "notes": {
+    "rowPublic": {
+      "x": 0,
+      "y": -300,
+      "text": "Public",
+      "kind": "title1",
+      "maxW": 8080
+    },
+    "rowMember": {
+      "x": 0,
+      "y": 3800,
+      "text": "Member",
+      "kind": "title1",
+      "maxW": 4000
+    },
+    "rowLeader": {
+      "x": 0,
+      "y": 6000,
+      "text": "Chapter leader",
+      "kind": "title1",
+      "maxW": 5360
+    },
+    "rowAdmin": {
+      "x": 0,
+      "y": 8300,
+      "text": "Administrator",
+      "kind": "title1",
+      "maxW": 5360
+    },
+    "rowPhone": {
+      "x": 0,
+      "y": 1900,
+      "text": "Phone",
+      "kind": "title1",
+      "maxW": 1740
+    },
+    "rowEmail": {
+      "x": 0,
+      "y": 11300,
+      "text": "Email",
+      "kind": "title1",
+      "maxW": 720
+    }
+  },
+  "designSystems": []
+}

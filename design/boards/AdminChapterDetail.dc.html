@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lincoln Dads: chapter detail</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF;color:#141B2D;font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.5}
+a{color:#1F4E9C}a:hover{color:#133266}
+h1,h2,h3{font-family:'Bricolage Grotesque',Inter,sans-serif;letter-spacing:-0.01em;margin:0;line-height:1.15}
+p{margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px;box-sizing:border-box}
+.nav{background:#FFFFFF;border-bottom:1px solid #E2E7EF}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;min-height:72px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#141B2D;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:20px}
+.brand:hover{color:#141B2D}
+.navlinks{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.navlink{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:8px;text-decoration:none;color:#141B2D;font-weight:500}
+.navlink:hover{background:#F0F4FA;color:#141B2D}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;font:600 15px Inter,sans-serif;text-decoration:none;cursor:pointer;border:1px solid transparent;box-sizing:border-box}
+.btn-primary{background:#1F4E9C;color:#FFFFFF}.btn-primary:hover{background:#173D7A;color:#FFFFFF}
+.btn-secondary{background:#FFFFFF;color:#141B2D;border-color:#C9D2DF}.btn-secondary:hover{background:#F0F4FA;color:#141B2D}
+.btn-danger{background:#A33A2A;color:#FFFFFF}.btn-danger:hover{background:#86301F;color:#FFFFFF}
+.btn-ghost-danger{background:#FFFFFF;color:#A33A2A;border-color:#E3B9B1}.btn-ghost-danger:hover{background:#FBEFEC;color:#86301F}
+.btn-sm{min-height:44px;padding:0 12px;font-size:14px}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.card{background:#FFFFFF;border:1px solid #E2E7EF;border-radius:16px;box-sizing:border-box}
+.label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.input{box-sizing:border-box;width:100%;min-height:48px;padding:10px 14px;border:1px solid #AFBACB;border-radius:10px;font:16px Inter,sans-serif;color:#141B2D;background:#FFFFFF}
+.input:focus{outline:3px solid #9DB9E6;border-color:#1F4E9C}
+.input[disabled]{background:#F5F7FB;color:#566174}
+textarea.input{min-height:96px;resize:vertical}
+.combo{display:flex;align-items:stretch;width:100%}
+.combo .input{border-top-right-radius:0;border-bottom-right-radius:0;border-right:0;flex:1 1 auto;min-width:0;width:auto}
+.combo .btn{border-top-left-radius:0;border-bottom-left-radius:0;flex:none}
+.sr{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.err{color:#A33A2A;font-size:14px;margin-top:6px}
+.muted{color:#566174}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:600}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#566174}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #C9D2DF;background:#FFFFFF;font:600 14px Inter,sans-serif;color:#141B2D;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.pg{min-width:44px;min-height:44px;border-radius:10px;border:1px solid #C9D2DF;background:#FFFFFF;font:600 15px Inter,sans-serif;color:#141B2D;cursor:pointer}
+.mrow{display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:16px 20px;border-top:1px solid #EBEEF3;text-decoration:none;color:#141B2D}
+.mrow:hover{background:#F7F9FC;color:#141B2D}
+.stat{padding:18px 20px;display:flex;flex-direction:column;gap:2px}
+.stat strong{font-family:'Bricolage Grotesque',sans-serif;font-size:34px;line-height:1}
+.person{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;border-top:1px solid #EBEEF3}
+.avatar{width:36px;height:36px;border-radius:999px;background:#E7EEFA;color:#1F4E9C;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex:none}
+.switch{position:relative;width:52px;height:30px;border-radius:999px;border:0;cursor:pointer;flex:none;padding:0}
+.switch span{position:absolute;top:3px;width:24px;height:24px;border-radius:999px;background:#FFFFFF;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.email{border:1px solid #E2E7EF;border-radius:12px;overflow:hidden;background:#FFFFFF}
+.email-head{padding:12px 16px;background:#F7F9FC;border-bottom:1px solid #EBEEF3;font-size:13px;display:flex;flex-direction:column;gap:2px}
+.subnav{display:flex;gap:4px;flex-wrap:wrap}
+.subnav a,.subnav button{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 14px;text-decoration:none;color:#3F4A5A;font:600 16px Inter,sans-serif;background:none;border:0;border-bottom:3px solid transparent;cursor:pointer}
+.subnav a:hover,.subnav button:hover{color:#141B2D}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th{text-align:left;font-size:13px;font-weight:600;color:#566174;padding:12px 16px;border-bottom:1px solid #EBEEF3;white-space:nowrap}
+.tbl td{padding:14px 16px;border-bottom:1px solid #EBEEF3;vertical-align:middle}
+.line{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid #EBEEF3}
+.app{display:flex;align-items:center;gap:16px;width:100%;text-align:left;padding:18px 20px;border:0;border-top:1px solid #EBEEF3;background:#FFFFFF;font:inherit;color:#141B2D;cursor:pointer;box-sizing:border-box}
+.app:first-child{border-top:0}
+.app:hover{background:#F7F9FC}
+.linkbtn{background:none;border:0;padding:0;font:600 14px Inter,sans-serif;color:#1F4E9C;cursor:pointer;min-height:44px;text-align:left}
+@media (max-width: 640px){.wrap{padding-left:16px !important;padding-right:16px !important}h1{font-size:34px !important}h2{font-size:24px !important}.nav-inner{padding-top:8px;padding-bottom:8px}.navlink{padding:0 10px}}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-direction: column">
+  <header style="background: #141B2D; color: #FFFFFF">
+    <div class="wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; min-height: 64px; max-width: 1240px">
+      <a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; color: #FFFFFF; text-decoration: none; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 18px">
+        Lincoln Dads <span class="badge" style="background: #F2B544; color: #141B2D">Administration</span>
+      </a>
+      <div style="display: flex; gap: 18px; align-items: center; flex-wrap: wrap"><a href="AdminPasskey.dc.html" style="color: #E3EBF8; font-weight: 500; font-size: 14px">Passkeys</a><p style="color: #C9D1DE; font-size: 14px">alex@example.com</p></div>
+    </div>
+  </header>
+  <div style="border-bottom: 1px solid #E2E7EF">
+    <nav class="wrap subnav" aria-label="Administration" style="max-width: 1240px">
+      <a href="AdminQueue.dc.html">Applications <span class="badge" style="background: #1F4E9C; color: #FFFFFF">{{ pendingBadge }}</span></a>
+      <a href="AdminChapters.dc.html" aria-current="page" style="color: #141B2D; border-bottom-color: #1F4E9C">Chapters</a>
+      <a href="AdminChapters.dc.html#needs-leader">Needs a leader <span class="badge" style="background: #FDF0D5; color: #6B4A0B">{{ vacantBadge }}</span></a>
+      <a href="AdminChapters.dc.html#people">People</a>
+    </nav>
+  </div>
+
+  <main class="wrap" style="flex: 1; width: 100%; max-width: 820px; padding-top: 36px; padding-bottom: 72px; display: flex; flex-direction: column; gap: 28px">
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <a href="AdminChapters.dc.html" style="font-size: 14px; font-weight: 600; text-decoration: none">← All chapters</a>
+      <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap">
+        <h1 style="font-size: 36px; font-weight: 800">{{ chapterName }}</h1>
+        <span class="badge" style="{{ statusStyle }}">{{ statusLabel }}</span>
+      </div>
+      <p class="muted">{{ summary }} · <a href="Chapter.dc.html">Public page</a></p>
+    </div>
+
+    <sc-if value="{{ isVacant }}" hint-placeholder-val="{{ false }}">
+      <div style="padding: 14px 18px; border-radius: 12px; background: #FDF0D5; color: #3D3420; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center">
+        <p><strong>{{ chapterName }} has no leader.</strong> It stays listed, signup and RSVPs stay open, and its page offers “Apply to lead this chapter.” You can update or cancel its meetups below.</p>
+        <a class="btn btn-secondary" href="AdminQueue.dc.html">Review applications</a>
+      </div>
+    </sc-if>
+    <sc-if value="{{ isArchived }}" hint-placeholder-val="{{ false }}">
+      <div role="status" style="padding: 14px 18px; border-radius: 12px; background: #EEF1F5; color: #2F3746">
+        <p><strong>Archived.</strong> {{ chapterName }} is out of search and signup is closed. The public page stays at its link with its meetup history.</p>
+      </div>
+    </sc-if>
+
+    <section style="display: flex; flex-direction: column; gap: 14px" aria-labelledby="h-details">
+      <h2 id="h-details" style="font-size: 24px">Details</h2>
+      <sc-if value="{{ hasSaved }}" hint-placeholder-val="{{ false }}">
+        <div role="status" style="padding: 14px 16px; border-radius: 12px; background: #E7EEFA; color: #133266">
+          <p>{{ savedText }}</p>
+        </div>
+      </sc-if>
+      <sc-if value="{{ hasFormError }}" hint-placeholder-val="{{ false }}">
+        <div role="alert" style="padding: 12px 14px; border-radius: 10px; background: #FBEFEC; border: 1px solid #E3B9B1; color: #6E2418">
+          <p>{{ formError }}</p>
+        </div>
+      </sc-if>
+      <div>
+        <label class="label" for="cn">Chapter name</label>
+        <input id="cn" class="input" type="text" value="{{ fName }}" onChange="{{ onName }}" disabled="{{ isArchived }}">
+        <p class="muted" style="font-size: 13px; margin-top: 6px">Public link: lincolndads.com/chapters/{{ slug }}. The link is fixed at publication, so renaming the chapter never changes it.</p>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px">
+        <div>
+          <label class="label" for="dc">City</label>
+          <input id="dc" class="input" type="text" value="{{ fCity }}" onChange="{{ onCity }}" disabled="{{ isArchived }}">
+        </div>
+        <div>
+          <label class="label" for="ds">State</label>
+          <select id="ds" class="input" value="{{ fState }}" onChange="{{ onState }}" disabled="{{ isArchived }}">
+            <sc-for list="{{ stateOptions }}" as="o" hint-placeholder-count="3">
+              <option value="{{ o.v }}">{{ o.v }}</option>
+            </sc-for>
+          </select>
+        </div>
+        <div>
+          <label class="label" for="tz">Time zone</label>
+          <select id="tz" class="input" value="{{ fTz }}" onChange="{{ onTz }}" disabled="{{ isArchived }}">
+            <option value="America/New_York">Eastern (America/New_York)</option>
+            <option value="America/Chicago">Central (America/Chicago)</option>
+            <option value="America/Denver">Mountain (America/Denver)</option>
+            <option value="America/Phoenix">Mountain, no daylight time (America/Phoenix)</option>
+            <option value="America/Los_Angeles">Pacific (America/Los_Angeles)</option>
+            <option value="America/Anchorage">Alaska (America/Anchorage)</option>
+            <option value="Pacific/Honolulu">Hawaii (Pacific/Honolulu)</option>
+          </select>
+        </div>
+      </div>
+      <p class="muted" style="font-size: 14px">Changing the city or state re-resolves the coordinates location search uses for this chapter. Changing the time zone sets the default for new meetups only; existing meetups keep their own time zone.</p>
+      <button class="btn btn-primary" type="button" onClick="{{ saveDetails }}" disabled="{{ isArchived }}" style="align-self: flex-start">Save details</button>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 8px" aria-labelledby="h-leaders">
+      <h2 id="h-leaders" style="font-size: 24px">Leaders</h2>
+      <sc-if value="{{ addedNote }}" hint-placeholder-val="{{ false }}">
+        <p role="status" style="padding: 12px 14px; border-radius: 10px; background: #E7EEFA; color: #133266">{{ addedNote }}</p>
+      </sc-if>
+      <div>
+        <sc-for list="{{ leaders }}" as="l" hint-placeholder-count="2">
+          <div class="line">
+            <div>
+              <p style="font-weight: 600">{{ l.name }}</p>
+              <p class="muted" style="font-size: 14px">{{ l.email }} · since {{ l.since }}</p>
+            </div>
+            <button class="btn btn-secondary btn-sm" type="button" onClick="{{ l.ask }}" disabled="{{ isArchived }}">Remove…</button>
+          </div>
+        </sc-for>
+        <sc-if value="{{ noLeaders }}" hint-placeholder-val="{{ false }}">
+          <p class="muted" style="padding: 12px 0; border-top: 1px solid #EBEEF3">No leaders. Approve an application or add someone directly.</p>
+        </sc-if>
+      </div>
+      <sc-if value="{{ hasRemove }}" hint-placeholder-val="{{ false }}">
+        <div style="padding: 16px; border-radius: 12px; background: #FDF0D5; color: #3D3420; display: flex; flex-direction: column; gap: 10px">
+          <p style="font-weight: 700">Remove {{ removeName }} as a leader of {{ chapterName }}?</p>
+          <sc-if value="{{ removeIsLast }}" hint-placeholder-val="{{ false }}">
+            <p>{{ removeName }} is the last leader. Removing them leaves the chapter with no leader. It stays in the directory, signup and RSVPs stay open, its page offers “Apply to lead this chapter,” and it is listed under Needs a leader until you approve a replacement. You can still update or cancel its meetups from this page.</p>
+          </sc-if>
+          <sc-if value="{{ removeNotLast }}" hint-placeholder-val="{{ true }}">
+            <p>They lose access to this chapter’s meetups and RSVP lists. The other leaders keep theirs.</p>
+          </sc-if>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap">
+            <button class="btn btn-danger" type="button" onClick="{{ confirmRemove }}">Remove leader</button>
+            <button class="btn btn-secondary" type="button" onClick="{{ keepLeader }}">Keep leader</button>
+          </div>
+        </div>
+      </sc-if>
+      <form class="combo" onSubmit="{{ addLeader }}" style="margin-top: 8px">
+        <label class="sr" for="addl">Add a leader by email</label>
+        <input id="addl" class="input" type="email" placeholder="Add a leader by member email" value="{{ addEmail }}" onChange="{{ onAddEmail }}" disabled="{{ isArchived }}">
+        <button class="btn btn-secondary" type="submit" disabled="{{ isArchived }}">Add leader</button>
+      </form>
+      <sc-if value="{{ addError }}" hint-placeholder-val="{{ false }}">
+        <p class="err" style="margin-top: 0">{{ addError }}</p>
+      </sc-if>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 8px" aria-labelledby="h-meetups">
+      <h2 id="h-meetups" style="font-size: 24px">Upcoming meetups</h2>
+      <sc-if value="{{ hasMeetups }}" hint-placeholder-val="{{ true }}">
+        <div class="card" style="overflow: hidden">
+          <sc-for list="{{ meetups }}" as="m" hint-placeholder-count="3">
+            <div class="mrow" style="border-top: 0; border-bottom: 1px solid #EBEEF3">
+              <div style="flex: 1 1 240px; min-width: 0"><p style="font-weight: 600">{{ m.title }}</p><p class="muted" style="font-size: 14px">{{ m.meta }}</p></div>
+              <a class="btn btn-secondary btn-sm" href="MeetupManage.dc.html">Manage as administrator</a>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{ noMeetups }}" hint-placeholder-val="{{ false }}">
+        <p class="muted">No upcoming meetups.</p>
+      </sc-if>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 10px" aria-labelledby="h-roster">
+      <h2 id="h-roster" style="font-size: 24px">Active subscribers ({{ subscriberCount }})</h2>
+      <p class="muted" style="font-size: 14px">Visible to administrators only. Leaders see just the count.</p>
+      <div class="card" style="overflow-x: auto">
+        <table class="tbl">
+          <thead><tr><th scope="col">Name</th><th scope="col">Email</th><th scope="col">Subscribed</th></tr></thead>
+          <tbody>
+            <sc-for list="{{ roster }}" as="r" hint-placeholder-count="8">
+              <tr><td><strong>{{ r.name }}</strong></td><td>{{ r.email }}</td><td>{{ r.since }}</td></tr>
+            </sc-for>
+          </tbody>
+        </table>
+      </div>
+      <nav aria-label="Pages" style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between">
+        <p class="muted" style="font-size: 14px">Showing {{ rangeText }}</p>
+        <div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center">
+          <button class="btn btn-secondary" type="button" onClick="{{ prev }}" disabled="{{ atFirst }}">Previous</button>
+          <p class="muted" style="font-size: 14px; padding: 0 8px">Page {{ pageNumber }} of {{ pageCount }}</p>
+          <button class="btn btn-secondary" type="button" onClick="{{ next }}" disabled="{{ atLast }}">Next</button>
+        </div>
+      </nav>
+    </section>
+
+    <section class="card" style="padding: 22px; display: flex; flex-direction: column; gap: 12px; border-color: #E3B9B1" aria-labelledby="h-archive">
+      <h2 id="h-archive" style="font-size: 22px">Archive {{ chapterName }}</h2>
+      <sc-if value="{{ isArchived }}" hint-placeholder-val="{{ false }}">
+        <p role="status" style="padding: 12px 14px; border-radius: 10px; background: #EEF1F5">Archived. It no longer appears in search and signup is closed. The public page stays at its link with its history.</p>
+      </sc-if>
+      <sc-if value="{{ notArchived }}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <p class="muted" style="font-size: 14px">Archiving removes the chapter from search and closes signup. Every upcoming meetup must be canceled first.</p>
+          <sc-if value="{{ isBlocked }}" hint-placeholder-val="{{ false }}">
+            <div role="alert" style="padding: 12px 14px; border-radius: 10px; background: #FBEFEC; color: #6E2418; display: flex; flex-direction: column; gap: 8px">
+              <p style="font-weight: 700">Cancel these meetups before archiving:</p>
+              <sc-for list="{{ blockers }}" as="m" hint-placeholder-count="3">
+                <div style="background: #FFFFFF; border-radius: 8px; padding: 8px 8px 8px 12px; display: flex; flex-direction: column; gap: 10px">
+                  <div style="display: flex; justify-content: space-between; gap: 10px; align-items: center; flex-wrap: wrap">
+                    <span style="font-size: 14px; color: #141B2D">{{ m.label }}</span>
+                    <sc-if value="{{ m.closed }}" hint-placeholder-val="{{ true }}">
+                      <button class="btn btn-ghost-danger btn-sm" type="button" onClick="{{ m.open }}">Cancel…</button>
+                    </sc-if>
+                  </div>
+                  <sc-if value="{{ m.isOpen }}" hint-placeholder-val="{{ false }}">
+                    <div style="display: flex; flex-direction: column; gap: 10px; color: #141B2D; padding-right: 4px">
+                      <div>
+                        <label class="label" for="cr-{{ m.id }}">Reason <span class="muted" style="font-weight: 400">(optional, shown publicly and in the email)</span></label>
+                        <textarea id="cr-{{ m.id }}" class="input" value="{{ cancelReason }}" onChange="{{ onCancelReason }}"></textarea>
+                      </div>
+                      <p style="font-size: 14px">Cancels this meetup and notifies {{ m.notify }} people. This can’t be undone.</p>
+                      <div style="display: flex; gap: 10px; flex-wrap: wrap">
+                        <button class="btn btn-danger btn-sm" type="button" onClick="{{ m.confirm }}">Cancel and notify {{ m.notify }}</button>
+                        <button class="btn btn-secondary btn-sm" type="button" onClick="{{ m.close }}">Keep it</button>
+                      </div>
+                    </div>
+                  </sc-if>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ archiveClosed }}" hint-placeholder-val="{{ true }}">
+            <button class="btn btn-ghost-danger" type="button" onClick="{{ tryArchive }}" style="align-self: flex-start">Archive chapter…</button>
+          </sc-if>
+          <sc-if value="{{ archiveConfirm }}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 14px; border-radius: 12px; background: #FDF0D5; display: flex; flex-direction: column; gap: 10px">
+              <p style="color: #3D3420"><strong>Archive {{ chapterName }}?</strong> It leaves search results and signup closes for its {{ subscriberCount }} subscribers. The public page and meetup history stay at the same link.</p>
+              <div style="display: flex; gap: 10px; flex-wrap: wrap">
+                <button class="btn btn-danger" type="button" onClick="{{ doArchive }}">Archive chapter</button>
+                <button class="btn btn-secondary" type="button" onClick="{{ cancelArchive }}">Not now</button>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+      </sc-if>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["published","vacant","last-leader","archive-blocked","archive-confirm","archived"],"default":"published"},"$preview":{"width":1280,"height":2600}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {};
+  }
+  chapterOf(p) {
+    if (p === 'vacant') return { id: 'ph', name: 'Park Hill Dads', city: 'Denver', st: 'Colorado', tz: 'America/Denver', slug: 'park-hill-dads', subs: 17, offset: 7, leaders: [], meetups: [{ id: 'p1', title: 'Park Hill coffee and playground', meta: 'Sat, Nov 21 · 9:00 AM MST · 5 going · 2 can’t go', label: 'Sat, Nov 21 · Park Hill coffee and playground', notify: 16 }] };
+    return { id: 'dld', name: 'Drinking Lincoln Dads', city: 'Denver', st: 'Colorado', tz: 'America/Denver', slug: 'drinking-lincoln-dads', subs: 48, offset: 0, leaders: p === 'last-leader' ? ['ryan'] : ['ryan', 'alex'], meetups: [
+      { id: 'a', title: 'November DLD', meta: 'Thu, Nov 19 · 8:00 PM MST · 11 going · 4 can’t go', label: 'Thu, Nov 19 · November DLD', notify: 46 },
+      { id: 'b', title: 'Saturday morning at Wash Park, kids welcome', meta: 'Sat, Dec 5 · 9:30 AM MST · invitation not sent · 2 going · 1 can’t go', label: 'Sat, Dec 5 · Saturday morning at Wash Park', notify: 3 },
+      { id: 'c', title: 'Holiday DLD', meta: 'Thu, Dec 17 · 8:00 PM MST · 6 going', label: 'Thu, Dec 17 · Holiday DLD', notify: 44 }
+    ] };
+  }
+  cur() {
+    var p = this.props.state ?? 'published';
+    if (this.state.__p === p) return this.state;
+    var c = this.chapterOf(p);
+    var base = { __p: p, fName: c.name, fCity: c.city, fState: c.st, fTz: c.tz, bName: c.name, bCity: c.city, bState: c.st, bTz: c.tz, saved: '', formError: '', leaders: c.leaders, removing: '', addEmail: '', addError: '', added: '', canceled: {}, cancelOpen: '', cancelReason: '', archive: '', archived: false, page: 0 };
+    var allCanceled = {}; c.meetups.forEach(function (m) { allCanceled[m.id] = true; });
+    var init = { 'last-leader': { removing: 'ryan' }, 'archive-blocked': { archive: 'blocked' }, 'archive-confirm': { canceled: allCanceled, archive: 'confirm' }, 'archived': { canceled: allCanceled, archived: true } };
+    return Object.assign(base, init[p]);
+  }
+  put(patch) { this.setState(Object.assign({}, this.cur(), patch)); }
+  renderVals() {
+    var self = this;
+    var p = this.props.state ?? 'published';
+    var s = this.cur();
+    var ch = this.chapterOf(p);
+    var people = { ryan: { name: 'Ryan G.', email: 'ryan@example.com', since: 'Aug 2026' }, alex: { name: 'Alex Martinez', email: 'alex@example.com', since: 'Oct 2026' }, jordan: { name: 'Jordan Price', email: 'jordan@example.com', since: 'just now' } };
+    var leaders = s.leaders.map(function (id) { return Object.assign({ ask: function () { self.put({ removing: id }); } }, people[id]); });
+    var removeIsLast = !!s.removing && s.leaders.length === 1;
+    var meetups = ch.meetups.filter(function (m) { return !s.canceled[m.id]; });
+    var blockers = meetups.map(function (m) {
+      var open = s.cancelOpen === m.id;
+      return { id: m.id, label: m.label, notify: String(m.notify), closed: !open, isOpen: open, open: function () { self.put({ cancelOpen: m.id, cancelReason: '' }); }, close: function () { self.put({ cancelOpen: '', cancelReason: '' }); }, confirm: function () { var cc = Object.assign({}, self.cur().canceled); cc[m.id] = true; self.put({ canceled: cc, cancelOpen: '', cancelReason: '' }); } };
+    });
+    var vacant = s.leaders.length === 0 && !s.archived;
+    var states = ['Alabama','Alaska','Arizona','Arkansas','California','Colorado','Connecticut','Delaware','Florida','Georgia','Hawaii','Idaho','Illinois','Indiana','Iowa','Kansas','Kentucky','Louisiana','Maine','Maryland','Massachusetts','Michigan','Minnesota','Mississippi','Missouri','Montana','Nebraska','Nevada','New Hampshire','New Jersey','New Mexico','New York','North Carolina','North Dakota','Ohio','Oklahoma','Oregon','Pennsylvania','Rhode Island','South Carolina','South Dakota','Tennessee','Texas','Utah','Vermont','Virginia','Washington','West Virginia','Wisconsin','Wyoming'];
+    var firsts = ['Marcus', 'Ben', 'Luis', 'Sam', 'Andre', 'Ray', 'Kevin', 'Eli', 'Nate', 'Owen', 'Mike', 'Dan', 'Tom'];
+    var lasts = ['Taylor', 'Olsen', 'Fischer', 'Kim', 'Brooks', 'Hall'];
+    var months = ['Nov 2026', 'Oct 2026', 'Sep 2026', 'Aug 2026', 'Jun 2026', 'Mar 2026'];
+    var roster = [];
+    for (var i = 0; i < ch.subs; i++) {
+      var k = i + ch.offset;
+      var f = firsts[k % firsts.length], l = lasts[Math.floor(k / firsts.length) % lasts.length];
+      roster.push({ name: f + ' ' + l, email: f.toLowerCase() + '.' + l.toLowerCase() + '@example.com', since: months[k % months.length] });
+    }
+    var size = 8;
+    var pageCount = Math.max(1, Math.ceil(roster.length / size));
+    var page = Math.min(s.page, pageCount - 1);
+    var start = page * size;
+    var slice = roster.slice(start, start + size);
+    var archived = s.archived;
+    var statusLabel = archived ? 'Archived' : vacant ? 'Needs a leader' : 'Published';
+    var slugNote = ch.slug;
+    var removeName = s.removing && people[s.removing] ? people[s.removing].name : '';
+    return {
+      pendingBadge: '3',
+      vacantBadge: String((ch.id === 'ph' ? (vacant ? 1 : 0) : 1) + (ch.id === 'dld' && vacant ? 1 : 0)),
+      chapterName: ch.name,
+      statusLabel: statusLabel,
+      statusStyle: archived ? 'background: #EEF1F5; color: #3F4A5A' : vacant ? 'background: #FDF0D5; color: #6B4A0B' : 'background: #E7EEFA; color: #1F4E9C',
+      summary: 'Denver, Colorado · America/Denver · ' + ch.subs + ' active subscribers',
+      isVacant: vacant,
+      isArchived: archived,
+      notArchived: !archived,
+      slug: slugNote,
+      fName: s.fName, onName: function (e) { self.put({ fName: e.target.value, saved: '', formError: '' }); },
+      fCity: s.fCity, onCity: function (e) { self.put({ fCity: e.target.value, saved: '', formError: '' }); },
+      fState: s.fState, onState: function (e) { self.put({ fState: e.target.value, saved: '', formError: '' }); },
+      fTz: s.fTz, onTz: function (e) { self.put({ fTz: e.target.value, saved: '', formError: '' }); },
+      stateOptions: states.map(function (n) { return { v: n }; }),
+      hasSaved: !!s.saved,
+      savedText: s.saved,
+      hasFormError: !!s.formError,
+      formError: s.formError,
+      saveDetails: function () {
+        var c = self.cur();
+        if (!c.fName.trim() || !c.fCity.trim() || !c.fState || !c.fTz) { self.put({ formError: 'Name, city, state and time zone are all required.', saved: '' }); return; }
+        var parts = [];
+        if (c.fName !== c.bName) parts.push('the name');
+        if (c.fCity !== c.bCity || c.fState !== c.bState) parts.push('the location');
+        if (c.fTz !== c.bTz) parts.push('the time zone');
+        if (!parts.length) { self.put({ formError: 'Nothing has changed yet.', saved: '' }); return; }
+        var text = 'Saved ' + parts.join(' and ') + '. The public link did not change.';
+        if (c.fCity !== c.bCity || c.fState !== c.bState) text += ' Search coordinates were re-resolved for ' + c.fCity + ', ' + c.fState + '.';
+        if (c.fTz !== c.bTz) text += ' Existing meetups keep their own time zone.';
+        self.put({ bName: c.fName, bCity: c.fCity, bState: c.fState, bTz: c.fTz, saved: text, formError: '' });
+      },
+      leaders: leaders,
+      noLeaders: leaders.length === 0,
+      hasRemove: !!s.removing,
+      removeName: removeName,
+      removeIsLast: removeIsLast,
+      removeNotLast: !removeIsLast,
+      confirmRemove: function () { var c = self.cur(); self.put({ leaders: c.leaders.filter(function (x) { return x !== c.removing; }), removing: '', added: '' }); },
+      keepLeader: function () { self.put({ removing: '' }); },
+      addEmail: s.addEmail,
+      onAddEmail: function (e) { self.put({ addEmail: e.target.value, addError: '' }); },
+      addError: s.addError,
+      addedNote: s.added,
+      addLeader: function (e) {
+        e.preventDefault();
+        var c = self.cur();
+        var em = c.addEmail.trim().toLowerCase();
+        var map = { 'jordan@example.com': 'jordan', 'ryan@example.com': 'ryan', 'alex@example.com': 'alex' };
+        if (!em) { self.put({ addError: 'Enter the member’s email address.' }); return; }
+        if (!map[em]) { self.put({ addError: 'No verified member has that email address. They need to sign in once first.' }); return; }
+        if (c.leaders.indexOf(map[em]) >= 0) { self.put({ addError: people[map[em]].name + ' already leads this chapter.' }); return; }
+        self.put({ leaders: c.leaders.concat([map[em]]), addEmail: '', addError: '', added: people[map[em]].name + ' now leads ' + ch.name + '.' });
+      },
+      hasMeetups: meetups.length > 0,
+      noMeetups: meetups.length === 0,
+      meetups: meetups,
+      subscriberCount: String(ch.subs),
+      roster: slice,
+      rangeText: (start + 1) + '–' + (start + slice.length) + ' of ' + roster.length,
+      pageNumber: String(page + 1),
+      pageCount: String(pageCount),
+      atFirst: page === 0,
+      atLast: page === pageCount - 1,
+      prev: function () { self.put({ page: Math.max(0, page - 1) }); },
+      next: function () { self.put({ page: Math.min(pageCount - 1, page + 1) }); },
+      isBlocked: s.archive === 'blocked' && meetups.length > 0,
+      blockers: blockers,
+      cancelReason: s.cancelReason,
+      onCancelReason: function (e) { self.put({ cancelReason: e.target.value }); },
+      archiveClosed: s.archive !== 'confirm',
+      archiveConfirm: s.archive === 'confirm',
+      tryArchive: function () { var c = self.cur(); var left = ch.meetups.filter(function (m) { return !c.canceled[m.id]; }); self.put({ archive: left.length ? 'blocked' : 'confirm' }); },
+      cancelArchive: function () { self.put({ archive: '' }); },
+      doArchive: function () { self.put({ archived: true, archive: '' }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

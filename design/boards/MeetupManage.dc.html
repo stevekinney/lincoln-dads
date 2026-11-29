@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lincoln Dads: manage meetup</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF;color:#141B2D;font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.5}
+a{color:#1F4E9C}a:hover{color:#133266}
+h1,h2,h3{font-family:'Bricolage Grotesque',Inter,sans-serif;letter-spacing:-0.01em;margin:0;line-height:1.15}
+p{margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px;box-sizing:border-box}
+.nav{background:#FFFFFF;border-bottom:1px solid #E2E7EF}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;min-height:72px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#141B2D;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:20px}
+.brand:hover{color:#141B2D}
+.navlinks{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.navlink{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:8px;text-decoration:none;color:#141B2D;font-weight:500}
+.navlink:hover{background:#F0F4FA;color:#141B2D}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;font:600 15px Inter,sans-serif;text-decoration:none;cursor:pointer;border:1px solid transparent;box-sizing:border-box}
+.btn-primary{background:#1F4E9C;color:#FFFFFF}.btn-primary:hover{background:#173D7A;color:#FFFFFF}
+.btn-secondary{background:#FFFFFF;color:#141B2D;border-color:#C9D2DF}.btn-secondary:hover{background:#F0F4FA;color:#141B2D}
+.btn-danger{background:#A33A2A;color:#FFFFFF}.btn-danger:hover{background:#86301F;color:#FFFFFF}
+.btn-ghost-danger{background:#FFFFFF;color:#A33A2A;border-color:#E3B9B1}.btn-ghost-danger:hover{background:#FBEFEC;color:#86301F}
+.btn-sm{min-height:44px;padding:0 12px;font-size:14px}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.card{background:#FFFFFF;border:1px solid #E2E7EF;border-radius:16px;box-sizing:border-box}
+.label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.input{box-sizing:border-box;width:100%;min-height:48px;padding:10px 14px;border:1px solid #AFBACB;border-radius:10px;font:16px Inter,sans-serif;color:#141B2D;background:#FFFFFF}
+.input:focus{outline:3px solid #9DB9E6;border-color:#1F4E9C}
+.input[disabled]{background:#F5F7FB;color:#566174}
+textarea.input{min-height:96px;resize:vertical}
+.combo{display:flex;align-items:stretch;width:100%}
+.combo .input{border-top-right-radius:0;border-bottom-right-radius:0;border-right:0;flex:1 1 auto;min-width:0;width:auto}
+.combo .btn{border-top-left-radius:0;border-bottom-left-radius:0;flex:none}
+.sr{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.err{color:#A33A2A;font-size:14px;margin-top:6px}
+.muted{color:#566174}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:600}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#566174}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #C9D2DF;background:#FFFFFF;font:600 14px Inter,sans-serif;color:#141B2D;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.pg{min-width:44px;min-height:44px;border-radius:10px;border:1px solid #C9D2DF;background:#FFFFFF;font:600 15px Inter,sans-serif;color:#141B2D;cursor:pointer}
+.mrow{display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:16px 20px;border-top:1px solid #EBEEF3;text-decoration:none;color:#141B2D}
+.mrow:hover{background:#F7F9FC;color:#141B2D}
+.stat{padding:18px 20px;display:flex;flex-direction:column;gap:2px}
+.stat strong{font-family:'Bricolage Grotesque',sans-serif;font-size:34px;line-height:1}
+.person{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;border-top:1px solid #EBEEF3}
+.avatar{width:36px;height:36px;border-radius:999px;background:#E7EEFA;color:#1F4E9C;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex:none}
+.switch{position:relative;width:52px;height:30px;border-radius:999px;border:0;cursor:pointer;flex:none;padding:0}
+.switch span{position:absolute;top:3px;width:24px;height:24px;border-radius:999px;background:#FFFFFF;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.email{border:1px solid #E2E7EF;border-radius:12px;overflow:hidden;background:#FFFFFF}
+.email-head{padding:12px 16px;background:#F7F9FC;border-bottom:1px solid #EBEEF3;font-size:13px;display:flex;flex-direction:column;gap:2px}
+.subnav{display:flex;gap:4px;flex-wrap:wrap}
+.subnav a,.subnav button{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 14px;text-decoration:none;color:#3F4A5A;font:600 16px Inter,sans-serif;background:none;border:0;border-bottom:3px solid transparent;cursor:pointer}
+.subnav a:hover,.subnav button:hover{color:#141B2D}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th{text-align:left;font-size:13px;font-weight:600;color:#566174;padding:12px 16px;border-bottom:1px solid #EBEEF3;white-space:nowrap}
+.tbl td{padding:14px 16px;border-bottom:1px solid #EBEEF3;vertical-align:middle}
+.line{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid #EBEEF3}
+.app{display:flex;align-items:center;gap:16px;width:100%;text-align:left;padding:18px 20px;border:0;border-top:1px solid #EBEEF3;background:#FFFFFF;font:inherit;color:#141B2D;cursor:pointer;box-sizing:border-box}
+.app:first-child{border-top:0}
+.app:hover{background:#F7F9FC}
+.linkbtn{background:none;border:0;padding:0;font:600 14px Inter,sans-serif;color:#1F4E9C;cursor:pointer;min-height:44px;text-align:left}
+@media (max-width: 640px){.wrap{padding-left:16px !important;padding-right:16px !important}h1{font-size:34px !important}h2{font-size:24px !important}.nav-inner{padding-top:8px;padding-bottom:8px}.navlink{padding:0 10px}}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-direction: column">
+  <sc-if value="{{ isAdminView }}" hint-placeholder-val="{{ false }}">
+  <header style="background: #141B2D; color: #FFFFFF">
+    <div class="wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; min-height: 64px; max-width: 1240px">
+      <a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; color: #FFFFFF; text-decoration: none; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 18px">
+        Lincoln Dads <span class="badge" style="background: #F2B544; color: #141B2D">Administration</span>
+      </a>
+      <div style="display: flex; gap: 18px; align-items: center; flex-wrap: wrap"><a href="AdminPasskey.dc.html" style="color: #E3EBF8; font-weight: 500; font-size: 14px">Passkeys</a><p style="color: #C9D1DE; font-size: 14px">alex@example.com</p></div>
+    </div>
+  </header>
+  </sc-if>
+  <sc-if value="{{ isLeaderView }}" hint-placeholder-val="{{ true }}">
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="Main.dc.html">
+        Lincoln Dads
+      </a>
+      <nav class="navlinks" aria-label="Main">
+        <a class="navlink" href="Main.dc.html">Find a chapter</a>
+        <a class="navlink" href="LeaderDashboard.dc.html" aria-current="page" style="background: #F0F4FA">Leader dashboard</a>
+        <a class="navlink" href="Profile.dc.html">Alex M.</a>
+      </nav>
+    </div>
+  </header>
+  </sc-if>
+
+  <main style="flex: 1">
+    <section class="wrap" style="padding-top: 36px; padding-bottom: 72px; display: flex; flex-direction: column; gap: 24px">
+      <sc-if value="{{ isAdminView }}" hint-placeholder-val="{{ false }}">
+        <div role="status" style="padding: 16px 18px; border-radius: 12px; background: #FDF0D5; color: #3D3420; display: flex; flex-direction: column; gap: 4px">
+          <p style="font-weight: 700">Park Hill Dads has no leader. You’re acting as an administrator.</p>
+          <p>You can update or cancel this meetup, and everyone is notified under the usual rules. To fill the vacancy, <a href="AdminQueue.dc.html">review applications</a>.</p>
+        </div>
+      </sc-if>
+
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <a href="{{ backHref }}" style="font-size: 14px; font-weight: 600; text-decoration: none">{{ backLabel }}</a>
+        <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap">
+          <h1 style="font-size: 38px; font-weight: 800">{{ heading }}</h1>
+          <span class="badge" style="{{ statusStyle }}">{{ statusLabel }}</span>
+        </div>
+        <p class="muted">{{ whenLine }} · {{ venueLine }} · <a href="Meetup.dc.html">Public page</a></p>
+      </div>
+
+      <sc-if value="{{ isCanceled }}" hint-placeholder-val="{{ false }}">
+        <div role="status" style="padding: 16px 18px; border-radius: 12px; background: #F5E3DF; color: #4A2018; display: flex; flex-direction: column; gap: 4px">
+          <p style="font-weight: 700; color: #8A2E20">Canceled {{ canceledOn }}. RSVPs are closed.</p>
+          <p>{{ canceledLine }}</p>
+          <sc-if value="{{ hasReason }}" hint-placeholder-val="{{ true }}">
+            <p style="margin-top: 6px"><strong>Reason shown publicly and in the email:</strong> “{{ reasonText }}”</p>
+          </sc-if>
+          <sc-if value="{{ noReason }}" hint-placeholder-val="{{ false }}">
+            <p style="margin-top: 6px">No reason was given. The public page and the email say only that the meetup was canceled.</p>
+          </sc-if>
+        </div>
+      </sc-if>
+      <sc-if value="{{ savedBanner }}" hint-placeholder-val="{{ false }}">
+        <div role="status" style="padding: 16px 18px; border-radius: 12px; background: #E7EEFA; color: #133266">
+          <p><strong>Saved.</strong> RSVPs were kept. An update email about the change to {{ savedWhat }} is queued for {{ notifyTotal }} people, one each.</p>
+        </div>
+      </sc-if>
+      <sc-if value="{{ isPast }}" hint-placeholder-val="{{ false }}">
+        <div style="padding: 14px 18px; border-radius: 12px; background: #F5F7FB; color: #2F3746">
+          <p>This meetup already happened, so it is read-only. RSVPs closed when it started.</p>
+        </div>
+      </sc-if>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px">
+        <sc-for list="{{ stats }}" as="t" hint-placeholder-count="4">
+          <div class="card stat"><strong>{{ t.value }}</strong><span class="muted">{{ t.label }}</span></div>
+        </sc-for>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+        <div class="card" style="flex: 999 1 460px; min-width: 0; overflow: hidden">
+          <div style="padding: 18px 20px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: center">
+            <h2 style="font-size: 22px">RSVPs</h2>
+            <p class="muted" style="font-size: 14px">{{ rsvpNote }}</p>
+          </div>
+          <sc-for list="{{ people }}" as="p" hint-placeholder-count="8">
+            <div class="person">
+              <div style="display: flex; align-items: center; gap: 12px">
+                <span class="avatar" aria-hidden="true">{{ p.initials }}</span>
+                <span style="font-weight: 500">{{ p.name }}</span>
+              </div>
+              <span class="badge" style="{{ p.style }}">{{ p.response }}</span>
+            </div>
+          </sc-for>
+        </div>
+
+        <aside style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+          <sc-if value="{{ canSendLater }}" hint-placeholder-val="{{ false }}">
+            <div class="card" style="padding: 22px; display: flex; flex-direction: column; gap: 14px">
+              <h2 style="font-size: 20px">Invitation not sent</h2>
+              <p class="muted" style="font-size: 14px">This meetup is public and taking RSVPs. You can email its invitation once.</p>
+              <sc-if value="{{ confirmClosed }}" hint-placeholder-val="{{ true }}">
+                <button class="btn btn-primary" type="button" onClick="{{ openSend }}" style="align-self: flex-start">Send invitation now…</button>
+              </sc-if>
+              <sc-if value="{{ sendOpen }}" hint-placeholder-val="{{ false }}">
+                <div style="padding: 14px; border-radius: 12px; background: #FDF0D5; display: flex; flex-direction: column; gap: 10px">
+                  <p style="color: #3D3420">Send the invitation below to the <strong>48 people subscribed right now</strong>? This can only happen once per meetup.</p>
+                  <div style="display: flex; gap: 10px; flex-wrap: wrap">
+                    <button class="btn btn-primary" type="button" onClick="{{ sendNow }}">Send to 48 subscribers</button>
+                    <button class="btn btn-secondary" type="button" onClick="{{ closeSend }}">Not yet</button>
+                  </div>
+                </div>
+              </sc-if>
+              <div style="display: flex; flex-direction: column; gap: 8px">
+                <p class="eyebrow">Email preview</p>
+                <div class="email">
+                  <div class="email-head">
+                    <span><strong>From:</strong> Lincoln Dads &lt;meetups@lincolndads.com&gt;</span>
+                    <span><strong>Subject:</strong> {{ subject }}</span>
+                  </div>
+                  <div style="padding: 18px; display: flex; flex-direction: column; gap: 12px; font-size: 15px">
+                    <p style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800">You’re invited</p>
+                    <p><strong>{{ label }}</strong><br>{{ venueName }}<br>{{ address }}<br>{{ whenLong }}</p>
+                    <span class="btn btn-primary" style="align-self: flex-start; pointer-events: none">View the meetup and RSVP</span>
+                    <p class="muted" style="font-size: 12px; border-top: 1px solid #EBEEF3; padding-top: 10px">You get this because you subscribed to Drinking Lincoln Dads. Unsubscribe from this chapter.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ justSent }}" hint-placeholder-val="{{ false }}">
+            <div role="status" style="padding: 16px 18px; border-radius: 12px; background: #E7EEFA; color: #133266">
+              <p><strong>Invitation queued for 48 subscribers.</strong> This can only happen once per meetup.</p>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ canChange }}" hint-placeholder-val="{{ true }}">
+            <div class="card" style="padding: 22px; display: flex; flex-direction: column; gap: 14px">
+              <h2 style="font-size: 20px">Change date, time or venue</h2>
+              <sc-if value="{{ hasFormErrors }}" hint-placeholder-val="{{ false }}">
+                <div role="alert" style="padding: 12px 14px; border-radius: 10px; background: #FBEFEC; border: 1px solid #E3B9B1; color: #6E2418">
+                  <p>{{ formError }}</p>
+                </div>
+              </sc-if>
+              <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+                <div>
+                  <label class="label" for="d">Date</label>
+                  <input id="d" class="input" type="date" value="{{ fDate }}" onChange="{{ onDate }}">
+                </div>
+                <div>
+                  <label class="label" for="t">Time</label>
+                  <input id="t" class="input" type="time" value="{{ fTime }}" onChange="{{ onTime }}">
+                </div>
+              </div>
+              <div>
+                <label class="label" for="v">Venue name</label>
+                <input id="v" class="input" type="text" value="{{ fVenue }}" onChange="{{ onVenue }}">
+              </div>
+              <div>
+                <label class="label" for="a">Address</label>
+                <input id="a" class="input" type="text" value="{{ fAddress }}" onChange="{{ onAddress }}">
+              </div>
+              <p class="muted" style="font-size: 14px">{{ notifyLine }}</p>
+              <button class="btn btn-primary" type="button" onClick="{{ saveUpdate }}">Save and notify {{ notifyTotal }} people</button>
+            </div>
+
+            <div class="card" style="padding: 22px; display: flex; flex-direction: column; gap: 14px; border-color: #E3B9B1">
+              <h2 style="font-size: 20px; color: #86301F">Cancel meetup</h2>
+              <sc-if value="{{ cancelClosed }}" hint-placeholder-val="{{ true }}">
+                <p class="muted" style="font-size: 14px">Cancellation is final and closes RSVPs. To try again later, create a new meetup.</p>
+                <button class="btn btn-ghost-danger" type="button" onClick="{{ openCancel }}" style="align-self: flex-start">Cancel this meetup…</button>
+              </sc-if>
+              <sc-if value="{{ cancelOpen }}" hint-placeholder-val="{{ false }}">
+                <div>
+                  <label class="label" for="r">Reason <span class="muted" style="font-weight: 400">(optional, shown publicly and in the email)</span></label>
+                  <textarea id="r" class="input" placeholder="e.g. The venue double-booked us." value="{{ reason }}" onChange="{{ onReason }}"></textarea>
+                </div>
+                <p style="font-size: 14px">{{ cancelNotifyLine }}</p>
+                <p style="font-size: 14px; font-weight: 600">Cancel this meetup? This can’t be undone.</p>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap">
+                  <button class="btn btn-danger" type="button" onClick="{{ doCancel }}">Cancel meetup</button>
+                  <button class="btn btn-secondary" type="button" onClick="{{ closeCancel }}">Keep it</button>
+                </div>
+              </sc-if>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isCanceled }}" hint-placeholder-val="{{ false }}">
+            <div class="card" style="padding: 22px; display: flex; flex-direction: column; gap: 12px">
+              <h2 style="font-size: 20px">Plans came back together?</h2>
+              <p class="muted" style="font-size: 14px">Create a new meetup with its own link. RSVPs start from zero.</p>
+              <sc-if value="{{ isLeaderView }}" hint-placeholder-val="{{ true }}">
+                <a class="btn btn-primary" href="MeetupEditor.dc.html" style="align-self: flex-start">New meetup</a>
+              </sc-if>
+            </div>
+          </sc-if>
+        </aside>
+      </div>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["upcoming-sent","upcoming-unsent","past","canceled-reason","canceled-no-reason","administrator"],"default":"upcoming-sent"},"$preview":{"width":1280,"height":1700}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {};
+  }
+  data(p) {
+    var D = {
+      'upcoming-sent': { title: 'November DLD', venue: 'Joe Wily’s', address: '1310 S Broadway, Denver, CO 80210', date: '2026-11-19', time: '20:00', going: 11, cant: 4, invited: 46, invitedOn: 'Nov 2', rsvped: 15, extra: 31 },
+      'upcoming-unsent': { title: 'Saturday morning at Wash Park, kids welcome', venue: 'Washington Park picnic shelter', address: '701 S Franklin St, Denver, CO 80209', date: '2026-12-05', time: '09:30', going: 2, cant: 1, invited: 0, rsvped: 3, extra: 0 },
+      'past': { title: '', venue: 'Spot Bar and Grill', address: '98 S Pennsylvania St, Denver, CO 80209', date: '2026-10-22', time: '20:00', going: 9, cant: 3, invited: 44, invitedOn: 'Oct 5', rsvped: 12, extra: 0 },
+      'canceled-reason': { title: 'Trunk-or-treat meetup', venue: 'Washington Park south lot', address: 'E Louisiana Ave and S Franklin St, Denver, CO 80209', date: '2026-10-31', time: '17:30', going: 4, cant: 1, invited: 44, invitedOn: 'Oct 12', rsvped: 5, extra: 38, canceledOn: 'Oct 28', reason: 'The park closed the lot for a school event.' },
+      'canceled-no-reason': { title: '', venue: 'Origins Sports Bar and Grill', address: '266 S Downing St Unit B, Denver, CO 80209', date: '2026-06-25', time: '20:00', going: 7, cant: 1, invited: 44, invitedOn: 'Jun 1', rsvped: 8, extra: 36, canceledOn: 'Jun 22', reason: '' },
+      'administrator': { title: 'Park Hill coffee and playground', venue: 'Hilltop Coffee Bar', address: '4801 E 23rd Ave, Denver, CO 80207', date: '2026-11-21', time: '09:00', going: 5, cant: 2, invited: 16, invitedOn: 'Nov 4', rsvped: 7, extra: 9 }
+    };
+    return D[p] || D['upcoming-sent'];
+  }
+  cur() {
+    var p = this.props.state ?? 'upcoming-sent';
+    if (this.state.__p === p) return this.state;
+    var d = this.data(p);
+    var canceled = p.indexOf('canceled') === 0;
+    return { __p: p, bDate: d.date, bTime: d.time, bVenue: d.venue, bAddress: d.address, fDate: d.date, fTime: d.time, fVenue: d.venue, fAddress: d.address, saved: '', formError: '', cancel: false, reason: canceled ? d.reason : '', canceled: canceled, sendOpen: false, mailed: false, justSent: false };
+  }
+  put(patch) { this.setState(Object.assign({}, this.cur(), patch)); }
+  renderVals() {
+    var self = this;
+    var p = this.props.state ?? 'upcoming-sent';
+    var s = this.cur();
+    var d = this.data(p);
+    var NOW = '2026-11-10T09:00';
+    var isPast = p === 'past';
+    var admin = p === 'administrator';
+    var canceled = s.canceled;
+    var invitationSent = d.invited > 0 || s.mailed;
+    var extra = s.mailed ? 46 : d.extra;
+    var notifyTotal = d.rsvped + extra;
+    function clock(t) { var h = parseInt(t.split(':')[0], 10); return ((h % 12) || 12) + ':' + (t.split(':')[1] || '00') + (h < 12 ? ' AM' : ' PM'); }
+    function zone(ds) {
+      try {
+        var q = ds.split('-');
+        var parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Denver', timeZoneName: 'short' }).formatToParts(new Date(Date.UTC(+q[0], +q[1] - 1, +q[2], 19)));
+        for (var i = 0; i < parts.length; i++) if (parts[i].type === 'timeZoneName') return parts[i].value;
+      } catch (e) {}
+      return 'MT';
+    }
+    var WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    var WDL = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    var MO = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    var MOL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    var q = s.bDate.split('-');
+    var dt = new Date(+q[0], +q[1] - 1, +q[2]);
+    var label = d.title || s.bVenue;
+    var shortWhen = WD[dt.getDay()] + ' ' + MO[dt.getMonth()] + ' ' + dt.getDate() + ' at ' + clock(s.bTime);
+    var whenLine = WD[dt.getDay()] + ', ' + MO[dt.getMonth()] + ' ' + dt.getDate() + ', ' + dt.getFullYear() + ' · ' + clock(s.bTime) + ' ' + zone(s.bDate);
+    var longWhen = WDL[dt.getDay()] + ', ' + MOL[dt.getMonth()] + ' ' + dt.getDate() + ', ' + dt.getFullYear() + ' · ' + clock(s.bTime) + ' ' + zone(s.bDate);
+    var GOING = ['Marcus T.', 'Ben O.', 'Ryan G.', 'Alex M.', 'Chris W.', 'Jordan P.', 'Luis F.', 'Sam K.', 'Andre B.', 'Ray H.', 'Kevin L.', 'Mike D.', 'Dan R.'];
+    var CANT = ['Tom S.', 'Eli G.', 'Nate V.', 'Owen D.'];
+    var people = GOING.slice(0, d.going).map(function (n) { return [n, 'g']; }).concat(CANT.slice(0, d.cant).map(function (n) { return [n, 'n']; }));
+    var people2 = people.map(function (n) {
+      var parts = n[0].split(' ');
+      return { name: n[0], initials: parts[0][0] + parts[1][0], response: n[1] === 'g' ? (isPast ? 'Went' : (canceled ? 'Had said going' : 'Going')) : 'Can’t go', style: n[1] === 'g' ? 'background: #E7EEFA; color: #1F4E9C' : 'background: #FDF0D5; color: #6B4A0B' };
+    });
+    var stats = [];
+    if (isPast) {
+      stats = [{ value: String(d.going), label: 'Went (headcount)' }, { value: String(d.cant), label: 'Can’t go' }, { value: d.invitedOn, label: 'Invitation sent to ' + d.invited }];
+    } else if (canceled) {
+      stats = [{ value: String(d.going), label: 'Had said going' }, { value: String(d.cant), label: 'Can’t go' }, { value: d.canceledOn, label: 'Canceled; notified ' + notifyTotal }];
+    } else {
+      stats = [{ value: String(d.going), label: 'Going (headcount)' }, { value: String(d.cant), label: 'Can’t go' }, { value: admin ? '17' : '48', label: 'Active chapter subscribers' }, invitationSent ? { value: s.mailed ? 'Just now' : d.invitedOn, label: 'Invitation sent to ' + (s.mailed ? 48 : d.invited) } : { value: 'Not sent', label: 'Invitation not sent yet' }];
+    }
+    var notifyLine = invitationSent
+      ? notifyTotal + ' people get one update email each: ' + d.rsvped + ' who RSVPed, including “Can’t go,” and ' + extra + ' more who got the invitation and are still subscribed. RSVPs are kept.'
+      : notifyTotal + ' people who RSVPed, including “Can’t go,” get one update email each. No invitation has gone out, so no one else is notified. RSVPs are kept.';
+    var cancelNotifyLine = invitationSent
+      ? 'Notifies ' + notifyTotal + ' people, one email each: ' + d.rsvped + ' who RSVPed, including “Can’t go,” and ' + extra + ' more who got the invitation and are still subscribed.'
+      : 'Notifies ' + notifyTotal + ' people who RSVPed, including “Can’t go.” No invitation has gone out, so no one else is emailed.';
+    var canChange = !canceled && !isPast;
+    var reasonText = s.reason.trim();
+    var canceledNotified = canceled && !d.canceledOn ? '' : '';
+    return {
+      isAdminView: admin,
+      isLeaderView: !admin,
+      backHref: admin ? 'AdminChapterDetail.dc.html' : 'LeaderDashboard.dc.html',
+      backLabel: admin ? '← Park Hill Dads, chapter administration' : (isPast || canceled ? '← Past and canceled meetups' : '← Drinking Lincoln Dads dashboard'),
+      heading: label,
+      statusLabel: canceled ? 'Canceled' : isPast ? 'Past' : 'Upcoming',
+      statusStyle: canceled ? 'background: #F5E3DF; color: #8A2E20' : isPast ? 'background: #EEF1F5; color: #3F4A5A' : 'background: #E7EEFA; color: #1F4E9C',
+      whenLine: whenLine,
+      venueLine: s.bVenue + ', ' + s.bAddress,
+      isCanceled: canceled,
+      isPast: isPast,
+      canceledOn: d.canceledOn || 'just now',
+      canceledLine: 'Cancellation email queued for ' + notifyTotal + ' people. The public link stays up and shows ' + (reasonText ? 'the reason' : 'that it was canceled') + '. To try again, create a new meetup; it starts with fresh RSVPs.',
+      hasReason: !!reasonText,
+      noReason: !reasonText,
+      reasonText: reasonText,
+      savedBanner: !!s.saved && canChange,
+      savedWhat: s.saved,
+      notifyTotal: String(notifyTotal),
+      stats: stats,
+      people: people2,
+      rsvpNote: admin ? 'Names only here. Email addresses are in the chapter roster.' : 'Names only. Email addresses are visible to administrators.',
+      canSendLater: canChange && !invitationSent && !admin,
+      justSent: s.justSent,
+      confirmClosed: !s.sendOpen,
+      sendOpen: s.sendOpen,
+      openSend: function () { self.put({ sendOpen: true }); },
+      closeSend: function () { self.put({ sendOpen: false }); },
+      sendNow: function () { self.put({ mailed: true, sendOpen: false, justSent: true }); },
+      subject: 'Drinking Lincoln Dads: ' + label + ', ' + shortWhen,
+      label: label,
+      venueName: d.title ? s.bVenue : '',
+      address: s.bAddress,
+      whenLong: longWhen,
+      canChange: canChange,
+      fDate: s.fDate, onDate: function (e) { self.put({ fDate: e.target.value, saved: '', formError: '' }); },
+      fTime: s.fTime, onTime: function (e) { self.put({ fTime: e.target.value, saved: '', formError: '' }); },
+      fVenue: s.fVenue, onVenue: function (e) { self.put({ fVenue: e.target.value, saved: '', formError: '' }); },
+      fAddress: s.fAddress, onAddress: function (e) { self.put({ fAddress: e.target.value, saved: '', formError: '' }); },
+      hasFormErrors: !!s.formError,
+      formError: s.formError,
+      notifyLine: notifyLine,
+      saveUpdate: function () {
+        var c = self.cur();
+        if (!c.fDate || !c.fTime || !c.fVenue.trim() || !c.fAddress.trim()) { self.put({ formError: 'Date, time, venue name and address are all required.', saved: '' }); return; }
+        if ((c.fDate + 'T' + c.fTime) < NOW) { self.put({ formError: 'The new start time is in the past. Pick a later date or time.', saved: '' }); return; }
+        var ch = [];
+        if (c.fDate !== c.bDate) ch.push('the date');
+        if (c.fTime !== c.bTime) ch.push('the time');
+        if (c.fVenue !== c.bVenue || c.fAddress !== c.bAddress) ch.push('the venue');
+        if (!ch.length) { self.put({ formError: 'Nothing has changed yet. Edit the date, time, venue name or address first.', saved: '' }); return; }
+        var what = ch.length === 1 ? ch[0] : ch.slice(0, -1).join(', ') + ' and ' + ch[ch.length - 1];
+        self.put({ bDate: c.fDate, bTime: c.fTime, bVenue: c.fVenue, bAddress: c.fAddress, saved: what, formError: '' });
+      },
+      cancelOpen: s.cancel,
+      cancelClosed: !s.cancel,
+      openCancel: function () { self.put({ cancel: true }); },
+      closeCancel: function () { self.put({ cancel: false }); },
+      reason: s.reason,
+      onReason: function (e) { self.put({ reason: e.target.value }); },
+      cancelNotifyLine: cancelNotifyLine,
+      doCancel: function () { self.put({ canceled: true, cancel: false }); }
+    };
+  }
+}
+</script>
+</body>
+</html>
