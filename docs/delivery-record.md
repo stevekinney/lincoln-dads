@@ -51,16 +51,16 @@ Owner decisions are recorded here with the date, and the resulting contract live
 
 ## Queue
 
-Drafts live in the ignored `/planning/` folder: `planning/ready/` holds LD-P1 to LD-P4, which pass the structural check and await the junior-engineer gate. `planning/backlog/` holds LD-P5 to LD-P18, which pass the Backlog check and get groomed after the design freeze. Nothing is filed in Linear yet; the owner previews the whole plan first.
+Drafts live in the ignored `/planning/` folder: `planning/ready/` holds LD-P1 to LD-P4, which pass the structural check. In the second junior-engineer read, LD-P1 passed and the remaining questions on LD-P2 to LD-P4 were resolved in the drafts; LD-P4 still needs the owner's provider plan budget. `planning/backlog/` holds LD-P5 to LD-P18, which pass the Backlog check and get groomed after the design freeze. Nothing is filed in Linear yet; the owner previews the whole plan first.
 
 | Key | Title | Milestone | Blocked by |
 | --- | --- | --- | --- |
-| LD-P1 | Move lincolndads.com to a Cloudflare zone and confirm Workers Paid (owner action) | Foundations and verification | none |
+| LD-P1 | Move lincolndads.com to Cloudflare, enable Workers Paid, and create email provider accounts (owner action) | Foundations and verification | none |
 | LD-P2 | Scaffold the SvelteKit Worker with CI, Neon, Hyperdrive and a preview deployment | Foundations and verification | none |
 | LD-P3 | Verify Better Auth email links, sessions, email change and passkeys | Foundations and verification | P2 |
-| LD-P4 | Verify Cloudflare Email Sending policy, quota and duplicate-safe retry | Foundations and verification | P1, P2 |
+| LD-P4 | Evaluate Resend and SendGrid for policy, quota and duplicate-safe retry, and select one | Foundations and verification | P1, P2 |
 | LD-P5 | Launch schema, permissions module and preview seed | Core identity and data | P2, P3 |
-| LD-P6 | Sign in, finish sign-in, signed-in navigation, display name and email change | Core identity and data | P3, P5 |
+| LD-P6 | Sign in, finish sign-in, signed-in navigation, display name and email change | Core identity and data | P3, P4, P5 |
 | LD-P7 | Location search and chapter directory | Public discovery | P5 |
 | LD-P8 | Public chapter, meetup history and meetup pages | Public discovery | P5 |
 | LD-P9 | Subscribe, confirm and unsubscribe | Membership and RSVPs | P6, P8 |
