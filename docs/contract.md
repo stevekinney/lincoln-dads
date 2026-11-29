@@ -290,7 +290,8 @@ Every issue builds against these exactly. Each is a planner decision the owner m
   - `profile` is NAV-04;
   - `subscribed` is NAV-05, for `/subscribed?chapter=`;
   - `subscribed-recovery` is NAV-06, for the expired and resent states;
-  - `start` is NAV-07, for `/start`.
+  - `start` is NAV-07, for `/start`;
+  - `leader` is the NAV-02 link set with "Leader dashboard" marked current, for `/leader`, `/leader/...`, `/meetups/{id}/edit` and `/meetups/{id}/manage` (LEAD-01, LHIST-01, EDIT-01, MANAGE-01).
 - Rate limits in tests: outside production, the limiter keys on the `x-test-client-ip` request header when it is present, so parallel specs each use their own address. Production ignores the header. The `/__test/rate-limits/reset` route remains.
 - Sign-in intent before redemption: LD-15 exports `peekSignInIntent(token)`. It returns the stored intent and label without consuming the token, so the finish page's GET can render the subscribe variant (SIGN-08).
 - Approval links:
