@@ -6,8 +6,7 @@ export default defineConfig({
 	webServer: {
 		command: 'npm run build && npx wrangler dev --port 4173',
 		port: 4173,
-		reuseExistingServer: !process.env.CI,
-		timeout: 180_000
+		reuseExistingServer: !process.env.CI
 	},
 	use: { baseURL: 'http://localhost:4173' }
 });

@@ -1,7 +1,7 @@
 import { readdir, readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import pg from 'pg';
-import { explicitSslMode } from './connection-string.ts';
+import { explicitSslMode } from '#lib/server/connection-string.ts';
 
 const migrationsDirectory = fileURLToPath(new URL('../../../migrations/', import.meta.url));
 

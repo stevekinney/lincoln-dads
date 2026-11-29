@@ -1,5 +1,5 @@
 import { env, waitUntil } from 'cloudflare:workers';
-import { createDatabase, healthResponse } from '../../lib/server/database';
+import { createDatabase, healthResponse } from '#lib/server/database.ts';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async () => {

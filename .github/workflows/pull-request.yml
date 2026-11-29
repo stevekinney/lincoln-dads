@@ -59,6 +59,11 @@ jobs:
       - run: npm ci
       - name: Type check
         run: npm run check
+      # Wrangler derives the generated types from the keys in .dev.vars, which CI does not have.
+      - name: Use the example variables for type generation
+        run: cp .dev.vars.example .dev.vars
+      - name: Check that worker-configuration.d.ts is current
+        run: npm run types:check
 
   unit:
     runs-on: ubuntu-latest

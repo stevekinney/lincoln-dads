@@ -1,5 +1,6 @@
-/** @type {import("prettier").Config} */
-export default {
+import type { Config } from 'prettier';
+
+const config: Config = {
 	useTabs: true,
 	singleQuote: true,
 	trailingComma: 'none',
@@ -7,3 +8,5 @@ export default {
 	plugins: ['prettier-plugin-svelte'],
 	overrides: [{ files: '*.svelte', options: { parser: 'svelte' } }]
 };
+
+export default config;

@@ -7,7 +7,7 @@ import {
 	type Driver
 } from 'kysely';
 import { describe, expect, it } from 'vitest';
-import { healthResponse, type Database, type DatabaseSchema } from '../src/lib/server/database';
+import { healthResponse, type Database, type DatabaseSchema } from '#lib/server/database.ts';
 
 /** A driver whose connections fail, standing in for an unreachable database. */
 class FailingDriver implements Driver {

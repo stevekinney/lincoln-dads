@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { explicitSslMode } from '../src/lib/server/connection-string';
+import { explicitSslMode } from '#lib/server/connection-string.ts';
 
 describe('explicitSslMode', () => {
 	it('rewrites sslmode=require to verify-full', () => {

@@ -16,7 +16,8 @@
 		"test:unit": "vitest run",
 		"test:e2e": "playwright test",
 		"db:migrate": "node --env-file-if-exists=.dev.vars src/lib/server/migrate.ts",
-		"deploy:preview": "CLOUDFLARE_ENV=preview vite build && wrangler deploy"
+		"deploy:preview": "CLOUDFLARE_ENV=preview vite build && wrangler deploy",
+		"types:check": "wrangler types --check"
 	},
 	"devDependencies": {
 		"@cloudflare/vitest-plugin": "^1.10.1",
@@ -30,6 +31,7 @@
 		"eslint": "^10.16.0",
 		"eslint-plugin-svelte": "^3.24.1",
 		"globals": "^17.14.0",
+		"jiti": "^2.7.0",
 		"prettier": "^3.10.1",
 		"prettier-plugin-svelte": "^4.2.0",
 		"svelte": "^5.59.2",
@@ -51,5 +53,9 @@
 		"esbuild": false,
 		"workerd": false,
 		"fsevents": false
+	},
+	"imports": {
+		"#lib": "./src/lib",
+		"#lib/*": "./src/lib/*"
 	}
 }
