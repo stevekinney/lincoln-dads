@@ -10,7 +10,7 @@
 	<h1>That address is already in use</h1>
 {:else if form?.error || !data.token}
 	<h1>This link has expired</h1>
-	<p><a href={resolve('/account/email')}>Start the change again.</a></p>
+	<p><a href={resolve('/profile')}>Start the change again.</a></p>
 {:else}
 	<h1>Confirm your new email address</h1>
 	<form method="POST">

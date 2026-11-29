@@ -14,6 +14,8 @@ import {
 } from './support/end-to-end.ts';
 
 const database = openDatabase();
+/** Every `/__test` route needs the secret header. */
+const testHeaders = { 'x-test-inbox-token': process.env.TEST_INBOX_TOKEN ?? '' };
 
 test.afterAll(async () => {
 	await database.destroy();
@@ -168,7 +170,7 @@ test.describe('email change', () => {
 		await page.getByRole('button', { name: 'Send confirmation' }).click();
 		await expect(page.getByText('Check the new address')).toBeVisible();
 		const link = await linkFor(request, newEmail);
-		expect(new URL(link).pathname).toBe('/account/email/confirm');
+		expect(new URL(link).pathname).toBe('/email-change');
 		// Only the new address received it.
 		expect((await inboxFor(request, oldEmail)).map((message) => message.subject)).toEqual([
 			'Finish signing in to Lincoln Dads'
@@ -229,15 +231,15 @@ test.describe('administrators', () => {
 		await runOwnerCommand('admin:grant', email);
 
 		const route = (target: typeof page) =>
-			target.request.get('/__test/administrator', { maxRedirects: 0 });
+			target.request.get('/__test/administrator', { maxRedirects: 0, headers: testHeaders });
 
 		// First administrator request: redirected to passkey enrollment.
 		const first = await route(page);
 		expect(first.status()).toBe(303);
-		expect(first.headers().location).toBe('/administrator/passkey');
+		expect(first.headers().location).toBe('/admin/passkey');
 
 		await addVirtualAuthenticator(page);
-		await page.goto('/administrator/passkey');
+		await page.goto('/admin/passkey');
 		await expect(page.getByTestId('passkey-status')).toHaveAttribute('data-hydrated', 'true');
 		await page.getByRole('button', { name: 'Enroll a passkey' }).click();
 		await expect(page.getByTestId('passkey-status')).toHaveText('enrolled');
@@ -275,7 +277,12 @@ test.describe('administrators', () => {
 		// A signed-out request is a 404 as well.
 		const anonymous = await page.context().browser()!.newContext();
 		expect(
-			(await anonymous.request.get('/__test/administrator', { maxRedirects: 0 })).status()
+			(
+				await anonymous.request.get('/__test/administrator', {
+					maxRedirects: 0,
+					headers: testHeaders
+				})
+			).status()
 		).toBe(404);
 		await anonymous.close();
 		await member.close();
@@ -290,7 +297,8 @@ test.describe('administrators', () => {
 
 		await signInInBrowser(page, email);
 		const id = (await personId(email))!;
-		const route = () => page.request.get('/__test/administrator', { maxRedirects: 0 });
+		const route = () =>
+			page.request.get('/__test/administrator', { maxRedirects: 0, headers: testHeaders });
 		// Signed in but not yet an administrator.
 		expect((await route()).status()).toBe(404);
 
@@ -299,11 +307,11 @@ test.describe('administrators', () => {
 		expect(granted).toContain(`Granted the administrator role to ${email}`);
 		const redirect = await route();
 		expect(redirect.status()).toBe(303);
-		expect(redirect.headers().location).toBe('/administrator/passkey');
+		expect(redirect.headers().location).toBe('/admin/passkey');
 
 		// Enroll and verify, so reset has a passkey and a verified session to remove.
 		await addVirtualAuthenticator(page);
-		await page.goto('/administrator/passkey');
+		await page.goto('/admin/passkey');
 		await expect(page.getByTestId('passkey-status')).toHaveAttribute('data-hydrated', 'true');
 		await page.getByRole('button', { name: 'Enroll a passkey' }).click();
 		await expect(page.getByTestId('passkey-status')).toHaveText('enrolled');
@@ -336,7 +344,10 @@ test.describe('administrators', () => {
 		const fresh = await page.context().browser()!.newContext();
 		const freshPage = await fresh.newPage();
 		await signInInBrowser(freshPage, email);
-		const again = await freshPage.request.get('/__test/administrator', { maxRedirects: 0 });
+		const again = await freshPage.request.get('/__test/administrator', {
+			maxRedirects: 0,
+			headers: testHeaders
+		});
 		expect(again.status()).toBe(303);
 		await fresh.close();
 	});

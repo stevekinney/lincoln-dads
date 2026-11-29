@@ -1,7 +1,8 @@
 import { env } from 'cloudflare:workers';
+import { grantAdministrator } from '#lib/server/administrator.ts';
 import { createAuth, type Auth } from '#lib/server/auth.ts';
 import { createDatabase, type Database } from '#lib/server/database.ts';
-import { createCaptureEmailSender } from '#lib/server/email.ts';
+import { createCaptureInboxSender } from '#lib/server/capture-inbox.ts';
 
 /** A random value with enough entropy that Better Auth does not warn about the secret. */
 export function randomSecret(): string {
@@ -40,7 +41,7 @@ export function createTestAuthentication(): TestAuthentication {
 		database,
 		origin: testOrigin,
 		secret: randomSecret(),
-		sendEmail: createCaptureEmailSender(database, 'development'),
+		sendEmail: createCaptureInboxSender(database, 'development'),
 		validateSchema: true,
 		now: () => clock.now
 	});
@@ -64,4 +65,40 @@ export async function latestLink(database: Database, to: string): Promise<URL> {
 export function cookieHeaders(response: Headers): Headers {
 	const cookies = response.getSetCookie().map((cookie) => cookie.split(';')[0]);
 	return new Headers({ cookie: cookies.join('; ') });
+}
+
+/**
+ * A granted administrator with one passkey row and a session row, written directly so tests
+ * that need the state do not pay for the sign-in and enrollment ceremonies.
+ */
+export async function createAdministrator(
+	database: Database,
+	label: string,
+	options: { passkeys?: number } = {}
+): Promise<{ email: string; personId: string; sessionId: string; token: string }> {
+	const email = uniqueEmail(label);
+	const { personId } = await grantAdministrator(database, email);
+	const token = randomSecret();
+	const session = await database
+		.insertInto('sessions')
+		.values({ userId: personId, token, expiresAt: new Date(Date.now() + 86_400_000) })
+		.returning('id')
+		.executeTakeFirstOrThrow();
+	for (let index = 0; index < (options.passkeys ?? 1); index += 1) {
+		await database
+			.insertInto('passkeys')
+			.values({
+				publicKey: 'test',
+				userId: personId,
+				credentialId: `credential-${crypto.randomUUID()}`,
+				counter: 0,
+				deviceType: 'singleDevice',
+				backedUp: false,
+				name: null,
+				transports: null,
+				aaguid: null
+			})
+			.execute();
+	}
+	return { email, personId, sessionId: session.id, token };
 }

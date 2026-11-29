@@ -60,7 +60,7 @@ export async function finishSignInInBrowser(page: Page, link: string) {
 	await page.getByRole('button', { name: 'Finish signing in' }).click();
 }
 
-export async function signInInBrowser(page: Page, email: string, returnTo = '/account/email') {
+export async function signInInBrowser(page: Page, email: string, returnTo = '/profile') {
 	await requestSignInLink(page, email, returnTo);
 	await finishSignInInBrowser(page, await linkFor(page.request, email));
 	await page.waitForURL((url) => url.pathname + url.search === returnTo);

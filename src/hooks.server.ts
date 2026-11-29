@@ -5,7 +5,7 @@ import { sveltekitCookies } from 'better-auth/svelte-kit';
 import { createAuth, type Auth } from '#lib/server/auth.ts';
 import { isAuthPath, isBrowserAuthRoute } from '#lib/server/auth-routes.ts';
 import { createDatabase, type Database } from '#lib/server/database.ts';
-import { createCaptureEmailSender } from '#lib/server/email.ts';
+import { createCaptureInboxSender } from '#lib/server/capture-inbox.ts';
 
 export const handle: Handle = async ({ event, resolve }) => {
 	let database: Database | undefined;
@@ -22,7 +22,7 @@ export const handle: Handle = async ({ event, resolve }) => {
 					database: event.locals.database,
 					origin: env.APP_ORIGIN,
 					secret: env.BETTER_AUTH_SECRET,
-					sendEmail: createCaptureEmailSender(event.locals.database, env.APP_ENVIRONMENT),
+					sendEmail: createCaptureInboxSender(event.locals.database, env.APP_ENVIRONMENT),
 					extraPlugins: [sveltekitCookies(getRequestEvent)]
 				}))
 		}

@@ -2,7 +2,7 @@
 	let { data, form } = $props();
 </script>
 
-<h1>Change your email</h1>
+<h1>Your profile</h1>
 <p>Your email is <strong data-testid="current-email">{data.email}</strong>.</p>
 
 {#if form?.requested}

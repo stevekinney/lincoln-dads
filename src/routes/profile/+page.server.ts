@@ -4,14 +4,14 @@ import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ request, locals }) => {
 	const session = await locals.auth.api.getSession({ headers: request.headers });
-	if (!session) redirect(303, '/sign-in?returnTo=%2Faccount%2Femail');
+	if (!session) redirect(303, '/sign-in?returnTo=%2Fprofile');
 	return { email: session.user.email };
 };
 
 export const actions: Actions = {
 	default: async ({ request, locals }) => {
 		const session = await locals.auth.api.getSession({ headers: request.headers });
-		if (!session) redirect(303, '/sign-in?returnTo=%2Faccount%2Femail');
+		if (!session) redirect(303, '/sign-in?returnTo=%2Fprofile');
 		const form = await request.formData();
 		const newEmail = String(form.get('newEmail') ?? '').trim();
 		if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(newEmail)) return fail(400, { error: 'invalid_email' });

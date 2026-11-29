@@ -19,6 +19,7 @@ import {
 import { isBrowserAuthRoute } from '#lib/server/auth-routes.ts';
 import {
 	cookieHeaders,
+	createAdministrator,
 	createTestAuthentication,
 	latestLink,
 	removeTestData,
@@ -213,7 +214,7 @@ describe('email change', () => {
 		});
 
 		const link = await latestLink(database, newEmail);
-		expect(link.pathname).toBe('/account/email/confirm');
+		expect(link.pathname).toBe('/email-change');
 		// Better Auth sent nothing to the old address, and the person has not changed.
 		const toOld = await database
 			.selectFrom('testInbox')
@@ -254,13 +255,13 @@ describe('email change', () => {
 		});
 	});
 
-	it('refuses an expired confirmation link', async () => {
+	it('refuses a confirmation link after 24 hours', async () => {
 		const { headers, personId } = await signIn(uniqueEmail('late-before'));
 		const newEmail = uniqueEmail('late-after');
 		await requestEmailChange(auth, database, { personId, newEmail, headers });
 		const token = (await latestLink(database, newEmail)).searchParams.get('token')!;
 		vi.useFakeTimers({ toFake: ['Date'] });
-		vi.setSystemTime(Date.now() + 61 * minute);
+		vi.setSystemTime(Date.now() + 24 * 60 * minute + 1000);
 		await expect(confirmEmailChange(auth, { token, headers })).rejects.toMatchObject({
 			code: 'token_expired'
 		});
@@ -356,59 +357,113 @@ describe('verification window', () => {
 		expect(isVerificationCurrent(at(8 * 60 + 1), after(verifiedAt, 8 * 60 + 1))).toBe(false);
 	});
 
-	it('is enforced against the database with a controlled clock', async () => {
-		const email = uniqueEmail('window');
-		const { personId } = await signIn(email);
-		const sessionRow = await database
-			.selectFrom('sessions')
-			.select('id')
-			.where('userId', '=', personId)
-			.executeTakeFirstOrThrow();
+	it('is enforced against the database at the boundary instants', async () => {
+		const { personId, sessionId } = await createAdministrator(database, 'window');
 		const start = new Date('2026-11-29T09:00:00Z');
-		await grantAdministrator(database, email);
-		await database
-			.insertInto('passkeys')
-			.values({
-				publicKey: 'test',
-				userId: personId,
-				credentialId: `credential-${personId}`,
-				counter: 0,
-				deviceType: 'singleDevice',
-				backedUp: false,
-				name: null,
-				transports: null,
-				aaguid: null
-			})
-			.execute();
-		const check = (at: Date) =>
-			administratorAccess(database, { sessionId: sessionRow.id, personId, now: at });
+		const check = (at: Date) => administratorAccess(database, { sessionId, personId, now: at });
+		const setTimestamps = (verified: Date, lastRequest: Date) =>
+			database
+				.updateTable('administratorVerifications')
+				.set({ verifiedAt: verified, lastRequestAt: lastRequest })
+				.where('sessionId', '=', sessionId)
+				.execute();
 
 		// Without a recorded verification the request is refused.
 		expect(await check(start)).toBe('verification_required');
-		await recordAdministratorVerification(database, {
-			sessionId: sessionRow.id,
-			personId,
-			now: start
-		});
-		expect(await check(after(start, 1))).toBe('verified');
+		await recordAdministratorVerification(database, { sessionId, personId, now: start });
 
-		// 29 minutes after the last request is still valid, and the request extends the window.
-		expect(await check(after(start, 1 + 29))).toBe('verified');
-		expect(await check(after(start, 1 + 29 + 29))).toBe('verified');
-		// 31 minutes after the last request is expired.
-		expect(await check(after(start, 1 + 29 + 29 + 31))).toBe('verification_required');
+		// 29 minutes after the last request is valid and extends the window; 31 minutes is not.
+		expect(await check(after(start, 29))).toBe('verified');
+		expect(await check(after(start, 29 + 29))).toBe('verified');
+		expect(await check(after(start, 29 + 29 + 31))).toBe('verification_required');
 
-		// Activity every 25 minutes holds the window open until the 8 hour limit ends it.
-		await recordAdministratorVerification(database, {
-			sessionId: sessionRow.id,
-			personId,
-			now: start
-		});
-		for (let minutes = 25; minutes <= 7 * 60 + 50; minutes += 25) {
-			expect(await check(after(start, minutes))).toBe('verified');
-		}
+		// Continuous activity: the last request came 30 seconds before the 8 hour mark, so the
+		// inactivity window is open, and only the 8 hour limit can refuse the request at 8h01m.
+		const justBeforeLimit = new Date(start.getTime() + 8 * 60 * minute - 30_000);
+		await setTimestamps(start, justBeforeLimit);
+		expect(await check(after(start, 7 * 60 + 59))).toBe('verified');
+		await setTimestamps(start, justBeforeLimit);
 		expect(await check(after(start, 8 * 60 + 1))).toBe('verification_required');
-	}, 60_000);
+	});
+});
+
+describe('people.email_verified_at', () => {
+	it('makes a person verified when only the timestamp is written, and unverified when cleared', async () => {
+		const email = uniqueEmail('timestamp');
+		const at = new Date('2026-11-01T12:00:00Z');
+		const inserted = await database
+			.insertInto('people')
+			.values({ email, emailVerified: undefined, emailVerifiedAt: at })
+			.returning(['id', 'emailVerified', 'emailVerifiedAt'])
+			.executeTakeFirstOrThrow();
+		expect(inserted.emailVerified).toBe(true);
+		expect(inserted.emailVerifiedAt).toEqual(at);
+
+		const cleared = await database
+			.updateTable('people')
+			.set({ emailVerifiedAt: null })
+			.where('id', '=', inserted.id)
+			.returning(['emailVerified', 'emailVerifiedAt'])
+			.executeTakeFirstOrThrow();
+		expect(cleared).toEqual({ emailVerified: false, emailVerifiedAt: null });
+
+		const set = await database
+			.updateTable('people')
+			.set({ emailVerifiedAt: at })
+			.where('id', '=', inserted.id)
+			.returning(['emailVerified'])
+			.executeTakeFirstOrThrow();
+		expect(set.emailVerified).toBe(true);
+	});
+
+	it('still sets the timestamp when only the boolean is written, as Better Auth does', async () => {
+		const email = uniqueEmail('boolean');
+		const person = await database
+			.insertInto('people')
+			.values({ email, emailVerified: true })
+			.returning(['emailVerified', 'emailVerifiedAt'])
+			.executeTakeFirstOrThrow();
+		expect(person.emailVerified).toBe(true);
+		expect(person.emailVerifiedAt).toBeInstanceOf(Date);
+	});
+});
+
+describe('passkey ceremonies need an email-link session', () => {
+	const ceremony = { response: { id: 'credential-from-nowhere', response: {} } } as never;
+
+	it('creates no session when there is none', async () => {
+		const before = await database
+			.selectFrom('sessions')
+			.select((builder) => builder.fn.countAll<string>().as('count'))
+			.executeTakeFirstOrThrow();
+		await expect(
+			auth.api.verifyPasskeyAuthentication({ body: ceremony, headers: new Headers() })
+		).rejects.toMatchObject({ statusCode: 401 });
+		await expect(
+			auth.api.generatePasskeyAuthenticationOptions({ headers: new Headers() })
+		).rejects.toMatchObject({ statusCode: 401 });
+		const after = await database
+			.selectFrom('sessions')
+			.select((builder) => builder.fn.countAll<string>().as('count'))
+			.executeTakeFirstOrThrow();
+		expect(after.count).toBe(before.count);
+	});
+
+	it('refuses a passkey that belongs to another person', async () => {
+		const owner = await createAdministrator(database, 'passkey-owner');
+		const credential = await database
+			.selectFrom('passkeys')
+			.select('credentialId')
+			.where('userId', '=', owner.personId)
+			.executeTakeFirstOrThrow();
+		const { headers } = await signIn(uniqueEmail('passkey-thief'));
+		await expect(
+			auth.api.verifyPasskeyAuthentication({
+				body: { response: { id: credential.credentialId, response: {} } } as never,
+				headers
+			})
+		).rejects.toMatchObject({ statusCode: 403 });
+	});
 });
 
 describe('administrator passkeys', () => {

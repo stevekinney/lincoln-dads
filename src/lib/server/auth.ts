@@ -11,19 +11,19 @@ import {
 	recordAdministratorVerification
 } from '#lib/server/administrator.ts';
 import type { Database } from '#lib/server/database.ts';
-import type { SendEmail } from '#lib/server/email.ts';
+import type { SendAuthenticationEmail } from '#lib/server/capture-inbox.ts';
 
 /** A sign-in link works once and for this long. */
 export const signInLinkLifetimeSeconds = 15 * 60;
-/** An email-change link works for this long. Its binding to the old address makes it single use. */
-export const emailChangeLinkLifetimeSeconds = 60 * 60;
+/** An email-change link works for 24 hours (contract). Its binding to the old address makes it single use. */
+export const emailChangeLinkLifetimeSeconds = 24 * 60 * 60;
 
 export type AuthOptions = {
 	database: Database;
 	/** The public origin, such as `https://lincoln-dads-preview.lostgradient.workers.dev`. */
 	origin: string;
 	secret: string;
-	sendEmail: SendEmail;
+	sendEmail: SendAuthenticationEmail;
 	/** Plugins that must run after Better Auth's own, such as `sveltekitCookies`. */
 	extraPlugins?: BetterAuthPlugin[];
 	/** Check the database against Better Auth's schema on first use. Tests turn this on. */
@@ -33,9 +33,14 @@ export type AuthOptions = {
 };
 
 /**
- * Better Auth runs inside a request, so the passkey routes need the administrator rules too:
- * only an administrator may register a passkey, a second passkey needs a current verification,
- * and verifying with a passkey records the verification against the session it creates.
+ * A passkey is an additional administrator check on an existing email-link session, never a way
+ * to sign in on its own. Better Auth's passkey ceremonies would otherwise create a session from
+ * nothing, so these hooks add the administrator rules:
+ *
+ * - every passkey ceremony needs a signed-in session, and the passkey must belong to its person;
+ * - only an administrator may register a passkey, and a second one needs a current verification;
+ * - verifying replaces the session Better Auth just minted for the same person: the earlier
+ *   session ends and the verification is recorded against the new one.
  */
 function administratorPasskeys({
 	database,
@@ -46,10 +51,32 @@ function administratorPasskeys({
 }): BetterAuthPlugin {
 	const isRegistration = (path: string | undefined) =>
 		path === '/passkey/generate-register-options' || path === '/passkey/verify-registration';
+	const isAuthentication = (path: string | undefined) =>
+		path === '/passkey/generate-authenticate-options' || path === '/passkey/verify-authentication';
 	return {
 		id: 'administrator-passkeys',
 		hooks: {
 			before: [
+				{
+					matcher: (context) => isAuthentication(context.path),
+					handler: createAuthMiddleware(async (context) => {
+						const session = await getSessionFromCtx(context);
+						if (!session) {
+							throw new APIError('UNAUTHORIZED', { message: 'Sign in with an email link first.' });
+						}
+						const credentialId = (context.body as { response?: { id?: unknown } } | undefined)
+							?.response?.id;
+						if (typeof credentialId !== 'string') return;
+						const passkey = await database
+							.selectFrom('passkeys')
+							.select('userId')
+							.where('credentialId', '=', credentialId)
+							.executeTakeFirst();
+						if (passkey && passkey.userId !== session.user.id) {
+							throw new APIError('FORBIDDEN', { message: 'That passkey is not yours.' });
+						}
+					})
+				},
 				{
 					matcher: (context) => isRegistration(context.path),
 					handler: createAuthMiddleware(async (context) => {
@@ -80,6 +107,13 @@ function administratorPasskeys({
 					handler: createAuthMiddleware(async (context) => {
 						const created = context.context.newSession;
 						if (!created) return;
+						const earlierToken = await context.getSignedCookie(
+							context.context.authCookies.sessionToken.name,
+							context.context.secret
+						);
+						if (earlierToken && earlierToken !== created.session.token) {
+							await context.context.internalAdapter.deleteSession(earlierToken);
+						}
 						if (!(await isAdministrator(database, created.user.id))) return;
 						await recordAdministratorVerification(database, {
 							sessionId: created.session.id,
@@ -126,7 +160,7 @@ export function createAuth(options: AuthOptions) {
 			// With no `sendChangeEmailConfirmation`, a verified person's change request sends this
 			// message to the new address only, and the old address keeps working until it is used.
 			sendVerificationEmail: async ({ user, token }) => {
-				const link = new URL('/account/email/confirm', origin);
+				const link = new URL('/email-change', origin);
 				link.searchParams.set('token', token);
 				await sendEmail({
 					to: user.email,

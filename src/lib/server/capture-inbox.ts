@@ -2,7 +2,11 @@ import type { Database } from '#lib/server/database.ts';
 import { isTestEnvironment } from '#lib/server/test-routes.ts';
 
 export type EmailMessage = { to: string; subject: string; text: string };
-export type SendEmail = (message: EmailMessage) => Promise<void>;
+/**
+ * The seam authentication emails go through until LD-4's `deliverEmail` replaces it. It is not
+ * the provider adapter `sendEmail`, which `email.ts` reserves.
+ */
+export type SendAuthenticationEmail = (message: EmailMessage) => Promise<void>;
 
 /** The only recipients the capture adapter accepts. */
 export const testRecipientDomain = 'lincolndads.test';
@@ -12,10 +16,10 @@ export const testRecipientDomain = 'lincolndads.test';
  * preview and development, accepts only `@lincolndads.test` recipients, and fails everywhere
  * else until the selected email provider replaces it.
  */
-export function createCaptureEmailSender(
+export function createCaptureInboxSender(
 	database: Database,
 	environment: string | undefined
-): SendEmail {
+): SendAuthenticationEmail {
 	return async ({ to, subject, text }) => {
 		if (!isTestEnvironment(environment)) {
 			throw new Error('No email provider is configured for this environment.');

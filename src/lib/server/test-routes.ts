@@ -23,6 +23,27 @@ async function sameSecret(supplied: string, expected: string): Promise<boolean> 
 
 export const inboxTokenHeader = 'x-test-inbox-token';
 
+type GuardedRequest = {
+	environment: string | undefined;
+	/** The `TEST_INBOX_TOKEN` secret. */
+	token: string | undefined;
+	request: Request;
+};
+
+/**
+ * The guard every `/__test` route shares: preview or development, and the secret in the
+ * `x-test-inbox-token` header.
+ */
+export async function isTestRequestAllowed({
+	environment,
+	token,
+	request
+}: GuardedRequest): Promise<boolean> {
+	if (!isTestEnvironment(environment)) return false;
+	const supplied = request.headers.get(inboxTokenHeader);
+	return Boolean(token && supplied && (await sameSecret(supplied, token)));
+}
+
 export type InboxRequest = {
 	environment: string | undefined;
 	/** The `TEST_INBOX_TOKEN` secret. */
@@ -41,9 +62,7 @@ export async function inboxResponse({
 	request,
 	database
 }: InboxRequest): Promise<Response> {
-	if (!isTestEnvironment(environment)) return notFound();
-	const supplied = request.headers.get(inboxTokenHeader);
-	if (!token || !supplied || !(await sameSecret(supplied, token))) return notFound();
+	if (!(await isTestRequestAllowed({ environment, token, request }))) return notFound();
 	const to = new URL(request.url).searchParams.get('to');
 	if (!to) return Response.json({ error: 'to is required' }, { status: 400 });
 	const rows = await database
@@ -69,6 +88,9 @@ export async function inboxResponse({
 
 export type AdministratorTestRequest = {
 	environment: string | undefined;
+	/** The `TEST_INBOX_TOKEN` secret. */
+	token: string | undefined;
+	request: Request;
 	database: Database;
 	/** The signed-in person and session, when there is one. */
 	session: { sessionId: string; personId: string } | null;
@@ -77,16 +99,20 @@ export type AdministratorTestRequest = {
 
 /**
  * `GET /__test/administrator`: a stand-in for an administrator page. 404 outside preview and
- * development, and for anyone who is not signed in as an administrator; a redirect to passkey
+ * development, without the `TEST_INBOX_TOKEN` header, and for anyone who is not signed in as an administrator; a redirect to passkey
  * enrollment when the administrator has no passkey; 403 without a current passkey verification.
  */
 export async function administratorTestResponse({
 	environment,
+	token,
+	request,
 	database,
 	session,
 	now
 }: AdministratorTestRequest): Promise<Response> {
-	if (!isTestEnvironment(environment) || !session) return notFound();
+	if (!(await isTestRequestAllowed({ environment, token, request })) || !session) {
+		return notFound();
+	}
 	const access = await administratorAccess(database, { ...session, now });
 	switch (access) {
 		case 'not_administrator':
@@ -94,7 +120,7 @@ export async function administratorTestResponse({
 		case 'enrollment_required':
 			return new Response(null, {
 				status: 303,
-				headers: { location: '/administrator/passkey', 'cache-control': 'no-store' }
+				headers: { location: '/admin/passkey', 'cache-control': 'no-store' }
 			});
 		case 'verification_required':
 			return Response.json(

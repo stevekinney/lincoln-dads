@@ -1,14 +1,15 @@
 import { env } from 'cloudflare:workers';
-import { isTestEnvironment, administratorTestResponse } from '#lib/server/test-routes.ts';
+import { administratorTestResponse, isTestRequestAllowed } from '#lib/server/test-routes.ts';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async ({ request, locals }) => {
-	// Outside preview and development nothing below this line runs, not even the session read.
-	const session = isTestEnvironment(env.APP_ENVIRONMENT)
+	const guard = { environment: env.APP_ENVIRONMENT, token: env.TEST_INBOX_TOKEN, request };
+	// Unless the guard passes, nothing below runs, not even the session read.
+	const session = (await isTestRequestAllowed(guard))
 		? await locals.auth.api.getSession({ headers: request.headers })
 		: null;
 	return administratorTestResponse({
-		environment: env.APP_ENVIRONMENT,
+		...guard,
 		database: locals.database,
 		session: session ? { sessionId: session.session.id, personId: session.user.id } : null,
 		now: new Date()
