@@ -1,0 +1,3 @@
+# Copy to .dev.vars (ignored). Use the Neon development branch:
+#   neonctl connection-string development --project-id <project id>
+DATABASE_URL=postgres://user:password@host/database

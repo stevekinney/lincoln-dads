@@ -52,6 +52,30 @@ Owner decisions are recorded here with the date, and the resulting contract live
 - 2026-11-29: the owner authorized each email provider's lowest paid tier for the evaluation, and chose `hello@lincolndads.com` as the public contact address, routed through Cloudflare Email Routing. The canvas was republished as version 41 (`1795969695-a334`) with the address in place.
 - 2026-11-29: pull request #1 merged as `64ac2e0` through the guarded merge. It added a bootstrap `gate` workflow, and `main` protection now requires `gate` (strict), read back.
 
+## Environments
+
+Recorded by the scaffold issue (LD-2) on 2026-11-29.
+
+- Neon project `lincoln-dads` (`aged-truth-62678960`) in the Lost Gradient organization (`org-silent-bread-02130439`). Branches: `production` (`br-jolly-cloud-bfniru43`, the default, renamed from `main`), `preview` (`br-falling-snow-bf67b7ez`) and `development` (`br-calm-bar-bfpwxeiz`).
+- Cloudflare Hyperdrive configuration `lincoln-dads-preview` (`deb18464387b49c684467177e8dc7637`) points at the Neon `preview` branch. Its id is not a secret and is committed in `wrangler.jsonc`; the connection string lives only in Hyperdrive.
+- Preview Worker `lincoln-dads-preview` at `https://lincoln-dads-preview.lostgradient.workers.dev`, deployed from `wrangler.jsonc` environment `preview`.
+- Local development: copy `.dev.vars.example` to the ignored `.dev.vars` and set `DATABASE_URL` from `neonctl connection-string development --project-id aged-truth-62678960`.
+
+### Preview migration and deployment sequence
+
+Deploying never migrates. The coordinator migrates the Neon `preview` branch first and then deploys:
+
+```sh
+DATABASE_URL="$(neonctl connection-string preview --project-id "$NEON_PROJECT_ID")" npm run db:migrate
+npm run deploy:preview
+```
+
+Here `NEON_PROJECT_ID` is `aged-truth-62678960`. Check the result with `curl -sS -w '%{http_code}' https://lincoln-dads-preview.lostgradient.workers.dev/health`, which answers `{"status":"ok","database":"ok"}` with HTTP 200 once the live `select 1` through Hyperdrive succeeds.
+
+### Scaffold evidence
+
+- Pull request stage: `GET /health` on the preview, deployed from the pull request branch, returned HTTP 200 with `{"status":"ok","database":"ok"}` on 2026-11-29.
+
 ## Queue
 
 Drafts live in the ignored `/planning/` folder: `planning/ready/` holds LD-P1 to LD-P4, which pass the structural check. After four junior-engineer reads, LD-P1, LD-P2 and LD-P3 pass with no open questions; LD-P4's last verification fix is in its final read. `planning/backlog/` holds LD-P5 to LD-P18, which pass the Backlog check and get groomed after the design freeze. Nothing is filed in Linear yet; the owner previews the whole plan first.
