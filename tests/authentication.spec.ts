@@ -238,6 +238,7 @@ test.describe('administrators', () => {
 
 		await addVirtualAuthenticator(page);
 		await page.goto('/administrator/passkey');
+		await expect(page.getByTestId('passkey-status')).toHaveAttribute('data-hydrated', 'true');
 		await page.getByRole('button', { name: 'Enroll a passkey' }).click();
 		await expect(page.getByTestId('passkey-status')).toHaveText('enrolled');
 		const enrolled = await database
@@ -303,6 +304,7 @@ test.describe('administrators', () => {
 		// Enroll and verify, so reset has a passkey and a verified session to remove.
 		await addVirtualAuthenticator(page);
 		await page.goto('/administrator/passkey');
+		await expect(page.getByTestId('passkey-status')).toHaveAttribute('data-hydrated', 'true');
 		await page.getByRole('button', { name: 'Enroll a passkey' }).click();
 		await expect(page.getByTestId('passkey-status')).toHaveText('enrolled');
 		await page.getByRole('button', { name: 'Verify with passkey' }).click();

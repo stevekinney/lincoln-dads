@@ -1,8 +1,14 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import { authClient } from '#lib/auth-client.ts';
 
 	let { data } = $props();
 	let status = $state('idle');
+	// Buttons only work once the page has hydrated; tests wait for this flag.
+	let hydrated = $state(false);
+	onMount(() => {
+		hydrated = true;
+	});
 	// Enrollment runs once. After it, the person verifies with the passkey they enrolled.
 	let justEnrolled = $state(false);
 	const enrolled = $derived(data.enrolled || justEnrolled);
@@ -39,4 +45,4 @@
 	<button type="button" onclick={enroll}>Enroll a passkey</button>
 {/if}
 
-<p role="status" data-testid="passkey-status">{status}</p>
+<p role="status" data-testid="passkey-status" data-hydrated={hydrated}>{status}</p>
