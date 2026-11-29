@@ -1,0 +1,87 @@
+# Lincoln Dads delivery record
+
+This is the resumable execution record for the launch. One coordinator session owns Linear writes, integration and merges. Update this file at every claim, checkpoint, merge, blocker change and owner decision. Read it first when resuming.
+
+## Run scope
+
+- Goal: take Lincoln Dads from `REQUIREMENTS.md` and the agreed design canvas through planning and delivery, in as few pull requests as can be safely reviewed.
+- Repository: [stevekinney/lincoln-dads](https://github.com/stevekinney/lincoln-dads), public, squash merges only.
+- Tracker: Linear workspace `lost-gradient`, team `LD` (Lincoln Dads), a sub-team of `ENG`.
+- Host and provider policy: Claude Code coordinator with native models only. No OpenRouter opt-in has been recorded for this run.
+- Worker limit: start with at most two fresh workers on independent Ready issues, each in its own worktree under `~/.agent-worktrees/claude`.
+- Reviewers: `peanut-gallery:junior-engineer` gates Ready, `peanut-gallery:stickler` reviews candidates, and `peanut-gallery:visual-reviewer` reviews interface captures. The Codex GitHub review bot (`chatgpt-codex-connector`) is the required pull request bot.
+
+## Setup receipts
+
+Each line was read back from the provider after the change, on 2026-11-29.
+
+- Owner intake round answered: npm with Vitest, a single SvelteKit app at the root with the approved layout, a public repository at `stevekinney/lincoln-dads`, and a new `LD` Linear sub-team under `ENG`. With npm, `package-lock.json` and `.npmrc` take the places of `bun.lock` and `bunfig.toml` in the approved layout.
+- Existing records: no GitHub repository matched across 458 `stevekinney` repositories and the organizations; `meetup-engine` (2017) is unrelated. No Linear project or team existed, and no Neon project in either organization.
+- Linear: team `LD` (`393dbfc4-72d4-4527-b9de-e08f27ee22cd`) was created under `ENG` with time zone `America/Denver` and cycles off. It inherits the ENG statuses (Backlog, Ready, In Progress, In Review, Done, Canceled, Duplicate) and the workspace `Work Type` label group. All five Git automation states were deleted, and the read-back returned `gitAutomationStates: []`.
+- GitHub: squash merges only, with merge commits and rebase merges off. Branches are deleted on merge and auto-merge is off. Secret scanning, push protection and Dependabot alerts are on. `main` protection: pull request required (0 approvals, stale reviews dismissed), conversation resolution required, linear history, enforce admins, and no force pushes or deletions. Required status checks wait until the CI `gate` job exists.
+- Approval convention: the owner's approval of a self-authored pull request is recorded on the pull request by convention. GitHub cannot enforce a self-approval.
+- Environment observed: Bun 1.4.4, Node 26.6.0, npm 11.18.0, psql 18.6, neonctl 2.42.0 (two Neon organizations: "Vercel: Steve Kinney" and "Lost Gradient"), and the Cloudflare `cf` CLI, authenticated to the "Lost Gradient" account. Wrangler is not installed globally; it will be a dev dependency.
+- Domain: `lincolndads.com` was registered 2026-10-30 through Tucows/Hover and uses Hover nameservers. It is not a zone in the Cloudflare account. Workers custom domains and Email Sending onboarding both need it as a Cloudflare zone.
+
+## Decisions log
+
+Owner decisions are recorded here with the date, and the resulting contract lives in `docs/contract.md`.
+
+- 2026-11-29: toolchain, layout, repository and tracker (see Setup receipts).
+- 2026-11-29 correction: the intake question proposed pinning Vitest 4 because `@cloudflare/vitest-pool-workers` 0.23.0 peers `vitest ^4.1.0`. The owner pointed out that this package is deprecated ("renamed to @cloudflare/vitest-plugin. This package will not receive future updates."). Its successor, `@cloudflare/vitest-plugin` 1.10.1, peers `vitest ^4.1.0 || ^5.0.0`, so the stack uses current Vitest 5 (5.1.2 observed) with `@cloudflare/vitest-plugin`, and there is no Vitest 4 pin. Note: plugin 1.10.1 depends on `miniflare 5.20261127.1-beta`, a beta dist-tag. The scaffold issue verifies a Worker-runtime test passes under it before anything depends on it.
+
+- 2026-11-29: design gaps get closed by extending the canvas with new boards for the missing screens, states and emails, plus 375px phone versions of the public and member flows. The owner approves them on the canvas before the freeze.
+- 2026-11-29: chapter slugs are generated from the chapter name and shown to the leader during setup, with a numeric suffix if taken (`/chapters/drinking-lincoln-dads`). The slug is fixed at publication and survives renames.
+- 2026-11-29: a sign-in link opens a "Finish signing in" page, and only its button redeems the link. The link is single use, expires after 15 minutes, and returns the person to the page they started from. A mail scanner opening the link consumes nothing.
+- 2026-11-29: the first administrator and recovery go through an owner-run npm script with database credentials. It grants the administrator role to a verified email with a one-time passkey enrollment, and clears a lost administrator's passkeys after offline identity confirmation. No web endpoint can create an administrator.
+- 2026-11-29: the founding Denver chapter is "Drinking Lincoln Dads" (DLD). The founding story on the canvas (October 2015, Lincoln school in south Denver, fourth Thursdays) is approved to publish.
+- 2026-11-29: the owner will move `lincolndads.com` to a Cloudflare zone in the Lost Gradient account and confirm Workers Paid. That is a blocking owner-action issue with read-back checks. Spikes run on a stable `workers.dev` preview with test recipients until then.
+- 2026-11-29 planner decisions the owner may overturn:
+  - Neon project lives in the Lost Gradient organization, matching the Cloudflare account.
+  - Location search uses the public-domain US Census Gazetteer (ZCTA and place centroids) loaded into PostgreSQL, so no third-party geocoder sees visitor searches.
+  - An administrator cannot approve or decline their own application.
+  - Administrator passkey verification lasts 30 minutes from last administrator activity and at most 8 hours.
+
+- 2026-11-29 planner decision: LD uses team label groups `Type` (feature, bug, maintenance, refactor, documentation) and `Risk` (trivial, routine, one-way door), matching the Readyset contract the bundled readiness checker enforces. They were created on team LD and read back from the create responses. The workspace `Work Type` group stays unused on LD.
+- 2026-11-29 finding: the Lost Gradient Cloudflare account's only subscription is R2 Paid. Workers Paid is not active, and Cloudflare Queues need it, so the outbox issue is blocked by the hosting owner action as well as email verification.
+
+- 2026-11-29: email provider evaluation covers Resend and SendGrid; Cloudflare Email Sending is not selected because its FAQ states it supports transactional email only. Test recipients are plus-addresses on the owner's inbox, held only in Worker secrets. The launch list is expected to be under 100 people, so the quota threshold is 300 sends per day.
+- 2026-11-29: the junior-engineer gate held all four foundation drafts with 21 questions. Each was resolved in the drafts: Hover export diff and DNSSEC check on the hosting issue; provider accounts added to the owner action; a `gate` job that cannot be skipped, `DATABASE_URL` migration targeting, a real `/health` failure path and no unapproved npm waiting period on the scaffold; table ownership, the enforced verification window, test-route containment and complete checks on the authentication issue; and the Resend and SendGrid rewrite on the email issue.
+- 2026-11-29: the extended canvas was published as version 40 (version id `1795969230-41ae`) for owner review. It has 22 boards: 6 public, 4 phone, 3 member, 4 leader, 4 administrator and 1 email.
+
+## Queue
+
+Drafts live in the ignored `/planning/` folder: `planning/ready/` holds LD-P1 to LD-P4, which pass the structural check. In the second junior-engineer read, LD-P1 passed and the remaining questions on LD-P2 to LD-P4 were resolved in the drafts; LD-P4 still needs the owner's provider plan budget. `planning/backlog/` holds LD-P5 to LD-P18, which pass the Backlog check and get groomed after the design freeze. Nothing is filed in Linear yet; the owner previews the whole plan first.
+
+| Key | Title | Milestone | Blocked by |
+| --- | --- | --- | --- |
+| LD-P1 | Move lincolndads.com to Cloudflare, enable Workers Paid, and create email provider accounts (owner action) | Foundations and verification | none |
+| LD-P2 | Scaffold the SvelteKit Worker with CI, Neon, Hyperdrive and a preview deployment | Foundations and verification | none |
+| LD-P3 | Verify Better Auth email links, sessions, email change and passkeys | Foundations and verification | P2 |
+| LD-P4 | Evaluate Resend and SendGrid for policy, quota and duplicate-safe retry, and select one | Foundations and verification | P1, P2 |
+| LD-P5 | Launch schema, permissions module and preview seed | Core identity and data | P2, P3 |
+| LD-P6 | Sign in, finish sign-in, signed-in navigation, display name and email change | Core identity and data | P3, P4, P5 |
+| LD-P7 | Location search and chapter directory | Public discovery | P5 |
+| LD-P8 | Public chapter, meetup history and meetup pages | Public discovery | P5 |
+| LD-P9 | Subscribe, confirm and unsubscribe | Membership and RSVPs | P6, P8 |
+| LD-P10 | RSVP and response changes | Membership and RSVPs | P6, P8 |
+| LD-P11 | Email outbox, queue consumer and recovery pass | Chapter leadership and meetups | P1, P4, P5 |
+| LD-P12 | Chapter applications and administrator review queue | Chapter leadership and meetups | P11, P15 |
+| LD-P13 | Chapter setup, publication and leader dashboard | Chapter leadership and meetups | P5, P6 |
+| LD-P14 | Meetup editor, publication, invitations, updates and cancellation | Chapter leadership and meetups | P9, P10, P11, P13 |
+| LD-P15 | Administrator passkey enrollment, verification and owner commands | Administration | P3, P6 |
+| LD-P16 | Administrator chapters, leaders, vacancies, archival and people | Administration | P14, P15 |
+| LD-P17 | Account deletion | Administration | P9, P10, P11, P12, P16 |
+| LD-P18 | Production launch on lincolndads.com | Launch | P1, P7, P12, P14, P16, P17 |
+
+## Claims and branches
+
+None.
+
+## Evidence
+
+None yet.
+
+## Blockers
+
+None recorded yet.
