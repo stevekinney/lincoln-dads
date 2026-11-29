@@ -334,6 +334,11 @@ Every issue builds against these exactly. Each is a planner decision the owner m
   - Two concurrent redemptions of one link: one succeeds and the other gets `token_expired`. An intent page that finds the intent already satisfied (an active subscription) redirects to its success page.
 - The test-route header is `x-test-inbox-token`, the value of `inboxTokenHeader` in `src/lib/server/test-routes.ts`. Every criterion that sends the token names this header.
 - `POST /__test/session` sets `email_verified_at` on an existing unverified person before returning the session.
+- Scratch servers for states that need an empty database (an empty queue, no vacancies), from LD-14 in `tests/support/scratch-server.ts`:
+  - `startScratchServer(connectionString)` starts a second `wrangler dev` on its own port, with `CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE` set to a `withScratchDatabase` connection string, and returns its base URL.
+  - `signInAsVerifiedAdministrator(connectionString, baseUrl)` runs `admin:grant` with that `DATABASE_URL` in the child process only, then verifies through that server.
+- Administrator passkeys use Better Auth's passkey endpoints under `/api/auth/passkey/`, which LD-3 allowlisted and the hook hands to Better Auth before any `/admin` gate. `/admin/passkey` has a `load` only and no form actions. An unverified administrator adding a second passkey gets LD-3's 403.
+- `POST /__test/administrator-verification { email, ageSeconds }` backdates the verification on every current session of that person.
 - The lint rule against `DATABASE_URL` covers `src/` (except `src/lib/server/commands/` and `migrate.ts`) and `tests/` (except `tests/node/` and `tests/support/`), where specs hand a database to owner commands.
 
 ### Account deletion
