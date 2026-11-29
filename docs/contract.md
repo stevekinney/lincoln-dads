@@ -23,6 +23,7 @@ The owner made each decision below in the planning conversation on 2026-11-29 un
 - Sign-in links are single use, expire after 15 minutes, and return the person to the page where they started. A subscription confirmation is a sign-in link carrying a subscribe intent: confirming signs the person in, activates the subscription, and lands on the subscription confirmation page with upcoming meetups.
 - Administrator passkey verification lasts 30 minutes from the last administrator request and at most 8 hours, after which administrator pages ask for the passkey again (planner decision).
 - An administrator cannot approve or decline their own application (planner decision).
+- The public contact address is `hello@lincolndads.com`, routed to the owner through Cloudflare Email Routing (owner decision, 2026-11-29). It appears on the leader dashboard for chapter-detail change requests, in administrator passkey recovery copy, and on the error page. The issues that own those surfaces each carry it as a criterion.
 
 ### Platform
 

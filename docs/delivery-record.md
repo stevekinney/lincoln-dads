@@ -49,9 +49,12 @@ Owner decisions are recorded here with the date, and the resulting contract live
 - 2026-11-29: the junior-engineer gate held all four foundation drafts with 21 questions. Each was resolved in the drafts: Hover export diff and DNSSEC check on the hosting issue; provider accounts added to the owner action; a `gate` job that cannot be skipped, `DATABASE_URL` migration targeting, a real `/health` failure path and no unapproved npm waiting period on the scaffold; table ownership, the enforced verification window, test-route containment and complete checks on the authentication issue; and the Resend and SendGrid rewrite on the email issue.
 - 2026-11-29: the extended canvas was published as version 40 (version id `1795969230-41ae`) for owner review. It has 22 boards: 6 public, 4 phone, 3 member, 4 leader, 4 administrator and 1 email.
 
+- 2026-11-29: the owner authorized each email provider's lowest paid tier for the evaluation, and chose `hello@lincolndads.com` as the public contact address, routed through Cloudflare Email Routing. The canvas was republished as version 41 (`1795969695-a334`) with the address in place.
+- 2026-11-29: pull request #1 merged as `64ac2e0` through the guarded merge. It added a bootstrap `gate` workflow, and `main` protection now requires `gate` (strict), read back.
+
 ## Queue
 
-Drafts live in the ignored `/planning/` folder: `planning/ready/` holds LD-P1 to LD-P4, which pass the structural check. In the second junior-engineer read, LD-P1 passed and the remaining questions on LD-P2 to LD-P4 were resolved in the drafts; LD-P4 still needs the owner's provider plan budget. `planning/backlog/` holds LD-P5 to LD-P18, which pass the Backlog check and get groomed after the design freeze. Nothing is filed in Linear yet; the owner previews the whole plan first.
+Drafts live in the ignored `/planning/` folder: `planning/ready/` holds LD-P1 to LD-P4, which pass the structural check. After four junior-engineer reads, LD-P1, LD-P2 and LD-P3 pass with no open questions; LD-P4's last verification fix is in its final read. `planning/backlog/` holds LD-P5 to LD-P18, which pass the Backlog check and get groomed after the design freeze. Nothing is filed in Linear yet; the owner previews the whole plan first.
 
 | Key | Title | Milestone | Blocked by |
 | --- | --- | --- | --- |
