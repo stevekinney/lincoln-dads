@@ -52,6 +52,33 @@ Owner decisions are recorded here with the date, and the resulting contract live
 - 2026-11-29: the owner authorized each email provider's lowest paid tier for the evaluation, and chose `hello@lincolndads.com` as the public contact address, routed through Cloudflare Email Routing. The canvas was republished as version 41 (`1795969695-a334`) with the address in place.
 - 2026-11-29: pull request #1 merged as `64ac2e0` through the guarded merge. It added a bootstrap `gate` workflow, and `main` protection now requires `gate` (strict), read back.
 
+## Environments
+
+Recorded by the scaffold issue (LD-2) on 2026-11-29.
+
+- Neon project `lincoln-dads` (`aged-truth-62678960`) in the Lost Gradient organization (`org-silent-bread-02130439`). Branches: `production` (`br-jolly-cloud-bfniru43`, the default, renamed from `main`), `preview` (`br-falling-snow-bf67b7ez`) and `development` (`br-calm-bar-bfpwxeiz`).
+- Cloudflare Hyperdrive configuration `lincoln-dads-preview` (`deb18464387b49c684467177e8dc7637`) points at the Neon `preview` branch. Its id is not a secret and is committed in `wrangler.jsonc`; the connection string lives only in Hyperdrive.
+- Preview Worker `lincoln-dads-preview` at `https://lincoln-dads-preview.lostgradient.workers.dev`, deployed from `wrangler.jsonc` environment `preview`.
+- Local development against Neon: set `DATABASE_URL` in the ignored `.dev.vars` (copy `.dev.vars.example`) for `npm run db:migrate`, and set `CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE` in the ignored `.env` (copy `.env.example`) or the process environment for `wrangler dev`. Both take `neonctl connection-string development --project-id aged-truth-62678960`.
+  - Cause of the earlier local `/health` 503: `wrangler dev` does not read `.dev.vars` for that variable, so the binding used the `localConnectionString` in `wrangler.jsonc` (`127.0.0.1:5432`). Nothing listens there (`pg` reports `ECONNREFUSED 127.0.0.1:5432`), and workerd reports it as `connection attempt failed`. It was not a TLS limit: with the variable in `.env` or the process environment, the local Worker reached Neon and `/health` returned 200 `{"status":"ok","database":"ok"}`. Putting it in `.dev.vars` returned 503 again.
+  - `wrangler dev` runs the last build, so run `npm run build` first, and rebuild without `CLOUDFLARE_ENV` after `npm run deploy:preview`, whose build omits `localConnectionString`.
+
+### Preview migration and deployment sequence
+
+Deploying never migrates. The coordinator migrates the Neon `preview` branch first and then deploys:
+
+```sh
+DATABASE_URL="$(neonctl connection-string preview --project-id "$NEON_PROJECT_ID")" npm run db:migrate
+npm run deploy:preview
+```
+
+Here `NEON_PROJECT_ID` is `aged-truth-62678960`. Check the result with `curl -sS -w '%{http_code}' https://lincoln-dads-preview.lostgradient.workers.dev/health`, which answers `{"status":"ok","database":"ok"}` with HTTP 200 once the live `select 1` through Hyperdrive succeeds.
+
+### Scaffold evidence
+
+- Pull request stage: `GET /health` on the preview, deployed from the pull request branch, returned HTTP 200 with `{"status":"ok","database":"ok"}` on 2026-11-29.
+- CI gate: the deliberately failing lint commit `a3db744094ce50cac5f81814789645b71f514c29` showed the `lint` job and `gate` with conclusion `failure` (`gh api repos/stevekinney/lincoln-dads/commits/a3db744094ce50cac5f81814789645b71f514c29/check-runs`). It was reverted in `d1d9e669fb0a30eac3898ac1f69af1e646b72729`. The coordinator records the branch protection read-back after merge.
+
 ## Queue
 
 Drafts live in the ignored `/planning/` folder: `planning/ready/` holds LD-P1 to LD-P4, which pass the structural check. After four junior-engineer reads, LD-P1, LD-P2 and LD-P3 pass with no open questions; LD-P4's last verification fix is in its final read. `planning/backlog/` holds LD-P5 to LD-P18, which pass the Backlog check and get groomed after the design freeze. Nothing is filed in Linear yet; the owner previews the whole plan first.

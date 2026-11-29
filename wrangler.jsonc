@@ -1,0 +1,31 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "lincoln-dads",
+	"compatibility_date": "2026-11-01",
+	"compatibility_flags": ["nodejs_compat"],
+	"observability": { "enabled": true },
+	// The default configuration serves local development and tests. The id below is the
+	// preview Hyperdrive configuration, whose id is not a secret. Locally the binding connects
+	// to localConnectionString, a local PostgreSQL address, unless the
+	// CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE value is set in the process
+	// environment or the ignored .env file (not .dev.vars). See docs/delivery-record.md.
+	"hyperdrive": [
+		{
+			"binding": "HYPERDRIVE",
+			"id": "deb18464387b49c684467177e8dc7637",
+			"localConnectionString": "postgres://postgres:postgres@127.0.0.1:5432/lincoln_dads"
+		}
+	],
+	"env": {
+		"preview": {
+			"name": "lincoln-dads-preview",
+			"workers_dev": true,
+			"hyperdrive": [
+				{
+					"binding": "HYPERDRIVE",
+					"id": "deb18464387b49c684467177e8dc7637"
+				}
+			]
+		}
+	}
+}
