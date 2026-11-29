@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lincoln Dads: administrator passkey</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF;color:#141B2D;font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.5}
+a{color:#1F4E9C}a:hover{color:#133266}
+h1,h2,h3{font-family:'Bricolage Grotesque',Inter,sans-serif;letter-spacing:-0.01em;margin:0;line-height:1.15}
+p{margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px;box-sizing:border-box}
+.nav{background:#FFFFFF;border-bottom:1px solid #E2E7EF}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;min-height:72px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#141B2D;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:20px}
+.brand:hover{color:#141B2D}
+.navlinks{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.navlink{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:8px;text-decoration:none;color:#141B2D;font-weight:500}
+.navlink:hover{background:#F0F4FA;color:#141B2D}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;font:600 15px Inter,sans-serif;text-decoration:none;cursor:pointer;border:1px solid transparent;box-sizing:border-box}
+.btn-primary{background:#1F4E9C;color:#FFFFFF}.btn-primary:hover{background:#173D7A;color:#FFFFFF}
+.btn-secondary{background:#FFFFFF;color:#141B2D;border-color:#C9D2DF}.btn-secondary:hover{background:#F0F4FA;color:#141B2D}
+.btn-danger{background:#A33A2A;color:#FFFFFF}.btn-danger:hover{background:#86301F;color:#FFFFFF}
+.btn-ghost-danger{background:#FFFFFF;color:#A33A2A;border-color:#E3B9B1}.btn-ghost-danger:hover{background:#FBEFEC;color:#86301F}
+.btn-sm{min-height:44px;padding:0 12px;font-size:14px}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.card{background:#FFFFFF;border:1px solid #E2E7EF;border-radius:16px;box-sizing:border-box}
+.label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.input{box-sizing:border-box;width:100%;min-height:48px;padding:10px 14px;border:1px solid #AFBACB;border-radius:10px;font:16px Inter,sans-serif;color:#141B2D;background:#FFFFFF}
+.input:focus{outline:3px solid #9DB9E6;border-color:#1F4E9C}
+.input[disabled]{background:#F5F7FB;color:#566174}
+textarea.input{min-height:96px;resize:vertical}
+.combo{display:flex;align-items:stretch;width:100%}
+.combo .input{border-top-right-radius:0;border-bottom-right-radius:0;border-right:0;flex:1 1 auto;min-width:0;width:auto}
+.combo .btn{border-top-left-radius:0;border-bottom-left-radius:0;flex:none}
+.sr{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.err{color:#A33A2A;font-size:14px;margin-top:6px}
+.muted{color:#566174}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:600}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#566174}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #C9D2DF;background:#FFFFFF;font:600 14px Inter,sans-serif;color:#141B2D;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.pg{min-width:44px;min-height:44px;border-radius:10px;border:1px solid #C9D2DF;background:#FFFFFF;font:600 15px Inter,sans-serif;color:#141B2D;cursor:pointer}
+.mrow{display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:16px 20px;border-top:1px solid #EBEEF3;text-decoration:none;color:#141B2D}
+.mrow:hover{background:#F7F9FC;color:#141B2D}
+.stat{padding:18px 20px;display:flex;flex-direction:column;gap:2px}
+.stat strong{font-family:'Bricolage Grotesque',sans-serif;font-size:34px;line-height:1}
+.person{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;border-top:1px solid #EBEEF3}
+.avatar{width:36px;height:36px;border-radius:999px;background:#E7EEFA;color:#1F4E9C;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex:none}
+.switch{position:relative;width:52px;height:30px;border-radius:999px;border:0;cursor:pointer;flex:none;padding:0}
+.switch span{position:absolute;top:3px;width:24px;height:24px;border-radius:999px;background:#FFFFFF;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.email{border:1px solid #E2E7EF;border-radius:12px;overflow:hidden;background:#FFFFFF}
+.email-head{padding:12px 16px;background:#F7F9FC;border-bottom:1px solid #EBEEF3;font-size:13px;display:flex;flex-direction:column;gap:2px}
+.subnav{display:flex;gap:4px;flex-wrap:wrap}
+.subnav a,.subnav button{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 14px;text-decoration:none;color:#3F4A5A;font:600 16px Inter,sans-serif;background:none;border:0;border-bottom:3px solid transparent;cursor:pointer}
+.subnav a:hover,.subnav button:hover{color:#141B2D}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th{text-align:left;font-size:13px;font-weight:600;color:#566174;padding:12px 16px;border-bottom:1px solid #EBEEF3;white-space:nowrap}
+.tbl td{padding:14px 16px;border-bottom:1px solid #EBEEF3;vertical-align:middle}
+.line{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid #EBEEF3}
+.app{display:flex;align-items:center;gap:16px;width:100%;text-align:left;padding:18px 20px;border:0;border-top:1px solid #EBEEF3;background:#FFFFFF;font:inherit;color:#141B2D;cursor:pointer;box-sizing:border-box}
+.app:first-child{border-top:0}
+.app:hover{background:#F7F9FC}
+.linkbtn{background:none;border:0;padding:0;font:600 14px Inter,sans-serif;color:#1F4E9C;cursor:pointer;min-height:44px;text-align:left}
+@media (max-width: 640px){.wrap{padding-left:16px !important;padding-right:16px !important}h1{font-size:34px !important}h2{font-size:24px !important}.nav-inner{padding-top:8px;padding-bottom:8px}.navlink{padding:0 10px}}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-direction: column">
+  <header style="background: #141B2D; color: #FFFFFF">
+    <div class="wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; min-height: 64px; max-width: 1180px">
+      <a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; color: #FFFFFF; text-decoration: none; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 18px">
+        Lincoln Dads <span class="badge" style="background: #F2B544; color: #141B2D">Administration</span>
+      </a>
+      <a href="Profile.dc.html" style="color: #E3EBF8; font-weight: 500">Back to site</a>
+    </div>
+  </header>
+
+  <main style="flex: 1; display: flex; justify-content: center; align-items: flex-start; padding: 72px 16px">
+    <div class="card" style="width: 100%; max-width: 520px; padding: 36px; display: flex; flex-direction: column; gap: 18px; align-items: flex-start">
+      <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#1F4E9C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"></circle><path d="M2 21c0-4 3-7 7-7 1.4 0 2.6.3 3.7.9"></path><circle cx="18" cy="14" r="2.5"></circle><path d="M18 16.5V22M18 19h2"></path></svg>
+
+      <sc-if value="{{ isVerify }}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; flex-direction: column; gap: 18px; align-items: flex-start; width: 100%">
+          <h1 style="font-size: 30px; font-weight: 800">{{ verifyTitle }}</h1>
+          <p class="muted">{{ verifyLead }}</p>
+          <p style="font-size: 14px">Signed in as <strong>alex@example.com</strong></p>
+          <sc-if value="{{ hasProblem }}" hint-placeholder-val="{{ false }}">
+            <div role="alert" style="padding: 12px 14px; border-radius: 10px; background: #FBEFEC; border: 1px solid #E3B9B1; color: #6E2418; width: 100%; box-sizing: border-box">
+              <p style="font-weight: 700">{{ problemTitle }}</p>
+              <p>{{ problemBody }}</p>
+            </div>
+          </sc-if>
+          <sc-if value="{{ notVerified }}" hint-placeholder-val="{{ true }}">
+            <button class="btn btn-primary" type="button" onClick="{{ verify }}" style="width: 100%">{{ verifyLabel }}</button>
+          </sc-if>
+          <sc-if value="{{ verified }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-direction: column; gap: 10px; width: 100%">
+              <p role="status" style="padding: 12px 14px; border-radius: 10px; background: #E7EEFA; color: #133266">Passkey verified. This lasts 30 minutes from your last administrator activity, and at most 8 hours.</p>
+              <a class="btn btn-secondary" href="AdminQueue.dc.html" style="width: 100%">Continue to applications</a>
+              <a class="btn btn-secondary" href="AdminChapters.dc.html" style="width: 100%">Continue to chapters</a>
+            </div>
+          </sc-if>
+          <p class="muted" style="font-size: 13px">Verification lasts 30 minutes from your last administrator activity, and at most 8 hours, so you may be asked again.</p>
+          <p class="muted" style="font-size: 13px">Lost your passkey? The site owner resets it after confirming your identity. Email hello@lincolndads.com.</p>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isUnsupported }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 18px; align-items: flex-start; width: 100%">
+          <h1 style="font-size: 30px; font-weight: 800">This device can’t use passkeys</h1>
+          <p class="muted">Administrator pages need a passkey, and this browser or device doesn’t support them. Nothing is wrong with your account.</p>
+          <ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; font-size: 15px">
+            <li>Sign in again from a recent phone, or a laptop with a fingerprint reader, face unlock or screen lock.</li>
+            <li>If your passkey is saved to a password manager or another device, open this page there.</li>
+          </ul>
+          <p class="muted" style="font-size: 13px">Lost your passkey? The site owner resets it after confirming your identity. Email hello@lincolndads.com.</p>
+          <a class="btn btn-secondary" href="Profile.dc.html" style="width: 100%">Back to the site</a>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isDenied }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 18px; align-items: flex-start; width: 100%">
+          <h1 style="font-size: 30px; font-weight: 800">You don’t have administrator access</h1>
+          <p class="muted">You’re signed in as <strong style="color: #141B2D">jordan@example.com</strong>, and that account isn’t an administrator. Nothing on the administrator pages was shown.</p>
+          <p class="muted" style="font-size: 14px">The site owner grants administrator access directly. It can’t be requested here.</p>
+          <a class="btn btn-primary" href="Profile.dc.html" style="width: 100%">Back to the site</a>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isEnroll }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 18px; align-items: flex-start; width: 100%">
+          <h1 style="font-size: 30px; font-weight: 800">Set up your administrator passkey</h1>
+          <p class="muted">The site owner made your account an administrator. Before you can open administrator pages, add a passkey on this device. One is enough; you can add backups later from Passkeys in the administrator header.</p>
+          <ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; font-size: 15px">
+            <li>Uses your device’s fingerprint, face or screen lock</li>
+            <li>Nothing to remember, nothing to phish</li>
+          </ul>
+          <button class="btn btn-primary" type="button" onClick="{{ enroll }}" style="width: 100%">{{ enrollLabel }}</button>
+          <sc-if value="{{ enrolled }}" hint-placeholder-val="{{ false }}">
+            <a class="btn btn-secondary" href="AdminQueue.dc.html" style="width: 100%">Passkey added. Continue</a>
+          </sc-if>
+          <p class="muted" style="font-size: 13px">Lost your passkey later? The site owner resets it after confirming your identity. Email hello@lincolndads.com.</p>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isBackup }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 18px; align-items: flex-start; width: 100%">
+          <h1 style="font-size: 30px; font-weight: 800">Your passkeys</h1>
+          <p class="muted">One passkey is enough to open administrator pages. A backup on another device means a lost phone doesn’t lock you out.</p>
+          <div style="width: 100%">
+            <sc-for list="{{ keys }}" as="k" hint-placeholder-count="2">
+              <div class="line">
+                <div>
+                  <p style="font-weight: 600">{{ k.name }}</p>
+                  <p class="muted" style="font-size: 14px">{{ k.added }}</p>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+          <button class="btn btn-secondary" type="button" onClick="{{ addBackup }}" style="width: 100%">{{ backupLabel }}</button>
+          <sc-if value="{{ backupAdded }}" hint-placeholder-val="{{ false }}">
+            <p role="status" style="padding: 12px 14px; border-radius: 10px; background: #E7EEFA; color: #133266; width: 100%; box-sizing: border-box">Backup passkey added.</p>
+          </sc-if>
+          <a class="btn btn-secondary" href="AdminQueue.dc.html" style="width: 100%">Back to applications</a>
+          <p class="muted" style="font-size: 13px">Lost every passkey? The site owner resets them after confirming your identity. Email hello@lincolndads.com.</p>
+        </div>
+      </sc-if>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","options":["verify","expired","failed","canceled","unsupported","denied","enroll","add-backup"],"default":"verify"},"$preview":{"width":1280,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {};
+  }
+  cur() {
+    var m = this.props.mode ?? 'verify';
+    if (this.state.__m === m) return this.state;
+    return { __m: m, verified: false, enrolled: false, backup: false };
+  }
+  put(patch) { this.setState(Object.assign({}, this.cur(), patch)); }
+  renderVals() {
+    var self = this;
+    var mode = this.props.mode ?? 'verify';
+    var s = this.cur();
+    var verifyish = mode === 'verify' || mode === 'expired' || mode === 'failed' || mode === 'canceled';
+    var keys = [{ name: 'MacBook (this device)', added: 'Added Nov 3, 2026' }];
+    if (s.backup) keys.push({ name: 'Backup passkey', added: 'Added just now' });
+    var problem = { expired: ['Your verification expired', 'Verification lasts 30 minutes from your last administrator activity, and at most 8 hours. Verify again to keep going.'], failed: ['We couldn’t verify your passkey', 'Your device didn’t confirm it, so nothing was opened. Try again.'], canceled: ['Verification was canceled', 'You closed the passkey prompt. Try again when you’re ready.'] }[mode];
+    return {
+      isVerify: verifyish,
+      isUnsupported: mode === 'unsupported',
+      isDenied: mode === 'denied',
+      isEnroll: mode === 'enroll',
+      isBackup: mode === 'add-backup',
+      verifyTitle: mode === 'verify' ? 'Confirm it’s you' : 'Confirm it’s you again',
+      verifyLead: 'Administrator pages show member email addresses and can change any chapter, so they need your passkey on top of your email sign-in.',
+      hasProblem: !!problem && !s.verified,
+      problemTitle: problem ? problem[0] : '',
+      problemBody: problem ? problem[1] : '',
+      notVerified: !s.verified,
+      verified: s.verified,
+      verifyLabel: mode === 'failed' || mode === 'canceled' ? 'Try again' : mode === 'expired' ? 'Verify again with my passkey' : 'Use my passkey',
+      verify: function () { self.put({ verified: true }); },
+      enrolled: s.enrolled,
+      enrollLabel: s.enrolled ? 'Passkey added' : 'Add a passkey',
+      enroll: function () { self.put({ enrolled: true }); },
+      keys: keys,
+      backupAdded: s.backup,
+      backupLabel: s.backup ? 'Add another backup passkey' : 'Add a backup passkey',
+      addBackup: function () { self.put({ backup: true }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

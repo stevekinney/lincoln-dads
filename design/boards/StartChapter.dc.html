@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lincoln Dads: start or lead a chapter</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF;color:#141B2D;font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.5}
+a{color:#1F4E9C}a:hover{color:#133266}
+h1,h2,h3{font-family:'Bricolage Grotesque',Inter,sans-serif;letter-spacing:-0.01em;margin:0;line-height:1.15}
+p{margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px;box-sizing:border-box}
+.nav{background:#FFFFFF;border-bottom:1px solid #E2E7EF}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;min-height:72px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#141B2D;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:20px}
+.brand:hover{color:#141B2D}
+.navlinks{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.navlink{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:8px;text-decoration:none;color:#141B2D;font-weight:500}
+.navlink:hover{background:#F0F4FA;color:#141B2D}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;font:600 15px Inter,sans-serif;text-decoration:none;cursor:pointer;border:1px solid transparent;box-sizing:border-box}
+.btn-primary{background:#1F4E9C;color:#FFFFFF}.btn-primary:hover{background:#173D7A;color:#FFFFFF}
+.btn-primary:disabled{background:#9FB1CF;cursor:not-allowed}
+.btn-secondary{background:#FFFFFF;color:#141B2D;border-color:#C9D2DF}.btn-secondary:hover{background:#F0F4FA;color:#141B2D}
+.btn-secondary:disabled{color:#8A93A3;background:#F5F7FB;cursor:not-allowed}
+.btn-danger{background:#A33A2A;color:#FFFFFF}.btn-danger:hover{background:#86301F;color:#FFFFFF}
+.btn-danger:disabled{background:#D9A79F;cursor:not-allowed}
+.btn-ghost-danger{background:#FFFFFF;color:#A33A2A;border-color:#E3B9B1}.btn-ghost-danger:hover{background:#FBEFEC;color:#86301F}
+.card{background:#FFFFFF;border:1px solid #E2E7EF;border-radius:16px;box-sizing:border-box}
+.label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.hint{font-size:13px;color:#566174;margin-top:6px}
+.input{box-sizing:border-box;width:100%;min-height:48px;padding:10px 14px;border:1px solid #AFBACB;border-radius:10px;font:16px Inter,sans-serif;color:#141B2D;background:#FFFFFF}
+.input:focus{outline:3px solid #9DB9E6;border-color:#1F4E9C}
+.input-error{border-color:#A33A2A;border-width:2px}
+textarea.input{min-height:132px;resize:vertical}
+.fielderr{margin-top:6px;font-size:14px;font-weight:600;color:#A33A2A}
+.formerr{margin-top:10px;padding:10px 14px;border-radius:10px;background:#FDF0D5;color:#7A2A1E;font-size:14px;font-weight:600}
+.linkbtn{background:none;border:0;padding:0;font:inherit;color:#1F4E9C;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px}
+.linkbtn-light{color:#FFFFFF}.linkbtn-light:hover{color:#F2B544}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.muted{color:#566174}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:600}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#566174}
+.date{flex:none;width:64px;font-size:15px;font-weight:600;color:#3F4A5A;font-variant-numeric:tabular-nums}
+.row{display:flex;gap:18px;align-items:center;padding:18px 20px;text-decoration:none;color:#141B2D;border-top:1px solid #EBEEF3}
+.row:first-child{border-top:0}
+.row:hover{background:#F7F9FC;color:#141B2D}
+.fact{display:flex;gap:14px;align-items:flex-start}
+.fact svg{flex:none;margin-top:2px}
+.seg{display:flex;gap:4px;padding:4px;border-radius:12px;background:#E4EAE6;flex-wrap:wrap}
+.seg button{flex:1 1 200px;min-height:44px;border:0;border-radius:9px;background:transparent;font:600 15px Inter,sans-serif;color:#3F4A5A;cursor:pointer}
+.tab{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #C9D2DF;background:#FFFFFF;font:600 14px Inter,sans-serif;color:#141B2D;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.pg{min-width:44px;min-height:44px;border-radius:10px;border:1px solid #C9D2DF;background:#FFFFFF;font:600 15px Inter,sans-serif;color:#141B2D;cursor:pointer}
+.section{padding:28px;display:flex;flex-direction:column;gap:18px}
+.line{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:16px 0;border-top:1px solid #EBEEF3}
+.combo{display:flex;max-width:640px}
+.combo .input{flex:1 1 auto;min-width:0;width:auto;min-height:56px;font-size:17px;padding:0 18px;border:0;border-radius:12px 0 0 12px}
+.combo .btn{min-height:56px;padding:0 22px;border-radius:0 12px 12px 0;flex:none}
+.combo-bordered .input{border:1px solid #AFBACB;border-right:0}
+.combo-bordered .btn{background:#1F4E9C;color:#FFFFFF}
+@media (max-width: 640px){.wrap{padding-left:16px !important;padding-right:16px !important}h1{font-size:34px !important}h2{font-size:24px !important}.nav-inner{padding-top:8px;padding-bottom:8px}.navlink{padding:0 10px}.row{flex-direction:column;align-items:flex-start;gap:4px}.date{width:auto}.hdate{width:auto !important}.combo .btn{padding:0 14px}}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-direction: column">
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="Main.dc.html">
+        Lincoln Dads
+      </a>
+      <nav class="navlinks" aria-label="Main">
+        <a class="navlink" href="Main.dc.html">Find a chapter</a>
+        <a class="navlink" href="StartChapter.dc.html" aria-current="page" style="background: #F0F4FA">Start a chapter</a>
+        <sc-if value="{{ signedIn }}" hint-placeholder-val="{{ true }}">
+          <a class="navlink" href="Profile.dc.html">Alex M.</a>
+        </sc-if>
+        <sc-if value="{{ signedOut }}" hint-placeholder-val="{{ false }}">
+          <a class="btn btn-secondary" href="SignIn.dc.html">Sign in</a>
+        </sc-if>
+      </nav>
+    </div>
+  </header>
+
+  <main style="flex: 1">
+    <section class="wrap" style="max-width: 720px; padding-top: 48px; padding-bottom: 72px; display: flex; flex-direction: column; gap: 32px">
+
+      <sc-if value="{{ isGate }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 16px">
+          <p class="eyebrow">Lead a chapter</p>
+          <h1 style="font-size: 44px; font-weight: 800">Sign in to apply</h1>
+          <p class="muted" style="font-size: 18px">Applications come from a verified email address, so we know where to send the decision. Sign in with an email link first. You’ll come back to this form afterward.</p>
+          <a class="btn btn-primary" href="SignIn.dc.html?next=other" style="align-self: flex-start">Sign in to apply</a>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isClosedTakeover }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 16px">
+          <p class="eyebrow">Lead an existing chapter</p>
+          <h1 style="font-size: 44px; font-weight: 800">This chapter has a new leader</h1>
+          <p class="muted" style="font-size: 18px">Another dad has been approved to lead Drinking Lincoln Dads, so applications for it are closed. The chapter’s page, subscribers and history are unchanged.</p>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap">
+            <a class="btn btn-primary" href="Chapter.dc.html">View Drinking Lincoln Dads</a>
+            <a class="btn btn-secondary" href="Main.dc.html">Find a chapter</a>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isPending }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 16px">
+          <p class="eyebrow">Lead a chapter</p>
+          <h1 style="font-size: 44px; font-weight: 800">You already have a pending application</h1>
+          <p class="muted" style="font-size: 18px">Your request to start a chapter in Colorado Springs, Colorado hasn’t been decided yet. We’ll email alex@example.com when it is. You can apply again once it has a decision.</p>
+          <a class="btn btn-secondary" href="Main.dc.html" style="align-self: flex-start">Back to chapters</a>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}">
+        <div class="card" style="padding: 40px; display: flex; flex-direction: column; gap: 16px">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1F4E9C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8 12.5l3 3 5-6"></path></svg>
+          <h2 style="font-size: 32px">Application received</h2>
+          <p style="font-size: 17px">{{ doneLine }}</p>
+          <p class="muted">An administrator will review it. We’ll email alex@example.com with the decision. If approved, the email includes a link to set up your chapter.</p>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px">
+            <a class="btn btn-primary" href="Main.dc.html">Back to chapters</a>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isFormPage }}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; flex-direction: column; gap: 16px">
+          <p class="eyebrow">Lead a chapter</p>
+          <h1 style="font-size: 44px; font-weight: 800">{{ heading }}</h1>
+          <p class="muted" style="font-size: 18px">{{ intro }}</p>
+          <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 8px; padding: 20px 22px; border-radius: 14px; background: #EEF3FB">
+            <p style="font-weight: 700">What happens next</p>
+            <div style="display: flex; gap: 12px"><span class="badge" style="background: #1F4E9C; color: #FFFFFF; width: 26px; height: 26px; padding: 0; justify-content: center; flex: none">1</span><p>An administrator reviews your request and emails you the decision.</p></div>
+            <div style="display: flex; gap: 12px"><span class="badge" style="background: #1F4E9C; color: #FFFFFF; width: 26px; height: 26px; padding: 0; justify-content: center; flex: none">2</span><p>{{ nextTwo }}</p></div>
+            <div style="display: flex; gap: 12px"><span class="badge" style="background: #1F4E9C; color: #FFFFFF; width: 26px; height: 26px; padding: 0; justify-content: center; flex: none">3</span><p>{{ nextThree }}</p></div>
+          </div>
+        </div>
+
+        <form class="card" onSubmit="{{ submit }}" novalidate style="padding: 32px; display: flex; flex-direction: column; gap: 22px">
+          <div class="seg" role="group" aria-label="Application type">
+            <button type="button" onClick="{{ pickNew }}" aria-pressed="{{ newPressed }}" style="{{ newStyle }}">Start a new chapter</button>
+            <button type="button" onClick="{{ pickTakeover }}" aria-pressed="{{ takeoverPressed }}" style="{{ takeoverStyle }}">Lead an existing chapter</button>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 10px; background: #E7EEFA">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F4E9C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>
+            <p style="font-size: 14px">Applying as <strong>alex@example.com</strong> (verified)</p>
+          </div>
+
+          <div>
+            <label class="label" for="nm">Your name</label>
+            <input id="nm" class="input" type="text" value="Alex Martinez" autocomplete="name">
+          </div>
+
+          <sc-if value="{{ isNew }}" hint-placeholder-val="{{ true }}">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 16px">
+              <div>
+                <label class="label" for="city">Proposed city</label>
+                <input id="city" class="input {{ cityClass }}" type="text" placeholder="Colorado Springs" value="{{ cityValue }}" aria-invalid="{{ cityInvalid }}" aria-describedby="city-error">
+                <sc-if value="{{ showErrors }}" hint-placeholder-val="{{ false }}">
+                  <p id="city-error" class="fielderr" role="alert">Enter the city for the new chapter.</p>
+                </sc-if>
+              </div>
+              <div>
+                <label class="label" for="st">State</label>
+                <select id="st" class="input">
+                    <option>Alabama</option>
+                    <option>Alaska</option>
+                    <option>Arizona</option>
+                    <option>Arkansas</option>
+                    <option>California</option>
+                    <option selected>Colorado</option>
+                    <option>Connecticut</option>
+                    <option>Delaware</option>
+                    <option>District of Columbia</option>
+                    <option>Florida</option>
+                    <option>Georgia</option>
+                    <option>Hawaii</option>
+                    <option>Idaho</option>
+                    <option>Illinois</option>
+                    <option>Indiana</option>
+                    <option>Iowa</option>
+                    <option>Kansas</option>
+                    <option>Kentucky</option>
+                    <option>Louisiana</option>
+                    <option>Maine</option>
+                    <option>Maryland</option>
+                    <option>Massachusetts</option>
+                    <option>Michigan</option>
+                    <option>Minnesota</option>
+                    <option>Mississippi</option>
+                    <option>Missouri</option>
+                    <option>Montana</option>
+                    <option>Nebraska</option>
+                    <option>Nevada</option>
+                    <option>New Hampshire</option>
+                    <option>New Jersey</option>
+                    <option>New Mexico</option>
+                    <option>New York</option>
+                    <option>North Carolina</option>
+                    <option>North Dakota</option>
+                    <option>Ohio</option>
+                    <option>Oklahoma</option>
+                    <option>Oregon</option>
+                    <option>Pennsylvania</option>
+                    <option>Rhode Island</option>
+                    <option>South Carolina</option>
+                    <option>South Dakota</option>
+                    <option>Tennessee</option>
+                    <option>Texas</option>
+                    <option>Utah</option>
+                    <option>Vermont</option>
+                    <option>Virginia</option>
+                    <option>Washington</option>
+                    <option>West Virginia</option>
+                    <option>Wisconsin</option>
+                    <option>Wyoming</option>
+                </select>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isTakeover }}" hint-placeholder-val="{{ false }}">
+            <div>
+              <label class="label" for="ch">Chapter</label>
+              <select id="ch" class="input">
+                <option selected>Drinking Lincoln Dads · Denver, CO (looking for a leader)</option>
+              </select>
+              <p class="hint">Only chapters that currently have no leader are listed.</p>
+            </div>
+          </sc-if>
+
+          <div>
+            <label class="label" for="note">{{ noteLabel }}</label>
+            <textarea id="note" class="input {{ noteClass }}" placeholder="{{ notePlaceholder }}" aria-invalid="{{ noteInvalid }}" aria-describedby="note-error"></textarea>
+            <sc-if value="{{ showErrors }}" hint-placeholder-val="{{ false }}">
+              <p id="note-error" class="fielderr" role="alert">Tell us a little about the community.</p>
+            </sc-if>
+            <p class="hint">A few sentences is plenty.</p>
+          </div>
+
+          <div style="display: flex; gap: 12px; flex-wrap: wrap">
+            <button class="btn btn-primary" type="submit">Send application</button>
+            <a class="btn btn-secondary" href="Main.dc.html">Cancel</a>
+          </div>
+        </form>
+      </sc-if>
+    </section>
+  </main>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["newChapter","takeover","newChapterErrors","signedOut","takeoverClosed","pending","submittedNew","submittedTakeover"],"default":"newChapter"},"$preview":{"width":1280,"height":1500}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { over: null, overFor: null, lastType: 'new' };
+  }
+  mode() {
+    var p = this.props.state ?? 'newChapter';
+    var s = this.state;
+    return (s.over && s.overFor === p) ? s.over : p;
+  }
+  go(next) { this.setState({ over: next, overFor: this.props.state ?? 'newChapter' }); }
+  componentDidMount() {
+    try {
+      var q = new URLSearchParams(window.location.search);
+      if (q.get('type') === 'takeover') this.go('takeover');
+    } catch (e) {}
+  }
+  renderVals() {
+    var self = this;
+    var m = this.mode();
+    var isForm = m === 'newChapter' || m === 'newChapterErrors' || m === 'takeover';
+    var isNew = m === 'newChapter' || m === 'newChapterErrors' || (!isForm && this.state.lastType === 'new');
+    var isTk = m === 'takeover';
+    var formNew = m !== 'takeover';
+    var on = 'background: #FFFFFF; color: #141B2D; box-shadow: 0 1px 2px rgba(23,33,28,.15)';
+    var errors = m === 'newChapterErrors';
+    var signedIn = m !== 'signedOut';
+    var doneNew = m === 'submittedNew';
+    return {
+      signedIn: signedIn,
+      signedOut: !signedIn,
+      isGate: m === 'signedOut',
+      isClosedTakeover: m === 'takeoverClosed',
+      isPending: m === 'pending',
+      isDone: m === 'submittedNew' || m === 'submittedTakeover',
+      isFormPage: isForm,
+      isNew: formNew,
+      isTakeover: isTk,
+      newPressed: formNew ? 'true' : 'false',
+      takeoverPressed: formNew ? 'false' : 'true',
+      newStyle: formNew ? on : '',
+      takeoverStyle: formNew ? '' : on,
+      pickNew: function () { self.setState({ lastType: 'new' }); self.go('newChapter'); },
+      pickTakeover: function () { self.setState({ lastType: 'takeover' }); self.go('takeover'); },
+      heading: formNew ? 'Start a chapter where you live' : 'Apply to lead this chapter',
+      intro: formNew ? 'No chapter nearby? Propose one and apply to lead it in the same step.' : 'This chapter has members and history but no leader right now. Step in and keep it going.',
+      nextTwo: formNew ? 'If approved, you get a private draft chapter to set up at your own pace.' : 'If approved, you become a leader of the chapter. Its link, subscribers and history stay the same.',
+      nextThree: formNew ? 'Publish when ready. The chapter appears in search and opens signup.' : 'Plan the next meetup and send invitations to its subscribers.',
+      noteLabel: formNew ? 'Tell us about the dads in your community' : 'Why do you want to lead this chapter?',
+      notePlaceholder: formNew ? 'Who would come, where you might meet, how often…' : 'How you know the group, what you would plan…',
+      cityValue: errors ? '' : 'Colorado Springs',
+      cityClass: errors ? 'input-error' : '',
+      noteClass: errors ? 'input-error' : '',
+      cityInvalid: errors ? 'true' : 'false',
+      noteInvalid: errors ? 'true' : 'false',
+      showErrors: errors,
+      doneLine: doneNew ? 'Thanks, Alex. Your request for a chapter in Colorado Springs, Colorado is with the administrators.' : 'Thanks, Alex. Your application to lead Drinking Lincoln Dads is with the administrators.',
+      submit: function (e) { e.preventDefault(); self.go(self.mode() === 'takeover' ? 'submittedTakeover' : 'submittedNew'); }
+    };
+  }
+}
+</script>
+</body>
+</html>

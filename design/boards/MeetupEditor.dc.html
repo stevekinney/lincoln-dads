@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lincoln Dads: meetup editor</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF;color:#141B2D;font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.5}
+a{color:#1F4E9C}a:hover{color:#133266}
+h1,h2,h3{font-family:'Bricolage Grotesque',Inter,sans-serif;letter-spacing:-0.01em;margin:0;line-height:1.15}
+p{margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px;box-sizing:border-box}
+.nav{background:#FFFFFF;border-bottom:1px solid #E2E7EF}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;min-height:72px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#141B2D;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:20px}
+.brand:hover{color:#141B2D}
+.navlinks{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.navlink{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:8px;text-decoration:none;color:#141B2D;font-weight:500}
+.navlink:hover{background:#F0F4FA;color:#141B2D}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;font:600 15px Inter,sans-serif;text-decoration:none;cursor:pointer;border:1px solid transparent;box-sizing:border-box}
+.btn-primary{background:#1F4E9C;color:#FFFFFF}.btn-primary:hover{background:#173D7A;color:#FFFFFF}
+.btn-secondary{background:#FFFFFF;color:#141B2D;border-color:#C9D2DF}.btn-secondary:hover{background:#F0F4FA;color:#141B2D}
+.btn-danger{background:#A33A2A;color:#FFFFFF}.btn-danger:hover{background:#86301F;color:#FFFFFF}
+.btn-ghost-danger{background:#FFFFFF;color:#A33A2A;border-color:#E3B9B1}.btn-ghost-danger:hover{background:#FBEFEC;color:#86301F}
+.btn-sm{min-height:44px;padding:0 12px;font-size:14px}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.card{background:#FFFFFF;border:1px solid #E2E7EF;border-radius:16px;box-sizing:border-box}
+.label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.input{box-sizing:border-box;width:100%;min-height:48px;padding:10px 14px;border:1px solid #AFBACB;border-radius:10px;font:16px Inter,sans-serif;color:#141B2D;background:#FFFFFF}
+.input:focus{outline:3px solid #9DB9E6;border-color:#1F4E9C}
+.input[disabled]{background:#F5F7FB;color:#566174}
+textarea.input{min-height:96px;resize:vertical}
+.combo{display:flex;align-items:stretch;width:100%}
+.combo .input{border-top-right-radius:0;border-bottom-right-radius:0;border-right:0;flex:1 1 auto;min-width:0;width:auto}
+.combo .btn{border-top-left-radius:0;border-bottom-left-radius:0;flex:none}
+.sr{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.err{color:#A33A2A;font-size:14px;margin-top:6px}
+.muted{color:#566174}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:600}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#566174}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #C9D2DF;background:#FFFFFF;font:600 14px Inter,sans-serif;color:#141B2D;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.pg{min-width:44px;min-height:44px;border-radius:10px;border:1px solid #C9D2DF;background:#FFFFFF;font:600 15px Inter,sans-serif;color:#141B2D;cursor:pointer}
+.mrow{display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:16px 20px;border-top:1px solid #EBEEF3;text-decoration:none;color:#141B2D}
+.mrow:hover{background:#F7F9FC;color:#141B2D}
+.stat{padding:18px 20px;display:flex;flex-direction:column;gap:2px}
+.stat strong{font-family:'Bricolage Grotesque',sans-serif;font-size:34px;line-height:1}
+.person{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;border-top:1px solid #EBEEF3}
+.avatar{width:36px;height:36px;border-radius:999px;background:#E7EEFA;color:#1F4E9C;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex:none}
+.switch{position:relative;width:52px;height:30px;border-radius:999px;border:0;cursor:pointer;flex:none;padding:0}
+.switch span{position:absolute;top:3px;width:24px;height:24px;border-radius:999px;background:#FFFFFF;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.email{border:1px solid #E2E7EF;border-radius:12px;overflow:hidden;background:#FFFFFF}
+.email-head{padding:12px 16px;background:#F7F9FC;border-bottom:1px solid #EBEEF3;font-size:13px;display:flex;flex-direction:column;gap:2px}
+.subnav{display:flex;gap:4px;flex-wrap:wrap}
+.subnav a,.subnav button{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 14px;text-decoration:none;color:#3F4A5A;font:600 16px Inter,sans-serif;background:none;border:0;border-bottom:3px solid transparent;cursor:pointer}
+.subnav a:hover,.subnav button:hover{color:#141B2D}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th{text-align:left;font-size:13px;font-weight:600;color:#566174;padding:12px 16px;border-bottom:1px solid #EBEEF3;white-space:nowrap}
+.tbl td{padding:14px 16px;border-bottom:1px solid #EBEEF3;vertical-align:middle}
+.line{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid #EBEEF3}
+.app{display:flex;align-items:center;gap:16px;width:100%;text-align:left;padding:18px 20px;border:0;border-top:1px solid #EBEEF3;background:#FFFFFF;font:inherit;color:#141B2D;cursor:pointer;box-sizing:border-box}
+.app:first-child{border-top:0}
+.app:hover{background:#F7F9FC}
+.linkbtn{background:none;border:0;padding:0;font:600 14px Inter,sans-serif;color:#1F4E9C;cursor:pointer;min-height:44px;text-align:left}
+@media (max-width: 640px){.wrap{padding-left:16px !important;padding-right:16px !important}h1{font-size:34px !important}h2{font-size:24px !important}.nav-inner{padding-top:8px;padding-bottom:8px}.navlink{padding:0 10px}}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-direction: column">
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="Main.dc.html">
+        Lincoln Dads
+      </a>
+      <nav class="navlinks" aria-label="Main">
+        <a class="navlink" href="Main.dc.html">Find a chapter</a>
+        <a class="navlink" href="LeaderDashboard.dc.html" aria-current="page" style="background: #F0F4FA">Leader dashboard</a>
+        <a class="navlink" href="Profile.dc.html">Alex M.</a>
+      </nav>
+    </div>
+  </header>
+
+  <main style="flex: 1">
+    <section class="wrap" style="max-width: 820px; padding-top: 36px; padding-bottom: 72px; display: flex; flex-direction: column; gap: 24px">
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <a href="LeaderDashboard.dc.html" style="font-size: 14px; font-weight: 600; text-decoration: none">← Drinking Lincoln Dads dashboard</a>
+        <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap">
+          <h1 style="font-size: 38px; font-weight: 800">{{ heading }}</h1>
+          <span class="badge" style="{{ statusStyle }}">{{ statusLabel }}</span>
+        </div>
+      </div>
+
+      <sc-if value="{{ hasErrors }}" hint-placeholder-val="{{ false }}">
+        <div role="alert" style="padding: 14px 16px; border-radius: 10px; background: #FBEFEC; border: 1px solid #E3B9B1; color: #6E2418">
+          <p style="font-weight: 700">This meetup can’t be published yet:</p>
+          <ul style="margin: 4px 0 0; padding-left: 20px">
+            <sc-for list="{{ errors }}" as="e" hint-placeholder-count="3">
+              <li>{{ e.text }}</li>
+            </sc-for>
+          </ul>
+        </div>
+      </sc-if>
+
+      <div style="display: flex; flex-direction: column; gap: 24px">
+        <div class="card" style="padding: 28px; display: flex; flex-direction: column; gap: 18px">
+          <h2 style="font-size: 22px">Details</h2>
+          <sc-if value="{{ isPublished }}" hint-placeholder-val="{{ false }}">
+            <p class="muted" style="font-size: 14px">This meetup is published. To change its date, time or venue, or to cancel it, open <a href="MeetupManage.dc.html">Manage meetup</a>, which also emails everyone affected.</p>
+          </sc-if>
+          <div>
+            <label class="label" for="ttl">Title <span class="muted" style="font-weight: 400">(optional)</span></label>
+            <input id="ttl" class="input" type="text" placeholder="Uses the venue name if left blank" value="{{ title }}" onChange="{{ onTitle }}" disabled="{{ locked }}">
+            <p class="muted" style="font-size: 13px; margin-top: 6px">Shown as the meetup’s name in lists, on its page and in email subjects.</p>
+          </div>
+          <div>
+            <label class="label" for="vn">Venue name <span class="muted" style="font-weight: 400">(required to publish)</span></label>
+            <input id="vn" class="input" type="text" value="{{ venue }}" onChange="{{ onVenue }}" disabled="{{ locked }}" aria-invalid="{{ venueInvalid }}" style="{{ venueStyle }}">
+            <p class="err">{{ venueError }}</p>
+          </div>
+          <div>
+            <label class="label" for="va">Address <span class="muted" style="font-weight: 400">(required to publish)</span></label>
+            <input id="va" class="input" type="text" value="{{ address }}" onChange="{{ onAddress }}" disabled="{{ locked }}" aria-invalid="{{ addressInvalid }}" style="{{ addressStyle }}">
+            <p class="err">{{ addressError }}</p>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px">
+            <div>
+              <label class="label" for="dt">Date <span class="muted" style="font-weight: 400">(required)</span></label>
+              <input id="dt" class="input" type="date" value="{{ date }}" onChange="{{ onDate }}" disabled="{{ locked }}" aria-invalid="{{ dateInvalid }}" style="{{ dateStyle }}">
+              <p class="err">{{ dateError }}</p>
+            </div>
+            <div>
+              <label class="label" for="tm">Local start time <span class="muted" style="font-weight: 400">(required)</span></label>
+              <input id="tm" class="input" type="time" value="{{ time }}" onChange="{{ onTime }}" disabled="{{ locked }}" aria-invalid="{{ timeInvalid }}" style="{{ timeStyle }}">
+              <p class="err">{{ timeError }}</p>
+            </div>
+            <div>
+              <p class="label">Time zone</p>
+              <p style="min-height: 48px; display: flex; align-items: center" class="muted">Mountain (America/Denver)</p>
+            </div>
+          </div>
+          <sc-if value="{{ pastError }}" hint-placeholder-val="{{ false }}">
+            <p class="err" style="margin-top: 0">{{ pastError }}</p>
+          </sc-if>
+          <div>
+            <label class="label" for="nt">Notes <span class="muted" style="font-weight: 400">(optional)</span></label>
+            <textarea id="nt" class="input" value="{{ notes }}" onChange="{{ onNotes }}" disabled="{{ locked }}"></textarea>
+          </div>
+          <sc-if value="{{ isDraft }}" hint-placeholder-val="{{ true }}">
+            <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center">
+              <button class="btn btn-secondary" type="button" onClick="{{ saveDraft }}">Save draft</button>
+              <p class="muted" style="font-size: 14px">{{ draftNote }}</p>
+            </div>
+          </sc-if>
+        </div>
+
+        <sc-if value="{{ isDraft }}" hint-placeholder-val="{{ true }}">
+          <div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 16px">
+            <h2 style="font-size: 22px">Publish</h2>
+            <p class="muted" style="font-size: 14px">Publishing puts this meetup on the chapter page and opens RSVPs. It needs a venue name, an address, a date and a start time in the future.</p>
+            <div style="display: flex; gap: 14px; align-items: center; justify-content: space-between; padding: 14px; border-radius: 12px; background: #F5F7FB">
+              <div>
+                <p id="sendlbl" style="font-weight: 600">Email an invitation</p>
+                <p class="muted" style="font-size: 14px">To <strong style="color: #141B2D">48 active subscribers</strong>, chosen when you publish</p>
+              </div>
+              <button class="switch" type="button" role="switch" aria-checked="{{ sendChecked }}" aria-labelledby="sendlbl" onClick="{{ toggleSend }}" style="{{ switchStyle }}"><span style="{{ knobStyle }}"></span></button>
+            </div>
+            <button class="btn btn-primary" type="button" onClick="{{ publish }}">{{ publishLabel }}</button>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isPublished }}" hint-placeholder-val="{{ false }}">
+          <div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 14px">
+            <h2 style="font-size: 22px">{{ publishedHeadline }}</h2>
+            <p class="muted">{{ publishedLine }}</p>
+            <sc-if value="{{ raced }}" hint-placeholder-val="{{ false }}">
+              <div role="alert" style="padding: 14px; border-radius: 12px; background: #FDF0D5; color: #3D3420">
+                <p><strong>Already sent.</strong> The invitation was queued from another window at 9:12 AM, so nothing more was sent. This can only happen once per meetup.</p>
+              </div>
+            </sc-if>
+            <sc-if value="{{ canSendLater }}" hint-placeholder-val="{{ false }}">
+              <div style="display: flex; flex-direction: column; gap: 12px">
+                <sc-if value="{{ confirmClosed }}" hint-placeholder-val="{{ true }}">
+                  <button class="btn btn-primary" type="button" onClick="{{ openConfirm }}" style="align-self: flex-start">Send invitation now…</button>
+                </sc-if>
+                <sc-if value="{{ confirmOpen }}" hint-placeholder-val="{{ false }}">
+                  <div style="padding: 14px; border-radius: 12px; background: #FDF0D5; display: flex; flex-direction: column; gap: 10px">
+                    <p style="color: #3D3420">Send the invitation below to the <strong>48 people subscribed right now</strong>? This can only happen once per meetup.</p>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap">
+                      <button class="btn btn-primary" type="button" onClick="{{ sendNow }}">Send to 48 subscribers</button>
+                      <button class="btn btn-secondary" type="button" onClick="{{ closeConfirm }}">Not yet</button>
+                    </div>
+                  </div>
+                </sc-if>
+              </div>
+            </sc-if>
+            <sc-if value="{{ alreadySent }}" hint-placeholder-val="{{ false }}">
+              <p style="padding: 12px 14px; border-radius: 10px; background: #F5F7FB; font-size: 14px">The invitation has gone out, so there is no send option here. This can only happen once per meetup.</p>
+            </sc-if>
+            <a class="btn btn-secondary" href="MeetupManage.dc.html" style="align-self: flex-start">Open RSVP list</a>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ showPreview }}" hint-placeholder-val="{{ true }}">
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <p class="eyebrow">Email preview</p>
+            <div class="email">
+              <div class="email-head">
+                <span><strong>From:</strong> Lincoln Dads &lt;meetups@lincolndads.com&gt;</span>
+                <span><strong>Subject:</strong> {{ subject }}</span>
+              </div>
+              <div style="padding: 20px; display: flex; flex-direction: column; gap: 12px; font-size: 15px">
+                <p style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800">You’re invited</p>
+                <p><strong>{{ label }}</strong><br>{{ venueLine }}{{ address }}<br>{{ whenLong }}</p>
+                <sc-if value="{{ hasNotes }}" hint-placeholder-val="{{ true }}">
+                  <p class="muted">{{ notes }}</p>
+                </sc-if>
+                <span class="btn btn-primary" style="align-self: flex-start; pointer-events: none">View the meetup and RSVP</span>
+                <p class="muted" style="font-size: 12px; border-top: 1px solid #EBEEF3; padding-top: 10px">You get this because you subscribed to Drinking Lincoln Dads. Unsubscribe from this chapter.</p>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["new","draft","draft-errors","draft-past","published-unsent","published-sent","send-later-conflict"],"default":"draft"},"$preview":{"width":1280,"height":1900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {};
+  }
+  defaults() {
+    return { __p: '', title: '', venue: '', address: '', date: '', time: '', notes: '', send: true, status: 'draft', mailed: false, raced: false, confirm: false, attempted: false, draftSaved: false };
+  }
+  cur() {
+    var p = this.props.state ?? 'draft';
+    if (this.state.__p === p) return this.state;
+    var filled = { title: 'January DLD', venue: 'Origins Sports Bar and Grill', address: '266 S Downing St Unit B, Denver, CO 80209', date: '2027-01-28', time: '20:00', notes: 'Fourth Thursday, back at Origins. Enter on the alley side. I’ll be there around 9. New dads always welcome.' };
+    var init = {
+      'new': {},
+      'draft': filled,
+      'draft-errors': { title: 'January DLD', notes: filled.notes, date: '2027-01-28', attempted: true },
+      'draft-past': Object.assign({}, filled, { date: '2026-11-05', time: '19:00', attempted: true }),
+      'published-unsent': Object.assign({}, filled, { status: 'published', mailed: false, send: false }),
+      'published-sent': Object.assign({}, filled, { status: 'published', mailed: true }),
+      'send-later-conflict': Object.assign({}, filled, { status: 'published', mailed: true, raced: true })
+    };
+    return Object.assign(this.defaults(), init[p], { __p: p });
+  }
+  put(patch) { this.setState(Object.assign({}, this.cur(), patch)); }
+  renderVals() {
+    var self = this;
+    var s = this.cur();
+    var NOW = '2026-11-10T09:00';
+    var WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    var WDL = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    var MO = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    var MOL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    function clock(t) { var h = parseInt(t.split(':')[0], 10); return ((h % 12) || 12) + ':' + (t.split(':')[1] || '00') + (h < 12 ? ' AM' : ' PM'); }
+    function zone(d) {
+      try {
+        var q = d.split('-');
+        var parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Denver', timeZoneName: 'short' }).formatToParts(new Date(Date.UTC(+q[0], +q[1] - 1, +q[2], 19)));
+        for (var i = 0; i < parts.length; i++) if (parts[i].type === 'timeZoneName') return parts[i].value;
+      } catch (e) {}
+      return 'MT';
+    }
+    var haveDate = !!s.date, haveTime = !!s.time;
+    var dt = null;
+    if (haveDate) { var q = s.date.split('-'); dt = new Date(+q[0], +q[1] - 1, +q[2]); }
+    var shortWhen = dt && haveTime ? WD[dt.getDay()] + ' ' + MO[dt.getMonth()] + ' ' + dt.getDate() + ' at ' + clock(s.time) : '';
+    var longWhen = dt ? WDL[dt.getDay()] + ', ' + MOL[dt.getMonth()] + ' ' + dt.getDate() + ', ' + dt.getFullYear() + (haveTime ? ' · ' + clock(s.time) + ' ' + zone(s.date) : '') : '[date and time]';
+    var label = s.title.trim() || s.venue.trim();
+    var published = s.status === 'published';
+    var missing = { venue: !s.venue.trim(), address: !s.address.trim(), date: !haveDate, time: !haveTime };
+    var past = haveDate && haveTime && (s.date + 'T' + s.time) < NOW;
+    var show = s.attempted && !published;
+    var errs = [];
+    if (show) {
+      if (missing.venue) errs.push({ text: 'Venue name' });
+      if (missing.address) errs.push({ text: 'Address' });
+      if (missing.date) errs.push({ text: 'Date' });
+      if (missing.time) errs.push({ text: 'Local start time' });
+      if (past) errs.push({ text: 'Start time is in the past' });
+    }
+    function bad(k) { return show && missing[k]; }
+    var red = 'border-color: #A33A2A';
+    var sentNote = s.mailed && !s.raced;
+    return {
+      heading: label || 'New meetup',
+      statusLabel: published ? 'Published' : 'Draft',
+      statusStyle: published ? 'background: #E7EEFA; color: #1F4E9C' : 'background: #EEF1F5; color: #3F4A5A',
+      isDraft: !published,
+      isPublished: published,
+      locked: published,
+      hasErrors: errs.length > 0,
+      errors: errs,
+      title: s.title, onTitle: function (e) { self.put({ title: e.target.value }); },
+      venue: s.venue, onVenue: function (e) { self.put({ venue: e.target.value }); },
+      address: s.address, onAddress: function (e) { self.put({ address: e.target.value }); },
+      date: s.date, onDate: function (e) { self.put({ date: e.target.value }); },
+      time: s.time, onTime: function (e) { self.put({ time: e.target.value }); },
+      notes: s.notes, onNotes: function (e) { self.put({ notes: e.target.value }); },
+      hasNotes: !!s.notes.trim(),
+      venueStyle: bad('venue') ? red : '', venueInvalid: bad('venue') ? 'true' : 'false', venueError: bad('venue') ? 'Enter the venue name.' : '',
+      addressStyle: bad('address') ? red : '', addressInvalid: bad('address') ? 'true' : 'false', addressError: bad('address') ? 'Enter the address.' : '',
+      dateStyle: (bad('date') || (show && past)) ? red : '', dateInvalid: bad('date') ? 'true' : 'false', dateError: bad('date') ? 'Choose a date.' : '',
+      timeStyle: (bad('time') || (show && past)) ? red : '', timeInvalid: bad('time') ? 'true' : 'false', timeError: bad('time') ? 'Choose a start time.' : '',
+      pastError: (show && past) ? 'That start time has already passed. It is Tue, Nov 10 at 9:00 AM in Mountain time. Pick a later date or time before publishing.' : '',
+      draftNote: s.draftSaved ? 'Draft saved. No email was sent.' : 'Saving a draft never sends email.',
+      saveDraft: function () { self.put({ draftSaved: true }); },
+      sendChecked: s.send ? 'true' : 'false',
+      switchStyle: s.send ? 'background: #1F4E9C' : 'background: #AFBACB',
+      knobStyle: s.send ? 'left: 25px' : 'left: 3px',
+      toggleSend: function () { self.put({ send: !self.cur().send }); },
+      publishLabel: s.send ? 'Publish and email 48 subscribers' : 'Publish without email',
+      publish: function () {
+        var c = self.cur();
+        var ok = c.venue.trim() && c.address.trim() && c.date && c.time && (c.date + 'T' + c.time) >= NOW;
+        if (ok) self.put({ status: 'published', mailed: c.send, attempted: false });
+        else self.put({ attempted: true });
+      },
+      publishedHeadline: s.mailed ? (s.raced ? 'Published. Invitation already sent' : 'Published and invitation queued') : 'Published without email',
+      publishedLine: s.mailed ? 'RSVPs are open on the chapter page. One invitation per subscriber is on its way: 48 people.' : 'The meetup is public and taking RSVPs. You can email the invitation once, whenever you’re ready.',
+      raced: s.raced,
+      alreadySent: sentNote,
+      canSendLater: published && !s.mailed,
+      confirmOpen: s.confirm,
+      confirmClosed: !s.confirm,
+      openConfirm: function () { self.put({ confirm: true }); },
+      closeConfirm: function () { self.put({ confirm: false }); },
+      sendNow: function () { self.put({ mailed: true, confirm: false }); },
+      showPreview: published ? !s.mailed : s.send,
+      subject: 'Drinking Lincoln Dads: ' + (label || '[meetup name]') + (shortWhen ? ', ' + shortWhen : ''),
+      label: label || '[meetup name]',
+      venueLine: s.title.trim() && s.venue.trim() ? s.venue.trim() + ' · ' : '',
+      whenLong: longWhen
+    };
+  }
+}
+</script>
+</body>
+</html>
