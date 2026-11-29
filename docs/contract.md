@@ -73,10 +73,10 @@ These operations are shared across issues. Each issue implements the operations 
   - `intent` is `{ kind: "subscribe", chapterId }` or absent.
   - `returnTo` must be a same-origin relative path; anything else becomes `/`.
   - `finishSignIn(token)` runs only on POST from the finish page. It redeems the token once and creates or verifies the person. It performs the intent if any, then starts a session and redirects to `returnTo`.
-  - Errors: `token_expired` and `token_used` both render the "link expired" state.
+  - Error: `token_expired` covers expired, used and unknown tokens, because Better Auth consumes used tokens and deletes expired ones, so they can't be told apart (LD-3 evidence). It renders the "link expired" state. `not_signed_in` is returned for an email-change request without a session.
 - **Email change**: `requestEmailChange(personId, newEmail)` sends a verification to the new address. The old address keeps receiving email until `confirmEmailChange(token)` (POST) succeeds.
   - Success updates `people.email` and keeps the person ID, subscriptions, RSVPs, applications and roles.
-  - Errors: `email_in_use`, `token_expired`, `token_used`.
+  - Errors: `email_in_use`, `token_expired` (also covers a used link; every consumed email-change token is recorded, so a replay is refused) and `not_signed_in`.
 - **Roles**:
   - **member**: any signed-in, verified person.
   - **leader of chapter C**: a `chapter_leaders` row for C.
@@ -177,9 +177,9 @@ Every issue builds against these exactly. Each is a planner decision the owner m
 
 **Permissions** (`src/lib/server/permissions.ts`, created by LD-14):
 - `getViewer(event): Promise<Viewer | null>` never throws.
-- `requireRole(event, requirement): Promise<Viewer>`, where `requirement` is `{ kind: "member" }`, `{ kind: "leader", chapterId }` or `{ kind: "administrator" }`.
+- `requireRole(event, requirement): Promise<Viewer>` refuses with 404. `requireActionRole(event, requirement): Promise<Viewer>` has the same signature and refuses with 403. A caller uses `requireActionRole` only for an action on a resource the viewer can already see. In both, `requirement` is `{ kind: "member" }`, `{ kind: "leader", chapterId }` or `{ kind: "administrator" }`.
 - `Viewer` is `{ personId, email, displayName, isAdministrator, isVerifiedAdministrator, leaderOf: string[] }`. `isAdministrator` comes from the `administrators` row; `isVerifiedAdministrator` adds the passkey window.
-- Status rule: if the target resource is not visible to the viewer (a draft chapter, a draft meetup, another person's data), every read and every action returns 404, including actions. 403 is only for an action on a resource the viewer can already see. Pages that need any signed-in member redirect a signed-out visitor to `/sign-in?returnTo=` with the current path.
+- Status rule: if the target resource is not visible to the viewer (a draft chapter, a draft meetup, another person's data), every read and every action returns 404, including actions. 403 is only for an action on a resource the viewer can already see. Pages that need a signed-in member or leader (`/profile`, `/leader`, `/leader/...`, `/meetups/{id}/edit` and `/meetups/{id}/manage`) redirect a signed-out visitor to `/sign-in?returnTo=` with the current path.
 - A chapter's leader always gets the leader view of their chapter's pages. A verified administrator who doesn't lead the chapter gets the administrator variant where one exists (MANAGE administrator rows), and otherwise the same view a leader sees. An unverified administrator is treated as a member outside `/admin`.
 - Header and profile role links (NAV-04, PROF-09, PROF-10) key on `isAdministrator` and `leaderOf`, not on passkey verification.
 
@@ -189,10 +189,10 @@ Every issue builds against these exactly. Each is a planner decision the owner m
 - Administrator without a passkey: redirect to `/admin/passkey` (enroll). Administrator outside the verification window: redirect to `/admin/passkey?returnTo=`. `/admin/passkey` is exempt from the window.
 
 **Signed labels** (`src/lib/server/signed-label.ts`, LD-14):
-- `signLabel(payload, expiresInSeconds)` and `verifyLabel(token)` use HMAC-SHA256 with the Worker secret `LABEL_SIGNING_SECRET`, declared in `.dev.vars.example` and generated types.
+- `signLabel(payload, expiresInSeconds | null)` (null means no expiry) and `verifyLabel(token)` use HMAC-SHA256 with the Worker secret `LABEL_SIGNING_SECRET`, declared in `.dev.vars.example` and generated types.
 - Payload kinds:
   - `{ kind: "sign-in", email, returnTo, chapterName? }`: carried on every sign-in and confirmation link as the `label` query value, valid 7 days. It lets the expired-link page (SIGN-10) show "We’ll send it to {email}" and lets SIGN-02 and SIGN-07 show a draft chapter name.
-  - `{ kind: "chapter-setup", chapterId, email, city, state }`: minted at approval, valid 30 days. LAND-07 shows the email and place only from a valid label for the same chapter.
+  - `{ kind: "chapter-setup", chapterId, email, city, state }`: minted by the outbox consumer when it sends the approval email, from the application row, and valid until 30 days after the application's `reviewed_at`. The mailing snapshot stores only `application_id`, never the return path, the label or the address. LAND-07 shows the email and place only from a valid label for the same chapter.
 - The return path query parameter is always `returnTo`.
 
 **Sign-in links** (`src/lib/server/sign-in.ts`, LD-15):
@@ -205,6 +205,7 @@ Every issue builds against these exactly. Each is a planner decision the owner m
 - Unless `APP_ENVIRONMENT` is exactly `production`: a `lincolndads.test` recipient is written to the capture inbox (`test_inbox`) and returns `sent`; an allowlisted recipient goes to `sendEmail`; anyone else is refused (`failed`).
 - In production, everything goes to `sendEmail`.
 - Authentication emails and the outbox consumer both use `deliverEmail`, never `sendEmail` directly.
+- `src/lib/server/email-transport.ts` and `deliverEmail` are created by LD-4. LD-4 also exports `findProviderMessage(providerMessageId)`, which returns the provider's record of a sent message, for duplicate checks.
 
 **Outbox** (`src/lib/server/outbox.ts`, LD-6):
 - `createMailing(transaction, { type, meetupId?, applicationId?, requesterPersonId, snapshot, recipients })` inserts one mailing and one delivery per recipient inside the caller's transaction, and returns `{ mailingId, deliveryIds }`, or `null` when `recipients` is empty.
@@ -225,7 +226,8 @@ Every issue builds against these exactly. Each is a planner decision the owner m
 - `POST /__test/session { email }` (LD-14): creates or finds a verified person and returns a session cookie, so pages can be tested signed in before the sign-in user interface exists.
 - `POST /__test/rate-limits/reset` (LD-15): clears rate-limit counters. Specs reset before each test that requests links.
 - `POST /__test/administrator-verification { email, ageSeconds }` (LD-10): backdates a verification, so the window can be observed on the preview.
-- `POST /__test/outbox` and `GET /__test/deliveries?mailingId=` (LD-6): create a stranded pending mailing for the recovery check, and read delivery rows.
+- `POST /__test/outbox` and `GET /__test/deliveries?mailingId=` or `?meetupId=` (LD-6): create a stranded pending mailing for the recovery check, and read delivery rows.
+- Also approved, each guarded the same way: `POST /__test/draft-chapter` (LD-8) creates a draft chapter with a leader, `GET /__test/meetup-components` (LD-9) renders the reusable meetup components, and `GET /__test/administrator-shell` (LD-10) renders the administrator shell.
 - `tests/database-helpers.ts` (LD-14) exposes `createPerson`, `createChapter`, `createMeetup`, `setRsvp`, `subscribe` and `reset` for local and CI runs against the CI PostgreSQL service. Specs that need a particular state create their own fixtures instead of relying on shared seed rows being unchanged.
 - Time-zone formatting (MST and MDT names) is verified in unit tests with fixed instants, never through seed dates relative to the run time.
 - Preview runs of owner commands read `DATABASE_URL` from the coordinator's environment (`neonctl connection-string preview`); specs never hold credentials.
@@ -275,6 +277,41 @@ Every issue builds against these exactly. Each is a planner decision the owner m
 - Email rows are captured at 720 and 375. Built emails stay within 600px and must not scroll sideways at 375.
 
 **Profile RSVPs:** "Your RSVPs" lists upcoming meetups first, then past ones, newest first. A canceled meetup the person answered appears among the past ones with a "Canceled" note. Counts in the PROF-13 and PROF-14 deletion panels are active subscriptions and RSVPs to upcoming published meetups. A zero count's bullet is left out.
+
+**Readiness review round 2 decisions (2026-11-29):**
+- Test runtimes: `vitest.config.ts` defines two projects, created by LD-14.
+  - `workers` runs `tests/**/*.test.ts` except `tests/node/**` (an explicit exclude, so the two projects' files never overlap) in the Workers runtime through `@cloudflare/vitest-plugin`.
+  - `node` runs `tests/node/**/*.test.ts` in Node with the Svelte Vite plugin. It is used for tests that read repository files, run commands, or render `.svelte` components with `svelte/server`.
+  - `npm run test:unit` runs both. LD-4, which isn't blocked by LD-14, keeps its tests in the Workers project under `tests/`.
+- Header variants: `site-header.svelte` takes `{ viewer, variant }`, and each page passes its variant explicitly, never derived from the path:
+  - `public` is NAV-01, for signed-out visitors and landing pages;
+  - `signed-in` is NAV-02;
+  - `sign-in` is NAV-03, for `/sign-in` and `/sign-in/finish`;
+  - `profile` is NAV-04;
+  - `subscribed` is NAV-05, for `/subscribed?chapter=`;
+  - `subscribed-recovery` is NAV-06, for the expired and resent states;
+  - `start` is NAV-07, for `/start`.
+- Rate limits in tests: outside production, the limiter keys on the `x-test-client-ip` request header when it is present, so parallel specs each use their own address. Production ignores the header. The `/__test/rate-limits/reset` route remains.
+- Sign-in intent before redemption: LD-15 exports `peekSignInIntent(token)`. It returns the stored intent and label without consuming the token, so the finish page's GET can render the subscribe variant (SIGN-08).
+- Approval links:
+  - The sign-in label on an approval email is valid until the chapter-setup label expires, 30 days after `reviewed_at`, not 7 days.
+  - LD-6 alone mints both labels in the consumer. LD-7 does not edit the consumer.
+  - On `/setup/{chapterId}`, a signed-in person who doesn't lead that chapter sees LAND-07 without an email or place, exactly as a visitor without a label does.
+- Permissions: a fourth requirement kind, `{ kind: "self", personId }`, is satisfied by that person or a verified administrator. Signed-out requests to the member and leader routes listed above are redirected to sign-in for every method, including requests about draft meetups, before any visibility check.
+- Administrator passkeys: a successful enrollment also starts a verification, so PASS-13's "Continue" opens the page with no second ceremony.
+  - Outside production, `POST /__test/administrator-verification` creates a synthetic test passkey row when the person has none, then records the verification.
+  - The `/admin` return-path check first resolves dot segments and percent-decoding, and refuses any path containing a `..` segment.
+- Email provider (LD-4): `findProviderMessage(environment, providerMessageId)` returns `{ id, status, to }`, where `status` is `accepted`, `delivered`, `bounced`, `failed` or `unknown`.
+  - The provider key comes from `environment` in the Worker and from the process environment in Node.
+  - The spike records the lookup endpoint and how send-time IDs map to lookup IDs.
+  - The spike ends its idempotency section with the line `Idempotency key honored ({provider}): yes` or `no`, which LD-6 parses.
+  - An in-request authentication email uses a fresh UUID as its `deliveryId`.
+  - LD-4 configures only the preview environment; LD-13 adds production.
+- Outbox: the preview queue is `lincoln-dads-preview-email`, created and read back by LD-6. Invitation recipients for update and cancellation notices are people with an invitation delivery row whose status is `sent` or `unknown`.
+- Distance uses an Earth radius of 3958.8 miles.
+- The reserved no-match search location is "Bismarck, ND". No fixture, seed or test may create a published chapter within 50 miles of it. Launch tests archive the chapters they create.
+- Preview checks that rely on seeded meetups name, as their trigger, the coordinator re-running `npm run db:seed` on the preview first. Checks that can create their own fixtures do so instead.
+- Test fixtures on the preview: `POST /__test/vacant-chapter` (LD-7) creates a published chapter with no leader and returns its ID, so takeover tests never depend on the seeded vacancy.
 
 ### Account deletion
 
