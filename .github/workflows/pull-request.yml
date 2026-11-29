@@ -1,0 +1,41 @@
+name: Pull request
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pull-request-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  whitespace:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Reject whitespace errors in the change
+        run: |
+          base="${{ github.event.pull_request.base.sha || github.event.before }}"
+          git diff --check "$base" HEAD
+
+  # The required check. It fails unless every job it needs succeeded, so a failed
+  # or skipped job can never leave it skipped (GitHub counts a skipped required
+  # check as passing). The scaffold issue adds format, lint, type, unit and
+  # end-to-end jobs to `needs`.
+  gate:
+    if: always()
+    needs: [whitespace]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require every needed job to succeed
+        env:
+          RESULTS: ${{ toJSON(needs.*.result) }}
+        run: |
+          echo "$RESULTS"
+          echo "$RESULTS" | jq -e 'length > 0 and all(. == "success")'
