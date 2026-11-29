@@ -32,7 +32,7 @@ The owner made each decision below in the planning conversation on 2026-11-29 un
 - Layout: one SvelteKit app at the repository root. `src/` holds the app: `src/lib/server/` for database, authentication, email and permissions, `src/routes/` for pages, and `src/worker/` for the queue consumer and scheduled recovery. The other folders are `migrations/`, `tests/`, `design/`, `docs/`, `static/` and `.github/`.
 - Neon project in the Lost Gradient organization (`org-silent-bread-02130439`), with branches `production`, `preview` and `development`; Cloudflare resources in the Lost Gradient account (planner decision).
 - Database access uses Kysely over `pg` through the Hyperdrive binding. Better Auth uses the same connection through its Kysely adapter. Plain SQL migrations live in `migrations/` and are applied by `npm run db:migrate` (planner decision).
-- Location search uses the public-domain US Census Gazetteer files (ZCTA and incorporated-place centroids) loaded into PostgreSQL, with distance computed in SQL using the haversine formula. No third-party geocoder sees a visitor's search, and the search location is never stored (planner decision).
+- Location search uses the public-domain US Census Gazetteer files (ZCTA and incorporated-place centroids, including the District of Columbia), loaded into PostgreSQL by the schema issue LD-14 as `gazetteer_zip_codes` and `gazetteer_places`, which chapter publication and administrator location edits also read, with distance computed in SQL using the haversine formula. No third-party geocoder sees a visitor's search, and the search location is never stored (planner decision).
 - Environments:
   - Local development: Wrangler with a Neon development branch.
   - Preview: a stable `workers.dev` hostname with its own Neon branch, isolated preview data and test recipients only.
@@ -43,6 +43,23 @@ The owner made each decision below in the planning conversation on 2026-11-29 un
 
 - Authentication: Better Auth is the candidate. It is selected only after the authentication verification issue passes on a deployed Worker backed by Neon. Until then, no issue may depend on a Better Auth–specific schema.
 - Email delivery: Cloudflare Email Sending, the first candidate, fails the policy check: its FAQ answers "No. Email Service supports transactional email only." to whether it can carry marketing email. The owner chose to evaluate Resend and SendGrid (2026-11-29). One of them is selected only after the email evaluation issue confirms its policy allows opt-in chapter invitations, its daily limit covers at least 300 sends (3 mailings × fewer than 100 launch subscribers), and its duplicate-safety mechanism is observed. One provider carries all mail.
+
+### Grooming amendments (2026-11-29)
+
+These planner decisions settle gaps the issue grooming exposed. The owner may overturn any of them.
+
+- Pending applications: a person may have at most one pending application at a time, of either type, as START-08 shows. This replaces "one pending application per person per target".
+- The email-change link expires after 24 hours and is single use. Unsubscribe links in email footers never expire.
+- Sign-in, subscription-confirmation and email-change requests are rate limited to 5 per email address per hour and 20 per client IP address per hour. Requests over the limit get the same "check your email" answer and send nothing.
+- Display names: when a person has no display name, the header shows "Your profile", and a meetup's host line reads "Hosted by a chapter leader". The host is the meetup's `creator_person_id`; if that person was deleted, the host line uses the same fallback.
+- Location search is submitted by POST (`/?/search`), so typed places never appear in URLs or Worker request logs. Same-distance results sort by chapter name, and ambiguous-city choices sort alphabetically by state.
+- A signed-in member subscribing with their own verified address on a chapter page is subscribed immediately. Any other address gets the confirmation email.
+- Resubscribing to an archived chapter is refused, and the button is hidden. A confirmation link for a chapter that is no longer published creates nothing and shows the expired state.
+- Account deletion also deletes a draft chapter whose only leader is the deleted person (PROF-13), and nulls `meetup_mailings.requester_person_id`. The last administrator may delete their account; the owner restores access with `npm run admin:grant`. The PROF-14 vacancy callout appears only for published chapters.
+- A draft chapter's name is private: the sign-in pages show it (SIGN-02, SIGN-07) only from a server-signed return label, never from a raw query parameter.
+- The chapter-approval email's button is a standard sign-in link (single use, 15 minutes) whose return path is that chapter's setup page, exactly as MAIL-12 states. LAND-07 (`/setup/{chapterId}`) is shown when that link is opened after it expired or was used. It may show the applicant's email only because the link's own token identifies them; without such a token it shows no email. Its button requests a fresh sign-in link to the same address.
+- Outbox: a delivery left `sending` for more than 15 minutes becomes `unknown`. Unknown deliveries are listed with the owner command `npm run outbox:unknown`, because no administrator screen is designed for them. Publishing with the invitation on and zero active subscribers creates no mailing, so the one initial invitation stays available.
+- The administrator header and sub-navigation (PASS-01, PASS-02) belong to LD-10, the passkey gate, which every administrator page already depends on.
 
 ## Interfaces
 
@@ -111,12 +128,37 @@ These operations are shared across issues. Each issue implements the operations 
   - Changes are allowed until start.
   - The public count is the number of `going` rows.
 
+### Routes
+
+Public: `/`, `/chapters`, `/chapters/{slug}`, `/chapters/{slug}/meetups`, `/meetups/{meetupId}`, `/start`, `/sign-in`, `/sign-in/finish`, `/subscribed`, `/unsubscribe`, `/email-change`, `/setup/{chapterId}`.
+
+Member: `/profile`.
+
+Leader: `/leader`, `/leader/history`, `/leader/meetups/new`, `/meetups/{meetupId}/edit`, `/meetups/{meetupId}/manage`.
+
+Administrator: `/admin/passkey`, `/admin/applications`, `/admin/chapters`, `/admin/chapters/{chapterId}`, `/admin/people`.
+
+Preview and development only: `/__test/...`.
+
+### Error codes
+
+In addition to the codes named in each operation:
+
+- `application_decided`
+- `chapter_not_draft`, `chapter_not_published`, `chapter_archived`
+- `meetup_not_upcoming`, `meetup_not_draft`, `meetup_canceled`
+- `no_changes`
+- `missing_fields` (meetups, alongside chapters)
+- `location_not_found`
+- `rate_limited` (logged only; the visitor sees the normal answer)
+
 ### Email delivery
 
-- The email adapter is `sendEmail({ deliveryId, to, subject, html, text, unsubscribeUrl })` returning `{ outcome: "sent" | "failed" | "unknown", providerMessageId }` in `src/lib/server/email.ts`. It never retries internally, passes `deliveryId` as the provider idempotency key when one exists, and sets `List-Unsubscribe` and `List-Unsubscribe-Post: List-Unsubscribe=One-Click` when `unsubscribeUrl` is given. Outside production it refuses any recipient not in `TEST_RECIPIENT_ALLOWLIST`, which holds plus-addresses on the owner's inbox, configured as a secret and never committed.
+- Every email is sent from `Lincoln Dads <meetups@lincolndads.com>`, a constant inside the adapter. The email adapter is `sendEmail({ deliveryId, to, subject, html, text, unsubscribeUrl })` returning `{ outcome: "sent" | "failed" | "unknown", providerMessageId }` in `src/lib/server/email.ts`. It never retries internally, passes `deliveryId` as the provider idempotency key when one exists, and sets `List-Unsubscribe` and `List-Unsubscribe-Post: List-Unsubscribe=One-Click` when `unsubscribeUrl` is given. Outside production it refuses any recipient not in `TEST_RECIPIENT_ALLOWLIST`, which holds plus-addresses on the owner's inbox, configured as a secret and never committed.
 - Transactional authentication emails (sign-in, subscription confirmation, email change) are sent in the request through the email adapter, with no outbox. A failure shows "we couldn't send the email, try again". Before the provider is selected, preview and development tests use a capture adapter writing to a `test_inbox` table, read through the token-guarded `GET /__test/inbox`, which responds 404 in production.
 - Meetup mailings and application decision emails use the outbox:
-  - A mailing row records the type, requester, queue time and content snapshot.
+  - A `meetup_mailings` row records the type (`invitation`, `update`, `cancellation` or `application_decision`), the requester, queue time and content snapshot, with `meetup_id` nullable and `application_id` set for decision emails.
+  - Each delivery row also stores its own rendered subject, HTML and text, because update and cancellation footers differ by recipient.
   - Delivery rows record the mailing, person, address, status (`pending`, `sending`, `sent`, `failed`, `unknown` or `discarded`), timestamps, provider message ID and a stable delivery ID.
   - They are committed with the triggering change.
   - After commit the app enqueues delivery IDs to Cloudflare Queues. A scheduled recovery pass every 5 minutes enqueues deliveries still `pending` after 2 minutes.
@@ -144,6 +186,7 @@ It nulls `creator_person_id` and `reviewer_person_id` references, and finally de
 See `docs/delivery-record.md` for the live plan and queue. The milestones are:
 
 - Foundations and verification: owner hosting actions, scaffold and CI, authentication verification, email verification, design freeze.
+- Core identity and data.
 - Public discovery.
 - Membership and RSVPs.
 - Chapter leadership and meetups.
@@ -155,6 +198,7 @@ See `docs/delivery-record.md` for the live plan and queue. The milestones are:
 - Database credentials live only in Hyperdrive and in ignored local files: `.dev.vars` (migration runner) and `.env` (wrangler's local Hyperdrive connection string). Worker code reads the database only through the Hyperdrive binding, never `DATABASE_URL`.
 - No private data in public HTML, JSON, logs or error messages. Every private read goes through `permissions.ts`.
 - Preview and local environments use isolated databases and send only to test recipients on an allowlist. No action that emails or affects real people runs in production without the owner's approval.
+- CI runs database-backed tests against a PostgreSQL service container in the `unit` and `e2e` jobs, added by whichever issue first needs it (LD-3 or LD-14). Tests never reach a Neon branch from CI.
 - Every bug fix gets a regression test. No skipped tests, raised timeouts or suppressed warnings.
 - Kebab-case filenames, `.ts` sources, full-word names.
 
