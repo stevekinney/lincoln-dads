@@ -1,8 +1,79 @@
-import { Kysely, PostgresDialect, sql } from 'kysely';
+import {
+	CamelCasePlugin,
+	Kysely,
+	PostgresDialect,
+	sql,
+	type ColumnType,
+	type Generated
+} from 'kysely';
 import pg from 'pg';
+import { explicitSslMode } from '#lib/server/connection-string.ts';
 
-// The tables are added by later issues. Until then the schema is empty.
-export type DatabaseSchema = Record<string, never>;
+/**
+ * The tables, with camelCase property names. The Kysely client maps them to the snake_case
+ * columns in `migrations/`, which is also the naming Better Auth's queries arrive in.
+ * Later issues add their tables here.
+ */
+export type DatabaseSchema = {
+	people: {
+		id: Generated<string>;
+		email: string;
+		emailVerified: Generated<boolean>;
+		emailVerifiedAt: Date | null;
+		displayName: string | null;
+		image: string | null;
+		createdAt: Generated<Date>;
+		updatedAt: Generated<Date>;
+	};
+	administrators: {
+		personId: string;
+		grantedAt: Generated<Date>;
+	};
+	sessions: {
+		id: Generated<string>;
+		userId: string;
+		token: string;
+		expiresAt: Date;
+		ipAddress: string | null;
+		userAgent: string | null;
+		createdAt: Generated<Date>;
+		updatedAt: Generated<Date>;
+	};
+	passkeys: {
+		id: Generated<string>;
+		name: string | null;
+		publicKey: string;
+		userId: string;
+		credentialId: string;
+		counter: number;
+		deviceType: string;
+		backedUp: boolean;
+		transports: string | null;
+		createdAt: Generated<Date | null>;
+		aaguid: string | null;
+	};
+	verifications: {
+		id: Generated<string>;
+		identifier: string;
+		value: string;
+		expiresAt: Date;
+		createdAt: Generated<Date>;
+		updatedAt: Generated<Date>;
+	};
+	administratorVerifications: {
+		sessionId: string;
+		personId: string;
+		verifiedAt: Date;
+		lastRequestAt: Date;
+	};
+	testInbox: {
+		id: Generated<string>;
+		toAddress: string;
+		subject: string;
+		textBody: string;
+		createdAt: ColumnType<Date, Date | undefined, never>;
+	};
+};
 
 export type Database = Kysely<DatabaseSchema>;
 
@@ -10,8 +81,9 @@ export type Database = Kysely<DatabaseSchema>;
 export function createDatabase(connectionString: string): Database {
 	return new Kysely<DatabaseSchema>({
 		dialect: new PostgresDialect({
-			pool: new pg.Pool({ connectionString, max: 1 })
-		})
+			pool: new pg.Pool({ connectionString: explicitSslMode(connectionString), max: 1 })
+		}),
+		plugins: [new CamelCasePlugin()]
 	});
 }
 

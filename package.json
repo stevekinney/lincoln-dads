@@ -16,6 +16,8 @@
 		"test:unit": "vitest run",
 		"test:e2e": "playwright test",
 		"db:migrate": "node --env-file-if-exists=.dev.vars src/lib/server/migrate.ts",
+		"admin:grant": "node --env-file-if-exists=.dev.vars src/lib/server/commands/admin-grant.ts",
+		"admin:reset-passkeys": "node --env-file-if-exists=.dev.vars src/lib/server/commands/admin-reset-passkeys.ts",
 		"deploy:preview": "CLOUDFLARE_ENV=preview vite build && wrangler deploy",
 		"types:check": "wrangler types --check"
 	},
@@ -43,6 +45,8 @@
 		"wrangler": "^4.169.1"
 	},
 	"dependencies": {
+		"@better-auth/passkey": "^1.7.29",
+		"better-auth": "^1.7.29",
 		"kysely": "^0.29.9",
 		"pg": "^8.23.1"
 	},
