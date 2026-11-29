@@ -45,6 +45,7 @@ Owner decisions are recorded here with the date, and the resulting contract live
 - 2026-11-29 planner decision: LD uses team label groups `Type` (feature, bug, maintenance, refactor, documentation) and `Risk` (trivial, routine, one-way door), matching the Readyset contract the bundled readiness checker enforces. They were created on team LD and read back from the create responses. The workspace `Work Type` group stays unused on LD.
 - 2026-11-29 finding: the Lost Gradient Cloudflare account's only subscription is R2 Paid. Workers Paid is not active, and Cloudflare Queues need it, so the outbox issue is blocked by the hosting owner action as well as email verification.
 
+- 2026-11-29 coordinator amendment: database credentials may also live in an ignored local `.env`, used only for wrangler's local Hyperdrive connection string, because `wrangler dev` does not read that variable from `.dev.vars`. LD-2's Constraints were amended in Linear and read back.
 - 2026-11-29: email provider evaluation covers Resend and SendGrid; Cloudflare Email Sending is not selected because its FAQ states it supports transactional email only. Test recipients are plus-addresses on the owner's inbox, held only in Worker secrets. The launch list is expected to be under 100 people, so the quota threshold is 300 sends per day.
 - 2026-11-29: the junior-engineer gate held all four foundation drafts with 21 questions. Each was resolved in the drafts: Hover export diff and DNSSEC check on the hosting issue; provider accounts added to the owner action; a `gate` job that cannot be skipped, `DATABASE_URL` migration targeting, a real `/health` failure path and no unapproved npm waiting period on the scaffold; table ownership, the enforced verification window, test-route containment and complete checks on the authentication issue; and the Resend and SendGrid rewrite on the email issue.
 - 2026-11-29: the extended canvas was published as version 40 (version id `1795969230-41ae`) for owner review. It has 22 boards: 6 public, 4 phone, 3 member, 4 leader, 4 administrator and 1 email.
@@ -77,11 +78,23 @@ Here `NEON_PROJECT_ID` is `aged-truth-62678960`. Check the result with `curl -sS
 ### Scaffold evidence
 
 - Pull request stage: `GET /health` on the preview, deployed from the pull request branch, returned HTTP 200 with `{"status":"ok","database":"ok"}` on 2026-11-29.
-- CI gate: the deliberately failing lint commit `a3db744094ce50cac5f81814789645b71f514c29` showed the `lint` job and `gate` with conclusion `failure` (`gh api repos/stevekinney/lincoln-dads/commits/a3db744094ce50cac5f81814789645b71f514c29/check-runs`). It was reverted in `d1d9e669fb0a30eac3898ac1f69af1e646b72729`. The coordinator records the branch protection read-back after merge.
+- CI gate: the deliberately failing lint commit `a3db744094ce50cac5f81814789645b71f514c29` showed `lint` and `gate` with conclusion `failure`; whitespace, unit, format, typecheck and e2e succeeded (`gh api repos/stevekinney/lincoln-dads/commits/a3db744094ce50cac5f81814789645b71f514c29/check-runs`). It was reverted in `d1d9e669fb0a30eac3898ac1f69af1e646b72729`, an ancestor of the final head `65755cf`.
+- Migration proof at `65755cf`: on a throwaway Neon branch cut from `production`, run 1 printed "Applied 1 migration(s): 0000-baseline.sql" and run 2 printed "No migrations to apply.", both exiting 0. `schema_migrations` held exactly `0000-baseline.sql`. The branch was deleted afterwards. An empty `DATABASE_URL` exits 1 with "DATABASE_URL is not set."
+- Delivery boundary, observed by the coordinator on 2026-11-29 after stevekinney/lincoln-dads#3 merged as `ac94d3b731eafcab913aee70561a42059f63a13b`:
+  - The preview migration printed "Applied 1 migration(s): 0000-baseline.sql".
+  - `npm run deploy:preview` from `ac94d3b` deployed version `bca6f641-0f93-490d-ad1b-eeded96a6431`.
+  - `GET https://lincoln-dads-preview.lostgradient.workers.dev/health` returned HTTP 200 with `{"status":"ok","database":"ok"}`.
+  - `gh api repos/stevekinney/lincoln-dads/branches/main/protection --jq .required_status_checks.contexts` returned `["gate"]`.
 
 ## Queue
 
-Drafts live in the ignored `/planning/` folder: `planning/ready/` holds LD-P1 to LD-P4, which pass the structural check. After four junior-engineer reads, LD-P1, LD-P2 and LD-P3 pass with no open questions; LD-P4's last verification fix is in its final read. `planning/backlog/` holds LD-P5 to LD-P18, which pass the Backlog check and get groomed after the design freeze. Nothing is filed in Linear yet; the owner previews the whole plan first.
+The plan is filed in Linear project "Lincoln Dads launch" (team LD). The table maps draft keys to Linear identifiers. LD-1 to LD-4 passed the junior-engineer gate. LD-1 waits on the owner, LD-2 is Done, and LD-3 and LD-4 are promoted to Ready as their blockers finish. The interface issues get their acceptance criteria from the frozen design rows.
+
+Draft key to Linear identifier:
+
+- LD-P1 is LD-1, LD-P2 is LD-2, LD-P3 is LD-3 and LD-P4 is LD-4.
+- LD-P5 is LD-14, LD-P6 is LD-15, LD-P7 is LD-16, LD-P8 is LD-17 and LD-P9 is LD-18.
+- LD-P10 is LD-5, LD-P11 is LD-6, LD-P12 is LD-7, LD-P13 is LD-8, LD-P14 is LD-9, LD-P15 is LD-10, LD-P16 is LD-11, LD-P17 is LD-12 and LD-P18 is LD-13.
 
 | Key | Title | Milestone | Blocked by |
 | --- | --- | --- | --- |
@@ -110,7 +123,8 @@ None.
 
 ## Evidence
 
-None yet.
+- stevekinney/lincoln-dads#1 merged as `64ac2e0` and stevekinney/lincoln-dads#2 merged as `d26e3ff`, each through the guarded merge with a clean Codex review and no review threads.
+- LD-2 delivered through stevekinney/lincoln-dads#3, merged as `ac94d3b`. See "Scaffold evidence" for the deployment boundary.
 
 ## Blockers
 

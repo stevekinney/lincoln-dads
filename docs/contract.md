@@ -152,6 +152,7 @@ See `docs/delivery-record.md` for the live plan and queue. The milestones are:
 
 ## Constraints
 
+- Database credentials live only in Hyperdrive and in ignored local files: `.dev.vars` (migration runner) and `.env` (wrangler's local Hyperdrive connection string). Worker code reads the database only through the Hyperdrive binding, never `DATABASE_URL`.
 - No private data in public HTML, JSON, logs or error messages. Every private read goes through `permissions.ts`.
 - Preview and local environments use isolated databases and send only to test recipients on an allowlist. No action that emails or affects real people runs in production without the owner's approval.
 - Every bug fix gets a regression test. No skipped tests, raised timeouts or suppressed warnings.
