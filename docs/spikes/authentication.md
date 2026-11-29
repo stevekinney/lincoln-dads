@@ -47,6 +47,12 @@ The coordinator disabled caching on the preview configuration (`caching.disabled
 
 After caching was disabled, the passkey test still failed once: the enroll click ran before the page had hydrated, so the status stayed `idle`. The page now exposes `data-hydrated` and the test waits for it. The failure was in the test, not in Better Auth or the deployment.
 
+### Email-change links need their own single-use record
+
+An email-change token is a signed value, not a stored row, so Better Auth cannot mark it used. Its binding to the old address stopped a replay only until the address changed back: after A to B and B to A, the first link matched again and redeemed a second time. `confirmEmailChange` now claims the hash of each token in `consumed_email_change_tokens` (migration `0003`, primary key, so the claim is atomic) before applying the change and refuses a token already claimed with `token_expired`. A failed attempt releases its claim so the link can be retried, and rows older than two days are pruned. Regression tests: A to B confirmed, B to A confirmed, then replaying the first link is refused and the email stays A; and a failed confirmation releases its claim.
+
+The sign-in link does not have this shape. Better Auth stores it as a verification row and consumes it atomically on the first redemption, so a redeemed link is gone whatever the person's address is. A test signs in twice with fresh links and shows both earlier links are refused.
+
 ### Other notes
 
 - Error codes: `token_used` folds into `token_expired`, because Better Auth consumes used tokens and deletes expired ones, so used, expired and unknown tokens are indistinguishable and all render the expired state. `not_signed_in` is kept for an email-change request without a matching session. The coordinator will amend the contract for both.
@@ -64,6 +70,12 @@ The final preview run used migrations `0000` to `0002` on the Neon `preview` bra
 | AC-4 `-g "email change"` | `c972bb2a-69c3-4877-aa44-5cc83dff1a1a` | `c792a8d781137c89f2a6222c303a869b15054ef4` | exit 0, 2 passed |
 | AC-5 `-g "passkey"` | `c972bb2a-69c3-4877-aa44-5cc83dff1a1a` | `c792a8d781137c89f2a6222c303a869b15054ef4` | exit 0, 1 passed |
 | AC-6 `-g "grant\|reset"` | `c972bb2a-69c3-4877-aa44-5cc83dff1a1a` | `c792a8d781137c89f2a6222c303a869b15054ef4` | exit 0, 1 passed |
+
+After a review finding (below), migration `0003` was applied and the Worker redeployed. The AC-4 check was re-run on that deployment:
+
+| Check | Worker version ID | Built from | Result |
+| --- | --- | --- | --- |
+| AC-4 `-g "email change"` | `a72f4001-7a6e-45f0-a74b-57e6800afeee` | `238283d9599541be2ca53ce584c569677b3406b1` | exit 0, 2 passed |
 
 The version ID is the newest entry of `npx wrangler deployments list --env preview`.
 
