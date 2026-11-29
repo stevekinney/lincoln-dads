@@ -11,7 +11,8 @@ These rows are the binding interface contract for the Lincoln Dads launch. Each 
 ## Revisions
 
 - `3db5714`: freeze.
-- This change: PASS-01 and PASS-02 move from LD-11 to LD-10 (contract grooming amendment, 2026-11-29). No copy or behavior changed.
+- `b07233a`: PASS-01 and PASS-02 move from LD-11 to LD-10. No copy or behavior changed.
+- This change: planner copy rows MAIL-20, MANAGE-28, MANAGE-29, EDIT-23, QUEUE-27, QUEUE-28 and PROF-16 for states the readiness review found undrawn.
 
 ## Rules that apply to every row
 
@@ -741,3 +742,17 @@ Copy that could not be fully resolved or that the board cannot show:
 - `MAIL-05`: only the start-time change is designed; date and venue "What changed" lines are not on the board.
 - `MANAGE-05` and `MANAGE-16`: after a send-later confirm the prototype recomputes the notify total as RSVP respondents plus 46 invitation recipients, which differs from the 48 shown on the confirm; the product count must come from the actual recipient set.
 - `LEAD-02`: the draft chip fallback "Colorado Springs, CO" and the prefilled "{city}, {state}" come from the script, the prototype default chip reads "Colorado Springs, Colorado".
+
+## Planner copy for undrawn states (revision after `b07233a`)
+
+The readiness review found these states promised by the requirements or contract with no frozen copy. This planner copy follows the nearest frozen pattern and is binding until the owner overturns it.
+
+| ID | Board · region · state | User job | Displayed copy (verbatim) | Observable behavior | Responsive or visual rule | Owning issue | Check |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| MAIL-20 | Emails · update · date, venue or address change | Learn what changed beyond the start time | Subject "{chapter name}: {label} changed to {new date and time, or new venue}" (for example "Drinking Lincoln Dads: November DLD changed to Fri Nov 20 at 8:00 PM" or "Drinking Lincoln Dads: November DLD changed to Skylark Lounge"); "What changed" lines, one per changed field, in the MAIL-05 pattern: "Date: Thu Nov 19 now Fri Nov 20", "Start time: 8:00 PM now 7:30 PM", "Venue: Joe Wily’s now Skylark Lounge", "Address: 1310 S Broadway now 140 S Broadway" (old value struck through, new bold); the rest as MAIL-05 | Sent on any change to date, time, venue name or address. One line per changed field, in that order. When the venue and address both change, both lines appear | As MAIL-05 | LD-9 | Unit: lines and subject for each field combination; capture at 720 and 375 |
+| MANAGE-28 | MeetupManage · send-later conflict · upcoming-unsent | Learn another window already sent it | Alert "Already sent. The invitation was queued from another window at {time}, so nothing more was sent. This can only happen once per meetup." (copy as EDIT-21) | The losing send-later confirm on the manage page creates no mailing and shows this alert in place of the confirm panel | Amber alert panel | LD-9 | Integration: concurrent confirms from the manage page create one mailing; Playwright: alert |
+| MANAGE-29 | MeetupManage · saved or canceled with nobody to notify | Know no email was needed | After a change: "Saved. RSVPs were kept. No one needed an update email."; after cancellation: "Canceled {date}. RSVPs are closed. No one needed a cancellation email." then the MANAGE-19 or MANAGE-20 reason sentence | Shown when the recipient set is empty; no mailing is created | As MANAGE-16 or MANAGE-19 | LD-9 | Integration: empty recipient set creates no mailing; Playwright: banner |
+| EDIT-23 | MeetupEditor · publish card · zero active subscribers | Publish when nobody is subscribed yet | Switch label "Email an invitation"; "No one is subscribed yet, so there is no one to email."; switch shown off and disabled; button "Publish meetup" | Publishing creates no mailing; afterwards EDIT-17 shows, and the one initial invitation stays available for later | As EDIT-10 | LD-9 | Playwright: zero-subscriber publish shows EDIT-17 and creates no mailing |
+| QUEUE-27 | AdminQueue · nearby chapters · proposed city not found | See that the city couldn’t be placed | `h2` "Nearby chapters"; "We couldn’t place {city}, {state} in the Census list, so there’s no distance to show. Check the spelling before approving." | Shown when the proposed city doesn’t resolve; approval stays possible, and publication later needs a resolvable city | As QUEUE-11 | LD-7 | Playwright: unresolvable city shows this line |
+| QUEUE-28 | AdminQueue · takeover for an archived chapter · takeover | Learn the chapter was archived | Alert "Can’t approve this takeover" / "{chapter name} was archived, so it can’t take a new leader. You can still decline the application." | `approveTakeover` fails with `chapter_not_published`; decline remains | Pink alert as QUEUE-22 | LD-7 | Integration: approving a takeover for an archived chapter changes nothing |
+| PROF-16 | Profile · display name · too long | Fix a name over the limit | "Use 80 characters or fewer." | A name of 81 or more characters is refused and nothing is saved | Message under the field as the PROF email error | LD-15 | Playwright: 81-character name refused |
