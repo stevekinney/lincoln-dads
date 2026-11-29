@@ -50,14 +50,14 @@ These planner decisions settle gaps the issue grooming exposed. The owner may ov
 
 - Pending applications: a person may have at most one pending application at a time, of either type, as START-08 shows. This replaces "one pending application per person per target".
 - The email-change link expires after 24 hours and is single use. Unsubscribe links in email footers never expire.
-- Sign-in, subscription-confirmation and email-change requests are rate limited to 5 per email address per hour and 20 per client IP address per hour. Requests over the limit get the same "check your email" answer and send nothing.
+- Sign-in, subscription-confirmation and email-change requests are rate limited together: 5 requests per email address per hour and 20 per client IP address per hour, counted across all three request types. Requests over the limit get the same "check your email" answer and send nothing.
 - Display names: when a person has no display name, the header shows "Your profile", and a meetup's host line reads "Hosted by a chapter leader". The host is the meetup's `creator_person_id`; if that person was deleted, the host line uses the same fallback.
 - Location search is submitted by POST (`/?/search`), so typed places never appear in URLs or Worker request logs. Same-distance results sort by chapter name, and ambiguous-city choices sort alphabetically by state.
 - A signed-in member subscribing with their own verified address on a chapter page is subscribed immediately. Any other address gets the confirmation email.
 - Resubscribing to an archived chapter is refused, and the button is hidden. A confirmation link for a chapter that is no longer published creates nothing and shows the expired state.
 - Account deletion also deletes a draft chapter whose only leader is the deleted person (PROF-13), and nulls `meetup_mailings.requester_person_id`. The last administrator may delete their account; the owner restores access with `npm run admin:grant`. The PROF-14 vacancy callout appears only for published chapters.
 - A draft chapter's name is private: the sign-in pages show it (SIGN-02, SIGN-07) only from a server-signed return label, never from a raw query parameter.
-- The chapter-approval email's button is a standard sign-in link (single use, 15 minutes) whose return path is that chapter's setup page, exactly as MAIL-12 states. LAND-07 (`/setup/{chapterId}`) is shown when that link is opened after it expired or was used. It may show the applicant's email only because the link's own token identifies them; without such a token it shows no email. Its button requests a fresh sign-in link to the same address.
+- The chapter-approval email's button is a standard sign-in link (single use, 15 minutes) whose return path is that chapter's setup page, exactly as MAIL-12 states. LAND-07 (`/setup/{chapterId}`) is shown when that link is opened after it expired or was used. It shows the applicant's email only from a server-signed return label minted at approval and carried in the link's return path. Without a valid label it shows no email. This works whether or not the authentication library keeps used or expired tokens. Its button requests a fresh sign-in link to the same address.
 - Outbox: a delivery left `sending` for more than 15 minutes becomes `unknown`. Unknown deliveries are listed with the owner command `npm run outbox:unknown`, because no administrator screen is designed for them. Publishing with the invitation on and zero active subscribers creates no mailing, so the one initial invitation stays available.
 - The administrator header and sub-navigation (PASS-01, PASS-02) belong to LD-10, the passkey gate, which every administrator page already depends on.
 
@@ -99,7 +99,8 @@ These operations are shared across issues. Each issue implements the operations 
   - Publishing resolves coordinates from the Gazetteer for the city and state (error `location_not_found`) and fixes the slug.
 - **Coordinates** are resolved again whenever an administrator changes city or state. Existing meetups keep their own time zone when the chapter's changes.
 - **Applications**: `chapter_applications` has `type` (`new_chapter` or `takeover`), `status` (`pending`, `approved` or `declined`), `applicant_person_id`, `proposed_city`, `proposed_state`, `target_chapter_id`, `note`, `reviewer_person_id`, `reviewed_at`, `resulting_chapter_id` and `decision_note`.
-  - One pending application per person per target.
+  - At most one pending application per person, of either type (see Grooming amendments).
+  - `resulting_chapter_id` is nullable and set to null if that draft chapter is later deleted (account deletion of its sole leader); approval sets it, and `approveNewChapter` enforces it.
 - `approveNewChapter(applicationId, reviewerId, note?)` commits three steps in one transaction: mark approved, create the draft chapter, and assign the applicant as leader. Each step is its own reusable function (`createDraftChapter`, `assignLeader`) so a later self-serve flow can reuse them.
 - `approveTakeover(applicationId, reviewerId, note?)` locks the chapter row and rechecks that it has no leader (error `vacancy_filled`) before assigning.
   - The takeover form closes when the chapter has a leader again.
@@ -130,15 +131,17 @@ These operations are shared across issues. Each issue implements the operations 
 
 ### Routes
 
-Public: `/`, `/chapters`, `/chapters/{slug}`, `/chapters/{slug}/meetups`, `/meetups/{meetupId}`, `/start`, `/sign-in`, `/sign-in/finish`, `/subscribed`, `/unsubscribe`, `/email-change`, `/setup/{chapterId}`.
+Public: `/meetups/{meetupId}/calendar.ics`, `/account-deleted`, `/`, `/chapters`, `/chapters/{slug}`, `/chapters/{slug}/meetups`, `/meetups/{meetupId}`, `/start`, `/sign-in`, `/sign-in/finish`, `/subscribed`, `/unsubscribe`, `/email-change`, `/setup/{chapterId}`.
 
 Member: `/profile`.
 
 Leader: `/leader`, `/leader/history`, `/leader/meetups/new`, `/meetups/{meetupId}/edit`, `/meetups/{meetupId}/manage`.
 
-Administrator: `/admin/passkey`, `/admin/applications`, `/admin/chapters`, `/admin/chapters/{chapterId}`, `/admin/people`.
+Administrator: `/admin/passkey`, `/admin/applications`, `/admin/applications/{applicationId}`, `/admin/chapters`, `/admin/chapters/{chapterId}`, `/admin/people`.
 
 Preview and development only: `/__test/...`.
+
+The frozen boards' in-page links such as `AdminChapters.dc.html#people` are prototype navigation. The built routes are the ones listed here: the People view is `/admin/people`, and "Needs a leader" is `/admin/chapters?filter=needs-leader`.
 
 ### Error codes
 
