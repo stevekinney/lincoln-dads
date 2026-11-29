@@ -61,7 +61,7 @@ The sign-in link does not have this shape. Better Auth stores it as a verificati
 
 ## Deployed revision and results
 
-The final preview run used migrations `0000` to `0002` on the Neon `preview` branch and this deployment, built from a clean working tree at the commit below. The documentation commit that follows changes no code.
+The pull-request preview run used migrations `0000` to `0002` on the Neon `preview` branch and this deployment, built from a clean working tree at the commit below. A later deployment with migration `0003` re-ran AC-4, and the post-merge deployment re-ran AC-1, AC-4 and AC-5 (both recorded below and in `docs/delivery-record.md`).
 
 | Check | Worker version ID | Built from | Result |
 | --- | --- | --- | --- |
@@ -71,7 +71,7 @@ The final preview run used migrations `0000` to `0002` on the Neon `preview` bra
 | AC-5 `-g "passkey"` | `c972bb2a-69c3-4877-aa44-5cc83dff1a1a` | `c792a8d781137c89f2a6222c303a869b15054ef4` | exit 0, 1 passed |
 | AC-6 `-g "grant\|reset"` | `c972bb2a-69c3-4877-aa44-5cc83dff1a1a` | `c792a8d781137c89f2a6222c303a869b15054ef4` | exit 0, 1 passed |
 
-After a review finding (below), migration `0003` was applied and the Worker redeployed. The AC-4 check was re-run on that deployment:
+After the review finding recorded above, migration `0003` was applied and the Worker redeployed. The AC-4 check was re-run on that deployment:
 
 | Check | Worker version ID | Built from | Result |
 | --- | --- | --- | --- |
