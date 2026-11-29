@@ -314,6 +314,28 @@ Every issue builds against these exactly. Each is a planner decision the owner m
 - Preview checks that rely on seeded meetups name, as their trigger, the coordinator re-running `npm run db:seed` on the preview first. Checks that can create their own fixtures do so instead.
 - Test fixtures on the preview: `POST /__test/vacant-chapter` (LD-7) creates a published chapter with no leader and returns its ID, so takeover tests never depend on the seeded vacancy.
 
+**Readiness review round 3 decisions (2026-11-29):**
+- Migration numbers: `migrations/` on main holds `0000` to `0003`. LD-14 adds `0004-launch-schema.sql` and `0005-gazetteer.sql`, and LD-15 adds `0006-sign-in-support.sql`. Any later issue adds the next number above every file on `origin/main` when its branch is cut. No merged migration is ever edited.
+- Census Gazetteer:
+  - Places load with `FUNCSTAT` in A, B, N or S, and F (fictitious) and I (inactive) are excluded.
+  - Observed in the 2024 national Places file (SHA-256 of `2024_Gaz_place_national.zip` is `cf262fc92b2326f7a8c62a89d156a60eb17d64d6d35f7a62310c43bb08972c06`): Denver city CO is A, Washington city DC is N, and Bismarck city ND is A.
+  - The file's columns are, in order, `USPS`, `GEOID`, `ANSICODE`, `NAME`, `LSAD`, `FUNCSTAT`, `ALAND`, `AWATER`, `ALAND_SQMI`, `AWATER_SQMI`, `INTPTLAT` and `INTPTLONG`. The last header name carries trailing whitespace, so loaders find columns by trimmed header name.
+  - On every database, the order is migrate, then load the Gazetteer, then seed.
+- Header variant mechanism:
+  - Each page's `load` returns `headerVariant`, and the root layout passes `page.data.headerVariant` to `site-header.svelte`.
+  - A page that returns none gets `signed-in` when a viewer is signed in and `public` otherwise.
+  - `site-header.svelte`'s variant type lists all eight names from LD-17 on.
+  - LD-17 adds `headerVariant` to the pages that already exist on main (`/sign-in`, `/sign-in/finish`, `/profile`, `/email-change`).
+  - Administrator pages under `/admin` use the administrator shell (LD-10) instead of `site-header.svelte`.
+- Sign-in functions: `src/lib/server/auth.ts` keeps LD-3's low-level functions, and LD-3's tests stay. LD-15's `sign-in.ts` exports the contract's `requestSignIn`, `createSignInLink`, `peekSignInIntent` and `registerSignInIntent`, and delegates to `auth.ts`.
+- Sign-in intents run after Better Auth's redemption succeeds, never inside its transaction.
+  - A handler must be idempotent.
+  - If one fails, the person stays signed in, the failure is logged, and the page shows the intent's failure state (for `subscribe`, SUBS-06 with its resend button).
+  - Two concurrent redemptions of one link: one succeeds and the other gets `token_expired`. An intent page that finds the intent already satisfied (an active subscription) redirects to its success page.
+- The test-route header is `x-test-inbox-token`, the value of `inboxTokenHeader` in `src/lib/server/test-routes.ts`. Every criterion that sends the token names this header.
+- `POST /__test/session` sets `email_verified_at` on an existing unverified person before returning the session.
+- The lint rule against `DATABASE_URL` covers `src/` (except `src/lib/server/commands/` and `migrate.ts`) and `tests/` (except `tests/node/` and `tests/support/`), where specs hand a database to owner commands.
+
 ### Account deletion
 
 `deleteAccount(personId)` runs in one transaction and deletes:
