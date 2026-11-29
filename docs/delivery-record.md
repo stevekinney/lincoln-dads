@@ -126,6 +126,16 @@ None.
 - stevekinney/lincoln-dads#1 merged as `64ac2e0` and stevekinney/lincoln-dads#2 merged as `d26e3ff`, each through the guarded merge with a clean Codex review and no review threads.
 - LD-2 delivered through stevekinney/lincoln-dads#3, merged as `ac94d3b`. See "Scaffold evidence" for the deployment boundary.
 
+### LD-3 authentication verification evidence
+
+- stevekinney/lincoln-dads#9 merged as `306c299459405ac9e7ef6273587e5a6ed18e6ee7` through the guarded merge. The stickler passed every criterion, Codex's three findings (contract routes, the passkey fixture, email-change token replay) are fixed and their threads resolved, and CI is green. The selection decision is `selected` (`docs/spikes/authentication.md`).
+- Delivery boundary, observed by the coordinator on 2026-11-29:
+  - The preview migration had nothing to apply (0000 to 0003 were already present).
+  - `npm run deploy:preview` from `306c299` deployed version `7b947870-5e5a-4d13-b973-e43fc743ad07`.
+  - `PLAYWRIGHT_BASE_URL=https://lincoln-dads-preview.lostgradient.workers.dev npx playwright test tests/authentication.spec.ts -g "scanner|email change|passkey"` exited 0 with 4 passed (AC-1, AC-4 including `email_in_use`, AC-5).
+  - `GET /health` returned 200 `{"status":"ok","database":"ok"}`.
+- Preview Hyperdrive `deb18464387b49c684467177e8dc7637` reads back `caching.disabled: true`. The production configuration must match; LD-13 checks it.
+
 ## Blockers
 
 None recorded yet.
