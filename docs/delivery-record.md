@@ -9,7 +9,7 @@ This is the resumable execution record for the launch. One coordinator session o
 - Tracker: Linear workspace `lost-gradient`, team `LD` (Lincoln Dads), a sub-team of `ENG`.
 - Host and provider policy: Claude Code coordinator with native models only. No OpenRouter opt-in has been recorded for this run.
 - Worker limit: start with at most two fresh workers on independent Ready issues, each in its own worktree under `~/.agent-worktrees/claude`.
-- Reviewers: `peanut-gallery:junior-engineer` gates Ready, `peanut-gallery:stickler` reviews candidates, and `peanut-gallery:visual-reviewer` reviews interface captures. The Codex GitHub review bot (`chatgpt-codex-connector`) is the required pull request bot.
+- Reviewers: `peanut-gallery:junior-engineer` gates Ready, `peanut-gallery:stickler` reviews candidates, and Loupe's `loupe:ui-reviewer` reviews interface captures (Peanut Gallery retired its own visual reviewer in 0.14.0). The Codex GitHub review bot (`chatgpt-codex-connector`) is the required pull request bot.
 
 ## Setup receipts
 

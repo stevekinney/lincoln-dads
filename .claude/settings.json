@@ -1,6 +1,6 @@
 {
   "enabledPlugins": {
-    "peanut-gallery@lostgradient": true,
-    "historian@lostgradient": true
+    "historian@stevekinney": true,
+    "peanut-gallery@stevekinney": true
   }
 }
