@@ -1,5 +1,5 @@
-[plugins."peanut-gallery@lostgradient"]
+[plugins."peanut-gallery@stevekinney"]
 enabled = true
 
-[plugins."historian@lostgradient"]
+[plugins."historian@stevekinney"]
 enabled = true
