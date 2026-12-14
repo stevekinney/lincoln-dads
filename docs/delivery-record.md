@@ -59,6 +59,9 @@ Owner decisions are recorded here with the date, and the resulting contract live
   - Decided: the founding chapter's existing members are not imported. The owner announces the site, and each person subscribes and confirms.
   - Confirmed: the listed planner decisions and the planner copy rows.
   - Still owed by the owner: the postal address value, and approval of the PRIV-01 copy before launch.
+- 2026-12-14 readiness review round 4: two `peanut-gallery:junior-engineer` reviewers passed all 16 drafts (LD-4 to LD-19) after one revision. The Peanut Gallery 0.16.0 structure checker passes all 16.
+  - Judgment calls: LD-15's test-string updates, LD-14's synthetic administrator rows and LD-12's migration naming rule are accepted. The `getViewer` stubs in LD-8 and LD-9 were rejected and replaced by real administrator rows.
+  - The privacy page became its own issue, LD-19, so that LD-17 is not held behind the provider selection.
 - 2026-12-14: the reviewer for interface captures is Loupe's `loupe:ui-reviewer`, because Peanut Gallery 0.14.0 retired its visual reviewer.
 
 ## Environments
