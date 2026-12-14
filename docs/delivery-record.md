@@ -67,6 +67,7 @@ Owner decisions are recorded here with the date, and the resulting contract live
 
 - 2026-12-14: the owner approved the PRIV-01 privacy page copy exactly as written in `design/design-rows.md`, in the planning session ("Yes."). The `{email provider}` name is filled in from LD-4's selection. "Last updated" is December 14, 2026.
 - Owner approval (privacy copy): 2026-12-14T23:05:21Z
+- 2026-12-14: the owner supplied the postal address for the MAIL-21 footer: `1115 Acoma St, Ste 320B, Denver, CO 80204`. It is set as the `MAILING_ADDRESS` Worker secret on `lincoln-dads-preview` (`wrangler secret list --env preview` shows it). The production secret is set to the same value by LD-13 (AC-36) once the production environment exists.
 
 ## Environments
 
