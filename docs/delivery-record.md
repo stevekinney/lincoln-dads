@@ -53,6 +53,17 @@ Owner decisions are recorded here with the date, and the resulting contract live
 - 2026-11-29: the owner authorized each email provider's lowest paid tier for the evaluation, and chose `hello@lincolndads.com` as the public contact address, routed through Cloudflare Email Routing. The canvas was republished as version 41 (`1795969695-a334`) with the address in place.
 - 2026-11-29: pull request #1 merged as `64ac2e0` through the guarded merge. It added a bootstrap `gate` workflow, and `main` protection now requires `gate` (strict), read back.
 
+- 2026-12-14 owner review of open questions (recorded in `docs/contract.md`, "Owner review (2026-12-14)"):
+  - Added: a `/privacy` page and a site footer that links to it; a postal address (`MAILING_ADDRESS`) and a privacy link in every meetup email footer; bounce and complaint webhooks that unsubscribe the person; an "Add to Google Calendar" link; and production operations, meaning an error and delivery digest to `hello@`, Workers Logs, and a Neon point-in-time restore drill.
+  - Changed: the administrator passkey window is now 2 hours from the last administrator request and at most 24 hours.
+  - Decided: the founding chapter's existing members are not imported. The owner announces the site, and each person subscribes and confirms.
+  - Confirmed: the listed planner decisions and the planner copy rows.
+  - Still owed by the owner: the postal address value, and approval of the PRIV-01 copy before launch.
+- 2026-12-14 readiness review round 4: two `peanut-gallery:junior-engineer` reviewers passed all 16 drafts (LD-4 to LD-19) after one revision. The Peanut Gallery 0.16.0 structure checker passes all 16.
+  - Judgment calls: LD-15's test-string updates, LD-14's synthetic administrator rows and LD-12's migration naming rule are accepted. The `getViewer` stubs in LD-8 and LD-9 were rejected and replaced by real administrator rows.
+  - The privacy page became its own issue, LD-19, so that LD-17 is not held behind the provider selection.
+- 2026-12-14: the reviewer for interface captures is Loupe's `loupe:ui-reviewer`, because Peanut Gallery 0.14.0 retired its visual reviewer.
+
 ## Environments
 
 Recorded by the scaffold issue (LD-2) on 2026-11-29.

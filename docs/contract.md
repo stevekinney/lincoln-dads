@@ -21,8 +21,8 @@ The owner made each decision below in the planning conversation on 2026-11-29 un
 - The wireframe frames 05–07 (a separate per-RSVP verification link) are superseded. A signed-out visitor who wants to RSVP signs in through the standard email link and returns to the same meetup.
 - Every emailed link that changes state opens a page with one button, and only the button press acts: sign-in, subscription confirmation, email-change verification and unsubscribe. Opening a link, by a person or a mail scanner, never changes state. This mirrors the requirement that nothing is recorded from merely opening an invitation.
 - Sign-in links are single use, expire after 15 minutes, and return the person to the page where they started. A subscription confirmation is a sign-in link carrying a subscribe intent: confirming signs the person in, activates the subscription, and lands on the subscription confirmation page with upcoming meetups.
-- Administrator passkey verification lasts 30 minutes from the last administrator request and at most 8 hours, after which administrator pages ask for the passkey again (planner decision).
-- An administrator cannot approve or decline their own application (planner decision).
+- Administrator passkey verification lasts 2 hours from the last administrator request and at most 24 hours, after which administrator pages ask for the passkey again (owner decision, 2026-12-14, replacing the planner's 30 minutes and 8 hours).
+- An administrator cannot approve or decline their own application (planner decision, confirmed by the owner 2026-12-14).
 - The public contact address is `hello@lincolndads.com`, routed to the owner through Cloudflare Email Routing (owner decision, 2026-11-29). It appears on the leader dashboard for chapter-detail change requests, in administrator passkey recovery copy, and on the error page. The issues that own those surfaces each carry it as a criterion.
 
 ### Platform
@@ -39,10 +39,42 @@ The owner made each decision below in the planning conversation on 2026-11-29 un
   - Production: `lincolndads.com`, once the owner-action issue moves the zone to Cloudflare and confirms Workers Paid.
 - Passkeys bind to the host name, so each environment has its own relying party ID.
 
+### Owner review (2026-12-14)
+
+The owner reviewed the open questions on 2026-12-14. `docs/delivery-record.md` logs the review.
+
+Confirmed as written, so the earlier "the owner may overturn" qualifier no longer applies to them:
+
+- One pending application per person, of either type.
+- Rate limits of 5 requests per email address and 20 per client IP address per hour, counted across sign-in, subscription-confirmation and email-change requests.
+- Email-change links last 24 hours and are single use. Unsubscribe links never expire.
+- A signed-in member subscribing with their own verified address is subscribed immediately.
+- Account deletion deletes a draft chapter its sole leader leads, and the last administrator may delete their account.
+- Resubscribing to an archived chapter is refused.
+- Location search uses the Census Gazetteer.
+- The display-name fallbacks "Your profile" and "Hosted by a chapter leader".
+- Desktop copy is canonical and the phone boards govern layout only.
+- Unknown deliveries are resolved by the owner through `npm run outbox:unknown`, with no administrator screen.
+- Display names are at most 80 characters.
+- An administrator cannot decide their own application.
+- The planner copy rows MAIL-20, MANAGE-28, MANAGE-29, EDIT-23, EDIT-24, QUEUE-27, QUEUE-28 and PROF-16.
+
+The remaining planner decisions are implementation choices (database access, test harness, header mechanics and the like) and stay planner decisions.
+
+Changed or added by the owner:
+
+- **Passkey window**: 2 hours from the last administrator request and at most 24 hours (see Product).
+- **Privacy page**: `/privacy` is a public page with the copy in design row PRIV-01. A site footer (FOOT-01) links to it on every page that uses `site-header.svelte`. Every meetup email footer links to it as well (MAIL-21). The owner approves the PRIV-01 copy before launch. Until that approval is recorded in `docs/delivery-record.md`, LD-13 cannot pass. The page is its own issue, LD-19. It is blocked by LD-4, which supplies the provider's name, and by LD-17, which supplies the header and footer. It starts once the owner's approval is recorded.
+- **Postal address**: every meetup email (invitation, update and cancellation) ends with the line in MAIL-21, which shows the Worker variable `MAILING_ADDRESS`. The owner supplies the address. In preview and production `MAILING_ADDRESS` is a Worker secret set by the coordinator, so no `wrangler.jsonc` `vars` block declares it and no deploy can drop it. The preview value is set before LD-9's preview checks, and the production value before LD-13 passes. `.dev.vars.example` holds a non-secret example address for local and CI runs.
+- **Bounces and complaints**: the selected provider's bounce and complaint webhook unsubscribes the person from every chapter (see Email delivery, Provider events). LD-4 must confirm that the provider sends signed webhooks for hard bounces and complaints.
+- **Founding chapter members**: there is no import. The owner announces the site outside the app, and each person subscribes and confirms their own address.
+- **Calendar**: meetup pages keep the `.ics` download and add an "Add to Google Calendar" link (MEET-05). The link carries only the meetup's public details.
+- **Operations**: production has error alerting (see Email delivery, Operations digest), Workers Logs enabled, and a recorded Neon point-in-time restore drill. LD-13 carries all three.
+
 ### Selection gates still open
 
 - Authentication: Better Auth is the candidate. It is selected only after the authentication verification issue passes on a deployed Worker backed by Neon. Until then, no issue may depend on a Better Auth–specific schema.
-- Email delivery: Cloudflare Email Sending, the first candidate, fails the policy check: its FAQ answers "No. Email Service supports transactional email only." to whether it can carry marketing email. The owner chose to evaluate Resend and SendGrid (2026-11-29). One of them is selected only after the email evaluation issue confirms its policy allows opt-in chapter invitations, its daily limit covers at least 300 sends (3 mailings × fewer than 100 launch subscribers), and its duplicate-safety mechanism is observed. One provider carries all mail.
+- Email delivery: Cloudflare Email Sending, the first candidate, fails the policy check: its FAQ answers "No. Email Service supports transactional email only." to whether it can carry marketing email. The owner chose to evaluate Resend and SendGrid (2026-11-29). One of them is selected only after the email evaluation issue confirms its policy allows opt-in chapter invitations, its daily limit covers at least 300 sends (3 mailings × fewer than 100 launch subscribers), its duplicate-safety mechanism is observed, and it sends signed webhooks for hard bounces and spam complaints (owner decision, 2026-12-14). One provider carries all mail.
 
 ### Grooming amendments (2026-11-29)
 
@@ -131,7 +163,9 @@ These operations are shared across issues. Each issue implements the operations 
 
 ### Routes
 
-Public: `/meetups/{meetupId}/calendar.ics`, `/account-deleted`, `/`, `/chapters`, `/chapters/{slug}`, `/chapters/{slug}/meetups`, `/meetups/{meetupId}`, `/start`, `/sign-in`, `/sign-in/finish`, `/subscribed`, `/unsubscribe`, `/email-change`, `/setup/{chapterId}`.
+Public: `/meetups/{meetupId}/calendar.ics`, `/account-deleted`, `/`, `/chapters`, `/chapters/{slug}`, `/chapters/{slug}/meetups`, `/meetups/{meetupId}`, `/start`, `/sign-in`, `/sign-in/finish`, `/subscribed`, `/unsubscribe`, `/email-change`, `/setup/{chapterId}`, `/privacy`.
+
+Provider events: `POST /api/email/events` (LD-6), authenticated by the provider's webhook signature.
 
 Member: `/profile`.
 
@@ -169,6 +203,22 @@ In addition to the codes named in each operation:
   - The consumer sends each delivery at most once per recipient. An `unknown` outcome is never resent automatically unless the selected provider's idempotency key makes a resend safe, and `unknown` deliveries are listed for administrator review.
 - **Recipient rules for update and cancellation**: everyone who RSVPed (either response, subscribed or not), plus initial invitation recipients whose subscription is still active, deduplicated by person.
   - Unsubscribing removes only the invitation-based eligibility.
+- **Postal address and privacy link**: every invitation, update and cancellation email ends with the MAIL-21 footer line, which shows `MAILING_ADDRESS` and a link to `https://{host}/privacy`. Rendering refuses with a configuration error when `MAILING_ADDRESS` is empty. Authentication and application decision emails don't carry it.
+- **Provider events** (LD-6): `POST /api/email/events` receives the selected provider's webhook.
+  - It verifies the signature with the Worker secret `EMAIL_WEBHOOK_SECRET`, using the scheme `docs/spikes/email.md` records. An unsigned or invalid request gets 401 and changes nothing.
+  - The spike records whether the scheme is symmetric (a shared secret, such as an HMAC) or asymmetric (a provider key pair, such as ECDSA). For an asymmetric scheme, `EMAIL_WEBHOOK_SECRET` holds the verification (public) key. Tests generate their own key pair and sign with its private half. On the preview, the coordinator sets the public half of a key pair it generates, and preview checks sign with the private half, read from the coordinator's environment variable `EMAIL_WEBHOOK_SIGNING_KEY` (never committed, and only ever a preview test key). Only production registers the provider's real webhook.
+  - On a hard bounce or a spam complaint for an address that belongs to a person, it sets every active subscription of that person to `unsubscribed`, with `unsubscribed_at` now and `unsubscribe_reason` `bounced` or `complained`. It answers 200.
+  - Soft bounces, delivery events and unknown addresses are acknowledged with 200 and change nothing. Repeating an event changes nothing more.
+  - The route is exempt from the cross-site form check, like the one-click unsubscribe.
+  - A person unsubscribed this way can subscribe again through the normal confirmation flow.
+- `chapter_subscriptions.unsubscribe_reason` (LD-14) is `member` when the person unsubscribed, and `bounced` or `complained` when a provider event did it. A CHECK constraint keeps it null exactly when the subscription is active, so resubscribing clears it. Unsubscribing a row that is already unsubscribed, by any path, changes nothing, so the first reason and time are kept.
+- **Operations digest** (LD-6): server errors and delivery failures reach the owner by email.
+  - `handleError` in `src/hooks.server.ts`, plus the queue consumer and the scheduled pass, record each unexpected error in `operational_events`. A row holds the time, the source (`request`, `queue` or `scheduled`), the route ID or handler name, and the error's name and message. It holds no request body, no query string, no email address and no person ID.
+  - The scheduled pass emails the owner a digest at `hello@lincolndads.com` through `deliverEmail` when there are new `operational_events` rows, or new `failed` or `unknown` deliveries, since the last digest. It sends at most one digest an hour, with counts and the newest 20 error lines.
+  - Outside production the digest goes to `hello@lincolndads.test`, so it lands in the capture inbox.
+  - `operational_digests` records each digest that was sent. A digest that fails to send records nothing, and the next pass tries again.
+  - Error messages are redacted before they are stored: email addresses, UUIDs, query strings and anything from the first `{` onward are removed (LD-6).
+  - `npm run operations:test-event` (LD-6) is an owner command that records one test event, so LD-13 can observe the production digest without causing a real error.
 - **Account deletion** discards pending and sending deliveries for the person and deletes their recipient-level delivery rows. Mailing rows keep only aggregate content.
 
 ### Shared implementation interfaces (readiness review, 2026-11-29)
@@ -255,7 +305,7 @@ Every issue builds against these exactly. Each is a planner decision the owner m
 **Unsubscribe links** (LD-18):
 - An unsubscribe link carries a signed label `{ kind: "unsubscribe", personId, chapterId }` with no expiry, verified with `LABEL_SIGNING_SECRET`.
 - `/unsubscribe` serves the LAND-01 confirm page on GET and unsubscribes on POST.
-- The RFC 8058 one-click POST (`List-Unsubscribe=One-Click`) is accepted with no `Origin` header when its label is valid. This is the only route exempt from the server's cross-site form check, which the hook otherwise enforces.
+- The RFC 8058 one-click POST (`List-Unsubscribe=One-Click`) is accepted with no `Origin` header when its label is valid. It and `POST /api/email/events` (Email delivery, Provider events) are the only routes exempt from the server's cross-site form check, which the hook otherwise enforces.
 - Preview specs get a link through the token-guarded `GET /__test/unsubscribe-link?email=&chapter=` (LD-18).
 - CI and local runs generate `.dev.vars` from `.dev.vars.example`, which holds non-secret placeholder values for every declared secret. The coordinator sets preview Worker secrets.
 
@@ -379,3 +429,9 @@ See `docs/delivery-record.md` for the live plan and queue. The milestones are:
 ## Out of scope for launch
 
 Browser location permission, social sign-in, self-serve chapter creation, multiple administrator management in the web UI, and non-US locations.
+
+**Readiness review round 4 decisions (2026-12-14):**
+- **Site header and footer placement (LD-17):** the root layout renders `site-header.svelte` and the FOOT-01 footer unless the page uses the administrator shell. A page uses the shell when its `page.route.id` starts with `/admin`, or when its `load` returns `administratorShell: true`. The administrator variant of `/meetups/{id}/manage` (LD-11, MANAGE-23) returns `administratorShell: true`. Error pages (`+error.svelte`) always render the site header and footer. The gate's 404 under `/admin` is therefore the public LAND-08 page with the site header and footer, never the shell.
+- **Tests use real data, not stubs:** no test replaces `getViewer`, `requireRole` or any other export of `src/lib/server/permissions.ts`. A verified administrator comes from LD-14's `signInAsVerifiedAdministrator(connectionString, baseUrl)`, against any database, including the local test database and the main test server. An unverified administrator comes from `npm run admin:grant` plus `POST /__test/session`, with no passkey.
+- **Copy that replaces LD-3's strings (LD-15):** LD-15 changes the magic-link subject and text in `src/lib/server/auth.ts` to MAIL-01, and updates the string literals in `tests/authentication.test.ts` that the frozen copy replaces. No assertion in those tests changes behavior. LD-10 likewise updates that file's window constants and the cases that assume 30 minutes or 8 hours.
+- **Frozen captures that predate the owner review:** every page capture predates FOOT-01, the meetup captures predate MEET-05's "Add to Google Calendar", and PASS-05, PASS-06 and PASS-07 carry the old window sentence. A walkthrough that compares with those captures names these as its only permitted differences, and the rows govern.
