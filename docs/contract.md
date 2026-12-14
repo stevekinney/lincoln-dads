@@ -210,11 +210,15 @@ In addition to the codes named in each operation:
   - Soft bounces, delivery events and unknown addresses are acknowledged with 200 and change nothing. Repeating an event changes nothing more.
   - The route is exempt from the cross-site form check, like the one-click unsubscribe.
   - A person unsubscribed this way can subscribe again through the normal confirmation flow.
-- `chapter_subscriptions.unsubscribe_reason` (LD-14) is `member` when the person unsubscribed, `bounced` or `complained` when a provider event did it, and null while active. Resubscribing clears it.
+- `chapter_subscriptions.unsubscribe_reason` (LD-14) is `member` when the person unsubscribed, and `bounced` or `complained` when a provider event did it. A CHECK constraint keeps it null exactly when the subscription is active, so resubscribing clears it.
 - **Operations digest** (LD-6): server errors and delivery failures reach the owner by email.
   - `handleError` in `src/hooks.server.ts`, plus the queue consumer and the scheduled pass, record each unexpected error in `operational_events`. A row holds the time, the source (`request`, `queue` or `scheduled`), the route ID or handler name, and the error's name and message. It holds no request body, no query string, no email address and no person ID.
   - The scheduled pass emails the owner a digest at `hello@lincolndads.com` through `deliverEmail` when there are new `operational_events` rows, or new `failed` or `unknown` deliveries, since the last digest. It sends at most one digest an hour, with counts and the newest 20 error lines.
-  - Outside production the digest goes to the capture inbox.
+  - Outside production the digest goes to `hello@lincolndads.test`, so it lands in the capture inbox.
+  - `operational_digests` records each digest that was sent. A digest that fails to send records nothing, and the next pass tries again.
+  - Error messages are redacted before they are stored: email addresses, UUIDs, query strings and anything from the first `{` onward are removed (LD-6).
+  - `npm run operations:test-event` (LD-6) is an owner command that records one test event, so LD-13 can observe the production digest without causing a real error.
+  - The PRIV-01 page is LD-19, its own issue. It is blocked by LD-4 for the provider's name and by LD-17 for the header and footer, and it starts once the owner's approval of the copy is recorded.
 - **Account deletion** discards pending and sending deliveries for the person and deletes their recipient-level delivery rows. Mailing rows keep only aggregate content.
 
 ### Shared implementation interfaces (readiness review, 2026-11-29)
@@ -301,7 +305,7 @@ Every issue builds against these exactly. Each is a planner decision the owner m
 **Unsubscribe links** (LD-18):
 - An unsubscribe link carries a signed label `{ kind: "unsubscribe", personId, chapterId }` with no expiry, verified with `LABEL_SIGNING_SECRET`.
 - `/unsubscribe` serves the LAND-01 confirm page on GET and unsubscribes on POST.
-- The RFC 8058 one-click POST (`List-Unsubscribe=One-Click`) is accepted with no `Origin` header when its label is valid. This is the only route exempt from the server's cross-site form check, which the hook otherwise enforces.
+- The RFC 8058 one-click POST (`List-Unsubscribe=One-Click`) is accepted with no `Origin` header when its label is valid. It and `POST /api/email/events` (Email delivery, Provider events) are the only routes exempt from the server's cross-site form check, which the hook otherwise enforces.
 - Preview specs get a link through the token-guarded `GET /__test/unsubscribe-link?email=&chapter=` (LD-18).
 - CI and local runs generate `.dev.vars` from `.dev.vars.example`, which holds non-secret placeholder values for every declared secret. The coordinator sets preview Worker secrets.
 

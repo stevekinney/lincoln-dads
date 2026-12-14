@@ -81,7 +81,7 @@ Commit chapter approval, draft creation, and initial leader assignment together.
 
 - Use SvelteKit and TypeScript on Cloudflare Workers, with Neon PostgreSQL accessed via Hyperdrive. Use Cloudflare Queues for background email processing. PostgreSQL holds pending deliveries, and a scheduled recovery pass finds deliveries left pending if the app commits before it can enqueue work.
 - Better Auth is the first authentication candidate. Verify email-link redemption, session cookies, email changes, and administrator passkey enrollment and verification in a deployed Worker backed by Neon. Exercise expired and reused links and mail scanners opening links before the recipient. Verify the first-administrator enrollment and recovery process.
-- Cloudflare Email Sending is the first delivery candidate. Verify that its policy permits opt-in chapter invitations, that daily limits cover the expected launch send, and that we can retry a send with an ambiguous result without emailing the same recipient twice. Keep provider selection open until these checks pass.
+- Cloudflare Email Sending is the first delivery candidate. Verify that its policy permits opt-in chapter invitations, that daily limits cover the expected launch send, that we can retry a send with an ambiguous result without emailing the same recipient twice, and that it sends signed webhooks for hard bounces and spam complaints. Keep provider selection open until these checks pass.
 
 ## Launch acceptance criteria
 
