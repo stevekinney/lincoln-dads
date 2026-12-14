@@ -71,9 +71,9 @@ Changed or added by the owner:
 - **Calendar**: meetup pages keep the `.ics` download and add an "Add to Google Calendar" link (MEET-05). The link carries only the meetup's public details.
 - **Operations**: production has error alerting (see Email delivery, Operations digest), Workers Logs enabled, and a recorded Neon point-in-time restore drill. LD-13 carries all three.
 
-### Selection gates still open
+### Selection gates
 
-- Authentication: Better Auth is the candidate. It is selected only after the authentication verification issue passes on a deployed Worker backed by Neon. Until then, no issue may depend on a Better Auth–specific schema.
+- Authentication: closed. Better Auth was selected when LD-3 passed on the deployed preview (2026-11-29; `docs/spikes/authentication.md`), and its tables are fixed by migrations `0001` to `0003`.
 - Email delivery: Cloudflare Email Sending, the first candidate, fails the policy check: its FAQ answers "No. Email Service supports transactional email only." to whether it can carry marketing email. The owner chose to evaluate Resend and SendGrid (2026-11-29). One of them is selected only after the email evaluation issue confirms its policy allows opt-in chapter invitations, its daily limit covers at least 300 sends (3 mailings × fewer than 100 launch subscribers), its duplicate-safety mechanism is observed, and it sends signed webhooks for hard bounces and spam complaints (owner decision, 2026-12-14). One provider carries all mail.
 
 ### Grooming amendments (2026-11-29)

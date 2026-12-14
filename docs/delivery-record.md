@@ -62,6 +62,7 @@ Owner decisions are recorded here with the date, and the resulting contract live
 - 2026-12-14 readiness review round 4: two `peanut-gallery:junior-engineer` reviewers passed all 16 drafts (LD-4 to LD-19) after one revision. The Peanut Gallery 0.16.0 structure checker passes all 16.
   - Judgment calls: LD-15's test-string updates, LD-14's synthetic administrator rows and LD-12's migration naming rule are accepted. The `getViewer` stubs in LD-8 and LD-9 were rejected and replaced by real administrator rows.
   - The privacy page became its own issue, LD-19, so that LD-17 is not held behind the provider selection.
+- 2026-12-14: the 16 groomed contracts (LD-4 to LD-19) were written to Linear, pinned to `adbeddb`, and read back with Linear's Markdown normalization. Their blocker relations match the drafts. LD-14 moved to Ready because its blockers LD-2 and LD-3 are Done; every other issue stays in Backlog behind an open blocker. The Neon `preview` branch runs PostgreSQL 18, so LD-14 moves the CI service images from 17 to 18.
 - 2026-12-14: the reviewer for interface captures is Loupe's `loupe:ui-reviewer`, because Peanut Gallery 0.14.0 retired its visual reviewer.
 
 ## Environments
@@ -107,26 +108,29 @@ Draft key to Linear identifier:
 - LD-P5 is LD-14, LD-P6 is LD-15, LD-P7 is LD-16, LD-P8 is LD-17 and LD-P9 is LD-18.
 - LD-P10 is LD-5, LD-P11 is LD-6, LD-P12 is LD-7, LD-P13 is LD-8, LD-P14 is LD-9, LD-P15 is LD-10, LD-P16 is LD-11, LD-P17 is LD-12 and LD-P18 is LD-13.
 
-| Key | Title | Milestone | Blocked by |
-| --- | --- | --- | --- |
-| LD-P1 | Move lincolndads.com to Cloudflare, enable Workers Paid, and create email provider accounts (owner action) | Foundations and verification | none |
-| LD-P2 | Scaffold the SvelteKit Worker with CI, Neon, Hyperdrive and a preview deployment | Foundations and verification | none |
-| LD-P3 | Verify Better Auth email links, sessions, email change and passkeys | Foundations and verification | P2 |
-| LD-P4 | Evaluate Resend and SendGrid for policy, quota and duplicate-safe retry, and select one | Foundations and verification | P1, P2 |
-| LD-P5 | Launch schema, permissions module and preview seed | Core identity and data | P2, P3 |
-| LD-P6 | Sign in, finish sign-in, signed-in navigation, display name and email change | Core identity and data | P3, P4, P5 |
-| LD-P7 | Location search and chapter directory | Public discovery | P5 |
-| LD-P8 | Public chapter, meetup history and meetup pages | Public discovery | P5 |
-| LD-P9 | Subscribe, confirm and unsubscribe | Membership and RSVPs | P6, P8 |
-| LD-P10 | RSVP and response changes | Membership and RSVPs | P6, P8 |
-| LD-P11 | Email outbox, queue consumer and recovery pass | Chapter leadership and meetups | P1, P4, P5 |
-| LD-P12 | Chapter applications and administrator review queue | Chapter leadership and meetups | P11, P15 |
-| LD-P13 | Chapter setup, publication and leader dashboard | Chapter leadership and meetups | P5, P6 |
-| LD-P14 | Meetup editor, publication, invitations, updates and cancellation | Chapter leadership and meetups | P9, P10, P11, P13 |
-| LD-P15 | Administrator passkey enrollment, verification and owner commands | Administration | P3, P6 |
-| LD-P16 | Administrator chapters, leaders, vacancies, archival and people | Administration | P14, P15 |
-| LD-P17 | Account deletion | Administration | P9, P10, P11, P12, P16 |
-| LD-P18 | Production launch on lincolndads.com | Launch | P1, P7, P12, P14, P16, P17 |
+The table below is the state written to Linear on 2026-12-14 (read back after the write). The draft keys LD-P1 to LD-P18 used above map to these identifiers, and LD-19 was added on 2026-12-14.
+
+| Issue | Title | Milestone | Blocked by | State |
+| --- | --- | --- | --- | --- |
+| LD-1 | Move lincolndads.com to Cloudflare, enable Workers Paid, and create email provider accounts | Foundations and verification | none | Ready (owner action) |
+| LD-2 | Scaffold the SvelteKit Worker with CI, Neon, Hyperdrive and a preview deployment | Foundations and verification | none | Done |
+| LD-3 | Verify Better Auth email links, sessions, email change and passkeys on the deployed preview | Foundations and verification | LD-2 | Done |
+| LD-4 | Evaluate Resend and SendGrid for policy, quota and duplicate-safe retry, and select one | Foundations and verification | LD-1, LD-2, LD-3 | Backlog |
+| LD-5 | RSVP and response changes | Membership and RSVPs | LD-14, LD-15, LD-17, LD-18 | Backlog |
+| LD-6 | Email outbox, queue consumer and recovery pass | Chapter leadership and meetups | LD-1, LD-4, LD-14, LD-15, LD-17, LD-18 | Backlog |
+| LD-7 | Chapter applications and administrator review queue | Chapter leadership and meetups | LD-6, LD-8, LD-10, LD-14, LD-15 | Backlog |
+| LD-8 | Chapter setup, publication and leader dashboard | Chapter leadership and meetups | LD-14, LD-15, LD-16, LD-17 | Backlog |
+| LD-9 | Meetup editor, publication, invitations, updates and cancellation | Chapter leadership and meetups | LD-5, LD-6, LD-8, LD-14, LD-17, LD-18 | Backlog |
+| LD-10 | Administrator passkey enrollment, verification and owner commands | Administration | LD-3, LD-14, LD-15, LD-17 | Backlog |
+| LD-11 | Administrator chapters, leaders, vacancies, archival and people | Administration | LD-7, LD-8, LD-9, LD-10, LD-14, LD-16, LD-17, LD-18 | Backlog |
+| LD-12 | Account deletion | Administration | LD-3, LD-14, LD-15, LD-18, LD-5, LD-6, LD-7, LD-11 | Backlog |
+| LD-13 | Production launch on lincolndads.com | Launch | LD-1, LD-3, LD-4, LD-5, LD-8, LD-10, LD-14, LD-15, LD-16, LD-17, LD-18, LD-6, LD-7, LD-9, LD-11, LD-12, LD-19 | Backlog |
+| LD-14 | Create the launch schema, permissions module and preview seed | Core identity and data | LD-2, LD-3 | Ready |
+| LD-15 | Sign in, finish sign-in, signed-in navigation, display name and email change | Core identity and data | LD-3, LD-4, LD-14, LD-17 | Backlog |
+| LD-16 | Location search and chapter directory | Public discovery | LD-14, LD-15, LD-17 | Backlog |
+| LD-17 | Public chapter, meetup history and meetup pages | Public discovery | LD-14 | Backlog |
+| LD-18 | Subscribe, confirm and unsubscribe | Membership and RSVPs | LD-3, LD-14, LD-15, LD-17 | Backlog |
+| LD-19 | Privacy page | Public discovery | LD-4, LD-17 | Backlog |
 
 ## Claims and branches
 
