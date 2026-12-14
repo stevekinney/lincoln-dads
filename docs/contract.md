@@ -64,7 +64,7 @@ The remaining planner decisions are implementation choices (database access, tes
 Changed or added by the owner:
 
 - **Passkey window**: 2 hours from the last administrator request and at most 24 hours (see Product).
-- **Privacy page**: `/privacy` is a public page with the copy in design row PRIV-01. A site footer (FOOT-01) links to it on every page that uses `site-header.svelte`. Every meetup email footer links to it as well (MAIL-21). The owner approves the PRIV-01 copy before launch. Until that approval is recorded in `docs/delivery-record.md`, LD-13 cannot pass.
+- **Privacy page**: `/privacy` is a public page with the copy in design row PRIV-01. A site footer (FOOT-01) links to it on every page that uses `site-header.svelte`. Every meetup email footer links to it as well (MAIL-21). The owner approves the PRIV-01 copy before launch. Until that approval is recorded in `docs/delivery-record.md`, LD-13 cannot pass. The page is its own issue, LD-19. It is blocked by LD-4, which supplies the provider's name, and by LD-17, which supplies the header and footer. It starts once the owner's approval is recorded.
 - **Postal address**: every meetup email (invitation, update and cancellation) ends with the line in MAIL-21, which shows the Worker variable `MAILING_ADDRESS`. The owner supplies the address. The production value must be set before LD-13 passes. `.dev.vars.example` holds a non-secret example address for local and CI runs, and the coordinator sets the preview value.
 - **Bounces and complaints**: the selected provider's bounce and complaint webhook unsubscribes the person from every chapter (see Email delivery, Provider events). LD-4 must confirm that the provider sends signed webhooks for hard bounces and complaints.
 - **Founding chapter members**: there is no import. The owner announces the site outside the app, and each person subscribes and confirms their own address.
@@ -218,7 +218,6 @@ In addition to the codes named in each operation:
   - `operational_digests` records each digest that was sent. A digest that fails to send records nothing, and the next pass tries again.
   - Error messages are redacted before they are stored: email addresses, UUIDs, query strings and anything from the first `{` onward are removed (LD-6).
   - `npm run operations:test-event` (LD-6) is an owner command that records one test event, so LD-13 can observe the production digest without causing a real error.
-  - The PRIV-01 page is LD-19, its own issue. It is blocked by LD-4 for the provider's name and by LD-17 for the header and footer, and it starts once the owner's approval of the copy is recorded.
 - **Account deletion** discards pending and sending deliveries for the person and deletes their recipient-level delivery rows. Mailing rows keep only aggregate content.
 
 ### Shared implementation interfaces (readiness review, 2026-11-29)
