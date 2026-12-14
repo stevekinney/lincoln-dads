@@ -65,6 +65,9 @@ Owner decisions are recorded here with the date, and the resulting contract live
 - 2026-12-14: the 16 groomed contracts (LD-4 to LD-19) were written to Linear, pinned to `adbeddb`, and read back with Linear's Markdown normalization. Their blocker relations match the drafts. LD-14 moved to Ready because its blockers LD-2 and LD-3 are Done; every other issue stays in Backlog behind an open blocker. The Neon `preview` branch runs PostgreSQL 18, so LD-14 moves the CI service images from 17 to 18.
 - 2026-12-14: the reviewer for interface captures is Loupe's `loupe:ui-reviewer`, because Peanut Gallery 0.14.0 retired its visual reviewer.
 
+- 2026-12-14: the owner approved the PRIV-01 privacy page copy exactly as written in `design/design-rows.md`, in the planning session ("Yes."). The `{email provider}` name is filled in from LD-4's selection. "Last updated" is December 14, 2026.
+- Owner approval (privacy copy): 2026-12-14T23:05:21Z
+
 ## Environments
 
 Recorded by the scaffold issue (LD-2) on 2026-11-29.
