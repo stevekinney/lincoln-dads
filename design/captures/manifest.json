@@ -1745,7 +1745,7 @@
   "renderer": "canvas runtime dc-runtime.js, headless Chromium 1255",
   "fixture": "the board's built-in example data (fixture, not product data)",
   "pageErrors": 0,
-  "overflowPx": 345,
+  "overflowPx": 0,
   "targetsUnder44": [],
   "contrastViolations": []
  },
@@ -1773,7 +1773,7 @@
   "renderer": "canvas runtime dc-runtime.js, headless Chromium 1255",
   "fixture": "the board's built-in example data (fixture, not product data)",
   "pageErrors": 0,
-  "overflowPx": 345,
+  "overflowPx": 0,
   "targetsUnder44": [],
   "contrastViolations": []
  },
@@ -1801,7 +1801,7 @@
   "renderer": "canvas runtime dc-runtime.js, headless Chromium 1255",
   "fixture": "the board's built-in example data (fixture, not product data)",
   "pageErrors": 0,
-  "overflowPx": 345,
+  "overflowPx": 0,
   "targetsUnder44": [],
   "contrastViolations": []
  },
@@ -1829,7 +1829,7 @@
   "renderer": "canvas runtime dc-runtime.js, headless Chromium 1255",
   "fixture": "the board's built-in example data (fixture, not product data)",
   "pageErrors": 0,
-  "overflowPx": 345,
+  "overflowPx": 0,
   "targetsUnder44": [],
   "contrastViolations": []
  },
@@ -1857,7 +1857,7 @@
   "renderer": "canvas runtime dc-runtime.js, headless Chromium 1255",
   "fixture": "the board's built-in example data (fixture, not product data)",
   "pageErrors": 0,
-  "overflowPx": 345,
+  "overflowPx": 0,
   "targetsUnder44": [],
   "contrastViolations": []
  },
@@ -1885,7 +1885,7 @@
   "renderer": "canvas runtime dc-runtime.js, headless Chromium 1255",
   "fixture": "the board's built-in example data (fixture, not product data)",
   "pageErrors": 0,
-  "overflowPx": 345,
+  "overflowPx": 0,
   "targetsUnder44": [],
   "contrastViolations": []
  },
@@ -1913,7 +1913,7 @@
   "renderer": "canvas runtime dc-runtime.js, headless Chromium 1255",
   "fixture": "the board's built-in example data (fixture, not product data)",
   "pageErrors": 0,
-  "overflowPx": 345,
+  "overflowPx": 0,
   "targetsUnder44": [],
   "contrastViolations": []
  },
@@ -1941,7 +1941,7 @@
   "renderer": "canvas runtime dc-runtime.js, headless Chromium 1255",
   "fixture": "the board's built-in example data (fixture, not product data)",
   "pageErrors": 0,
-  "overflowPx": 345,
+  "overflowPx": 0,
   "targetsUnder44": [],
   "contrastViolations": []
  },
@@ -1969,7 +1969,7 @@
   "renderer": "canvas runtime dc-runtime.js, headless Chromium 1255",
   "fixture": "the board's built-in example data (fixture, not product data)",
   "pageErrors": 0,
-  "overflowPx": 345,
+  "overflowPx": 0,
   "targetsUnder44": [],
   "contrastViolations": []
  },
@@ -1997,7 +1997,7 @@
   "renderer": "canvas runtime dc-runtime.js, headless Chromium 1255",
   "fixture": "the board's built-in example data (fixture, not product data)",
   "pageErrors": 0,
-  "overflowPx": 345,
+  "overflowPx": 0,
   "targetsUnder44": [],
   "contrastViolations": []
  },
@@ -2025,7 +2025,7 @@
   "renderer": "canvas runtime dc-runtime.js, headless Chromium 1255",
   "fixture": "the board's built-in example data (fixture, not product data)",
   "pageErrors": 0,
-  "overflowPx": 345,
+  "overflowPx": 0,
   "targetsUnder44": [],
   "contrastViolations": []
  },
@@ -2053,7 +2053,7 @@
   "renderer": "canvas runtime dc-runtime.js, headless Chromium 1255",
   "fixture": "the board's built-in example data (fixture, not product data)",
   "pageErrors": 0,
-  "overflowPx": 345,
+  "overflowPx": 0,
   "targetsUnder44": [],
   "contrastViolations": []
  },
@@ -2081,7 +2081,7 @@
   "renderer": "canvas runtime dc-runtime.js, headless Chromium 1255",
   "fixture": "the board's built-in example data (fixture, not product data)",
   "pageErrors": 0,
-  "overflowPx": 345,
+  "overflowPx": 0,
   "targetsUnder44": [],
   "contrastViolations": []
  },

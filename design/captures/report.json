@@ -994,7 +994,7 @@
   {
     "label": "Emails--sign-in-link",
     "width": 375,
-    "overflowPx": 345,
+    "overflowPx": 0,
     "errors": [],
     "smallTargets": [],
     "contrast": []
@@ -1010,7 +1010,7 @@
   {
     "label": "Emails--subscription-confirmation",
     "width": 375,
-    "overflowPx": 345,
+    "overflowPx": 0,
     "errors": [],
     "smallTargets": [],
     "contrast": []
@@ -1026,7 +1026,7 @@
   {
     "label": "Emails--email-change",
     "width": 375,
-    "overflowPx": 345,
+    "overflowPx": 0,
     "errors": [],
     "smallTargets": [],
     "contrast": []
@@ -1042,7 +1042,7 @@
   {
     "label": "Emails--invitation",
     "width": 375,
-    "overflowPx": 345,
+    "overflowPx": 0,
     "errors": [],
     "smallTargets": [],
     "contrast": []
@@ -1058,7 +1058,7 @@
   {
     "label": "Emails--update",
     "width": 375,
-    "overflowPx": 345,
+    "overflowPx": 0,
     "errors": [],
     "smallTargets": [],
     "contrast": []
@@ -1074,7 +1074,7 @@
   {
     "label": "Emails--cancellation",
     "width": 375,
-    "overflowPx": 345,
+    "overflowPx": 0,
     "errors": [],
     "smallTargets": [],
     "contrast": []
@@ -1090,7 +1090,7 @@
   {
     "label": "Emails--application-approved",
     "width": 375,
-    "overflowPx": 345,
+    "overflowPx": 0,
     "errors": [],
     "smallTargets": [],
     "contrast": []
@@ -1106,7 +1106,7 @@
   {
     "label": "Emails--application-declined",
     "width": 375,
-    "overflowPx": 345,
+    "overflowPx": 0,
     "errors": [],
     "smallTargets": [],
     "contrast": []
@@ -1122,7 +1122,7 @@
   {
     "label": "Emails--takeover-approved",
     "width": 375,
-    "overflowPx": 345,
+    "overflowPx": 0,
     "errors": [],
     "smallTargets": [],
     "contrast": []
@@ -1138,7 +1138,7 @@
   {
     "label": "Emails--takeover-declined",
     "width": 375,
-    "overflowPx": 345,
+    "overflowPx": 0,
     "errors": [],
     "smallTargets": [],
     "contrast": []
@@ -1154,7 +1154,7 @@
   {
     "label": "Emails--sign-in-link+recipient-subscriber-rsvped",
     "width": 375,
-    "overflowPx": 345,
+    "overflowPx": 0,
     "errors": [],
     "smallTargets": [],
     "contrast": []
@@ -1170,7 +1170,7 @@
   {
     "label": "Emails--sign-in-link+recipient-rsvp-only",
     "width": 375,
-    "overflowPx": 345,
+    "overflowPx": 0,
     "errors": [],
     "smallTargets": [],
     "contrast": []
@@ -1186,7 +1186,7 @@
   {
     "label": "Emails--sign-in-link+withText-False",
     "width": 375,
-    "overflowPx": 345,
+    "overflowPx": 0,
     "errors": [],
     "smallTargets": [],
     "contrast": []

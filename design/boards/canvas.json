@@ -285,7 +285,7 @@
       "x": 9520,
       "y": 0,
       "w": 420,
-      "text": "Added 2026-12-14 for owner approval: Privacy page (PRIV-01) with the site footer (FOOT-01); Google Calendar link on Meetup (MEET-05); postal line in invitation, update and cancellation emails (MAIL-21).",
+      "text": "Version 44, 2026-12-14, for owner approval: the Google Calendar link on Meetup (MEET-05) now shows an external-link icon and tells screen readers it opens in a new tab. The Emails board is fluid up to 720px with tighter padding under 480px, so every email fits a 320px or 375px screen without scrolling sideways. Version 42 (approved): Privacy page (PRIV-01) with site footer (FOOT-01), Google Calendar link (MEET-05), email postal line (MAIL-21).",
       "fill": "orange"
     }
   },
