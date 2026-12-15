@@ -126,7 +126,10 @@ textarea.input{min-height:132px;resize:vertical}
             <p style="font-weight: 600">{{ dateLine }}</p>
             <p class="muted">{{ timeLine }}</p>
             <sc-if value="{{ upcomingOnly }}" hint-placeholder-val="{{ true }}">
-              <a href="Meetup.dc.html" style="font-size: 14px; font-weight: 600; display: inline-block; padding: 8px 0">Add to calendar</a>
+              <div style="display: flex; flex-wrap: wrap; column-gap: 20px">
+                <a href="Meetup.dc.html" style="font-size: 14px; font-weight: 600; display: inline-block; padding: 12px 0">Add to calendar</a>
+                <a href="https://calendar.google.com/calendar/render?action=TEMPLATE" target="_blank" rel="noopener" style="font-size: 14px; font-weight: 600; display: inline-block; padding: 12px 0">Add to Google Calendar</a>
+              </div>
             </sc-if>
           </div>
         </div>

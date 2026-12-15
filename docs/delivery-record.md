@@ -68,6 +68,8 @@ Owner decisions are recorded here with the date, and the resulting contract live
 - 2026-12-14: the owner approved the PRIV-01 privacy page copy exactly as written in `design/design-rows.md`, in the planning session ("Yes."). The `{email provider}` name is filled in from LD-4's selection. "Last updated" is December 14, 2026.
 - Owner approval (privacy copy): 2026-12-14T23:05:21Z
 - 2026-12-14: the owner supplied the postal address for the MAIL-21 footer: `1115 Acoma St, Ste 320B, Denver, CO 80204`. It is set as the `MAILING_ADDRESS` Worker secret on `lincoln-dads-preview` (`wrangler secret list --env preview` shows it). The production secret is set to the same value by LD-13 (AC-36) once the production environment exists.
+- 2026-12-14 (second review): the owner chose to draw the owner-review rows on the canvas rather than keep them as written rows. Canvas version 42 (`1797304802-8d3c`) added the Privacy board (PRIV-01 and the FOOT-01 footer), the Google Calendar link on the Meetup board and the MAIL-21 line on the Emails board; the owner approved it. Version 43 (`1797305168-cde2`) only fixes the Privacy headings to 20px at phone width, as PRIV-01 states. Both are frozen in `design/`, with the Meetup, Emails and Privacy captures re-rendered (axe contrast, 44px targets and overflow unchanged apart from the known 375 email overflow).
+- 2026-12-14 (second review): the owner decided that a hard bounce or spam complaint stops every meetup email to that person, including update and cancellation notices for meetups they RSVPed to. `people.email_suppressed_at` records it (contract, Email delivery, Suppression); LD-14, LD-6, LD-9, LD-15 and LD-18 carry the criteria, which passed the junior-engineer gate after two revisions.
 
 ## Environments
 

@@ -4,7 +4,7 @@ These rows are the binding interface contract for the Lincoln Dads launch. Each 
 
 ## Source
 
-- Canvas: "Lincoln Dads prototype", version 41 (version id `1795969695-a334`), approved by the owner on 2026-11-29. Its 22 boards and the canvas index are frozen byte for byte in `design/boards/`.
+- Canvas: "Lincoln Dads prototype", version 43 (version id `1797305168-cde2`). Version 41 (`1795969695-a334`) was approved by the owner on 2026-11-29. Version 42 (`1797304802-8d3c`), approved by the owner on 2026-12-14, adds the Privacy board (PRIV-01 with the FOOT-01 site footer), the "Add to Google Calendar" link on the Meetup board (MEET-05) and the MAIL-21 postal line on the Emails board. Version 43 only keeps the Privacy headings at 20px at phone width, as PRIV-01 states. Its 23 boards and the canvas index are frozen byte for byte in `design/boards/`.
 - Captures: `design/captures/` holds full-page captures named `<Board>--<state>[+<control>-<value>]-<width>.webp` (lossless WebP), rendered locally with the canvas runtime in headless Chromium 1255. `design/captures/report.json` records page errors, horizontal overflow, interactive elements under 44px and axe color-contrast violations for each capture.
 - Product behavior: `REQUIREMENTS.md`. Decisions and interfaces: `docs/contract.md`. Where a board and the requirements disagree, the requirements win, and the row states the corrected behavior.
 
@@ -15,12 +15,13 @@ These rows are the binding interface contract for the Lincoln Dads launch. Each 
 - `7a50569`: planner copy rows MAIL-20, MANAGE-28, MANAGE-29, EDIT-23, QUEUE-27, QUEUE-28 and PROF-16.
 - `5a38f47`: planner copy row EDIT-24 (meetup editor while the chapter is still a draft), from readiness review round 2.
 - Owner review, 2026-12-14: PASS-05, PASS-06 and PASS-07 copy (and the footer PASS-08 and PASS-09 repeat) follows the new 2-hour and 24-hour passkey window; MEET-05 adds "Add to Google Calendar"; new rows FOOT-01, PRIV-01 and MAIL-21 (see "Owner review rows" at the end). The owner confirmed the planner copy rows and the desktop-canonical rule.
+- Canvas version 43, 2026-12-14: the owner asked for the owner-review rows to be drawn on the canvas and approved them there. The Meetup, Emails and new Privacy captures were re-rendered (48 captures: 42 replaced, 6 new). FOOT-01 is drawn on the Privacy board only; the rows still govern it on every other page.
 
 ## Rules that apply to every row
 
 - Example data on the boards (chapter and people names, venues, dates, counts, the prototype's fixed "now" of Tue, Nov 10, 2026 at 9:00 AM) is fixture data. A row names the field it shows.
 - Desktop pages and phone boards describe one responsive page, not two products (planner decision, 2026-11-29, confirmed by the owner 2026-12-14). The desktop rows are canonical for copy and states. The phone boards (PHOME, PCHAP, PMEET, PSIGN) govern layout and reflow at 375px. Where a phone board's copy is shorter than desktop, the desktop copy ships. States that only a desktop board draws still apply at 375 and are verified with 375 captures.
-- Measured on the frozen captures (`design/captures/report.json`, 393 captures: every state of every board's main control and each secondary control alone, at 1280, 768 and 375 for pages, 375 for phone boards, 720 and 375 for emails). It found 0 page errors and 0 axe color-contrast violations. Two findings bind the implementation:
+- Measured on the frozen captures (`design/captures/report.json`, 399 captures: every state of every board's main control and each secondary control alone, at 1280, 768 and 375 for pages, 375 for phone boards, 720 and 375 for emails). It found 0 page errors and 0 axe color-contrast violations. Two findings bind the implementation:
   - The meetup editor's invitation switch (EDIT rows) is drawn 52×30px. The built control keeps that look but gets a hit area of at least 44×44px.
   - The email board is a fixed 720px preview frame and scrolls sideways at 375 (+345px). Built emails are fluid up to 600px wide and must not scroll sideways at 375.
 - At 375, where a phone board draws the same region as a desktop board (PMEET for Meetup, PCHAP for Chapter, PSIGN for SignIn, PHOME for Main), the phone board's layout values govern: padding, type sizes and stacking. Example: meetup notes are 19px at 1280 and 17px at 375. Copy still comes from the desktop rows.
@@ -29,7 +30,7 @@ These rows are the binding interface contract for the Lincoln Dads launch. Each 
 
 ## Public, member and phone boards
 
-Source: owner-approved canvas "Lincoln Dads prototype", version 41, version id `1795969695-a334`, approved by the owner on 2026-11-29. Boards are in `design/boards/`.
+Source: owner-approved canvas "Lincoln Dads prototype", version 43, version id `1797305168-cde2` (see Source above). Boards are in `design/boards/`.
 
 ### Boards covered
 
@@ -420,7 +421,7 @@ Header states: NAV-01 to NAV-07 cover every header variant on these boards.
 
 ## Leader, administrator and email boards
 
-Canvas: "Lincoln Dads prototype", version 41, version id `1795969695-a334`, approved by the owner on 2026-11-29. Boards live in `design/boards/`.
+Canvas: "Lincoln Dads prototype", version 43, version id `1797305168-cde2` (see Source above). Boards live in `design/boards/`.
 
 | Board | sha256 |
 | --- | --- |
@@ -762,7 +763,7 @@ The readiness review found these states promised by the requirements or contract
 
 ## Owner review rows (2026-12-14)
 
-The owner asked for these on 2026-12-14. PRIV-01's copy is planner copy, and the owner must approve it before launch. LD-13 checks for that approval in `docs/delivery-record.md`. `{email provider}` in PRIV-01 is the provider LD-4 selects, written in when that issue records its selection.
+The owner asked for these on 2026-12-14 and approved them on the canvas as version 42 (Privacy board, Meetup board, Emails board). The owner approved PRIV-01's copy on 2026-12-14. LD-13 checks for that approval in `docs/delivery-record.md`. `{email provider}` in PRIV-01 is the provider LD-4 selects, written in when that issue records its selection.
 
 | ID | Board · region · state | User job | Displayed copy (verbatim) | Observable behavior | Responsive or visual rule | Owning issue | Check |
 | --- | --- | --- | --- | --- | --- | --- | --- |
