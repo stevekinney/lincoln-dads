@@ -63,6 +63,9 @@ textarea.input{min-height:132px;resize:vertical}
 .combo-bordered .input{border:1px solid #AFBACB;border-right:0}
 .combo-bordered .btn{background:#1F4E9C;color:#FFFFFF}
 .wrap{padding:0 16px}.nav-inner{padding-top:8px;padding-bottom:8px}.navlink{padding:0 10px}.row{flex-direction:column;align-items:flex-start;gap:4px;padding:16px}.date{width:auto}.combo .btn{padding:0 14px}
+/* Phone header (NAV-09): brand and account on one row, the main links as an even row beneath */
+.nav-inner{column-gap:0;row-gap:0;padding-top:6px !important;padding-bottom:0 !important;min-height:0}.navlinks,.navlinks sc-if{display:contents}.brand{flex:1 1 auto;min-height:48px}.nav-inner::after{content:"";order:1;flex:0 0 100%;height:0;border-top:1px solid #EBEEF3;margin-top:6px}.navlinks .account{order:1;margin-left:12px}.navlinks .btn.account{min-height:40px;padding:0 14px}.navlinks .navlink:not(.account){order:2;flex:1 1 0;min-width:0;justify-content:center;text-align:center;line-height:1.2;min-height:48px;padding:4px 6px;border-radius:0;border-left:1px solid #EBEEF3;font-size:15px}.navlinks > .navlink:first-child{border-left:0}
+@media (max-width: 360px){.navlinks .navlink:not(.account){font-size:14px;padding:4px 2px}}
 </style>
 </helmet>
 <div style="width: 375px; min-height: 812px; display: flex; flex-direction: column; background: #FFFFFF; overflow: hidden; box-sizing: border-box">
@@ -74,7 +77,7 @@ textarea.input{min-height:132px;resize:vertical}
       <nav class="navlinks" aria-label="Main">
         <a class="navlink" href="PhoneHome.dc.html">Find a chapter</a>
         <a class="navlink" href="StartChapter.dc.html">Start a chapter</a>
-        <a class="btn btn-secondary" href="PhoneSignIn.dc.html">Sign in</a>
+        <a class="btn btn-secondary account" href="PhoneSignIn.dc.html">Sign in</a>
       </nav>
     </div>
   </header>

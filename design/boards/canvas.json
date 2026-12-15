@@ -285,7 +285,7 @@
       "x": 9520,
       "y": 0,
       "w": 420,
-      "text": "Version 45, 2026-12-14, for owner approval: a \"Skip to content\" link (NAV-08) on the Privacy board, hidden until the first Tab, then shown top left; Enter moves focus to the page content. Use the skipLinkFocused control to see it. It applies to every page with the site header, like the footer. Version 44 (approved): new-tab cue on the Google Calendar link; fluid emails. Version 42 (approved): Privacy page, site footer, Google Calendar link, email postal line.",
+      "text": "Version 46, 2026-12-14, for owner approval: the phone header (NAV-09) on every board at 640px and below. Row 1: brand and the account control (Sign in, or the display name); row 2: the page links share the width evenly under a hairline, wrapping onto two lines when three links need it. Desktop headers are unchanged. Earlier, approved: v45 skip link (NAV-08); v44 Google Calendar cue and fluid emails; v42 Privacy page, footer and email postal line.",
       "fill": "orange"
     }
   },
