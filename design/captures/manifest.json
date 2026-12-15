@@ -5608,5 +5608,47 @@
   "overflowPx": 0,
   "targetsUnder44": [],
   "contrastViolations": []
+ },
+ {
+  "file": "Privacy--default+skipLinkFocused-True-1280.webp",
+  "board": "Privacy.dc.html",
+  "state": "default",
+  "secondaryControl": "skipLinkFocused",
+  "secondaryValue": "True",
+  "viewportWidth": 1280,
+  "renderer": "canvas runtime dc-runtime.js, headless Chromium 1255",
+  "fixture": "the board's built-in example data (fixture, not product data)",
+  "pageErrors": 0,
+  "overflowPx": 0,
+  "targetsUnder44": [],
+  "contrastViolations": []
+ },
+ {
+  "file": "Privacy--default+skipLinkFocused-True-768.webp",
+  "board": "Privacy.dc.html",
+  "state": "default",
+  "secondaryControl": "skipLinkFocused",
+  "secondaryValue": "True",
+  "viewportWidth": 768,
+  "renderer": "canvas runtime dc-runtime.js, headless Chromium 1255",
+  "fixture": "the board's built-in example data (fixture, not product data)",
+  "pageErrors": 0,
+  "overflowPx": 0,
+  "targetsUnder44": [],
+  "contrastViolations": []
+ },
+ {
+  "file": "Privacy--default+skipLinkFocused-True-375.webp",
+  "board": "Privacy.dc.html",
+  "state": "default",
+  "secondaryControl": "skipLinkFocused",
+  "secondaryValue": "True",
+  "viewportWidth": 375,
+  "renderer": "canvas runtime dc-runtime.js, headless Chromium 1255",
+  "fixture": "the board's built-in example data (fixture, not product data)",
+  "pageErrors": 0,
+  "overflowPx": 0,
+  "targetsUnder44": [],
+  "contrastViolations": []
  }
 ]

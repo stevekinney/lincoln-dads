@@ -3214,5 +3214,29 @@
     "errors": [],
     "smallTargets": [],
     "contrast": []
+  },
+  {
+    "label": "Privacy--default+skipLinkFocused-True",
+    "width": 1280,
+    "overflowPx": 0,
+    "errors": [],
+    "smallTargets": [],
+    "contrast": []
+  },
+  {
+    "label": "Privacy--default+skipLinkFocused-True",
+    "width": 768,
+    "overflowPx": 0,
+    "errors": [],
+    "smallTargets": [],
+    "contrast": []
+  },
+  {
+    "label": "Privacy--default+skipLinkFocused-True",
+    "width": 375,
+    "overflowPx": 0,
+    "errors": [],
+    "smallTargets": [],
+    "contrast": []
   }
 ]
