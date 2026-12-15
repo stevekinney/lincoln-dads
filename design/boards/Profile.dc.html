@@ -63,6 +63,9 @@ textarea.input{min-height:132px;resize:vertical}
 .combo-bordered .input{border:1px solid #AFBACB;border-right:0}
 .combo-bordered .btn{background:#1F4E9C;color:#FFFFFF}
 @media (max-width: 640px){.wrap{padding-left:16px !important;padding-right:16px !important}h1{font-size:34px !important}h2{font-size:24px !important}.nav-inner{padding-top:8px;padding-bottom:8px}.navlink{padding:0 10px}.row{flex-direction:column;align-items:flex-start;gap:4px}.date{width:auto}.hdate{width:auto !important}.combo .btn{padding:0 14px}}
+/* Phone header (NAV-09) at 640px and below */
+@media (max-width: 640px){.nav-inner{column-gap:0;row-gap:0;padding-top:6px !important;padding-bottom:0 !important;min-height:0}.navlinks,.navlinks sc-if{display:contents}.brand{flex:1 1 auto;min-height:48px}.nav-inner::after{content:"";order:1;flex:0 0 100%;height:0;border-top:1px solid #EBEEF3;margin-top:6px}.navlinks .account{order:1;margin-left:12px}.navlinks .btn.account{min-height:40px;padding:0 14px}.navlinks .navlink:not(.account){order:2;flex:1 1 0;min-width:0;justify-content:center;text-align:center;line-height:1.2;min-height:48px;padding:4px 6px;border-radius:0;border-left:1px solid #EBEEF3;font-size:15px}.navlinks > .navlink:first-child{border-left:0}}
+@media (max-width: 360px){.navlinks .navlink:not(.account){font-size:14px;padding:4px 2px}}
 </style>
 </helmet>
 <div style="min-height: 100vh; display: flex; flex-direction: column">
@@ -79,7 +82,7 @@ textarea.input{min-height:132px;resize:vertical}
         <sc-if value="{{ isAdmin }}" hint-placeholder-val="{{ true }}">
           <a class="navlink" href="AdminPasskey.dc.html">Administration</a>
         </sc-if>
-        <a class="navlink" href="Profile.dc.html" aria-current="page" style="background: #F0F4FA">{{ name }}</a>
+        <a class="navlink account" href="Profile.dc.html" aria-current="page" style="background: #F0F4FA">{{ name }}</a>
       </nav>
     </div>
   </header>
