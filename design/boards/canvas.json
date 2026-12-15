@@ -202,6 +202,15 @@
       "h": 900,
       "title": "Emails",
       "is_interactive": true
+    },
+    "Privacy.dc.html": {
+      "x": 8160,
+      "y": 0,
+      "w": 1280,
+      "h": 1500,
+      "title": "Privacy page and site footer",
+      "expand": "fill",
+      "is_interactive": true
     }
   },
   "order": [
@@ -226,7 +235,8 @@
     "PhoneSignIn.dc.html",
     "LeaderHistory.dc.html",
     "AdminChapterDetail.dc.html",
-    "Emails.dc.html"
+    "Emails.dc.html",
+    "Privacy.dc.html"
   ],
   "notes": {
     "rowPublic": {
@@ -234,7 +244,7 @@
       "y": -300,
       "text": "Public",
       "kind": "title1",
-      "maxW": 8080
+      "maxW": 9440
     },
     "rowMember": {
       "x": 0,
@@ -270,6 +280,13 @@
       "text": "Email",
       "kind": "title1",
       "maxW": 720
+    },
+    "ownerReview": {
+      "x": 9520,
+      "y": 0,
+      "w": 420,
+      "text": "Added 2026-12-14 for owner approval: Privacy page (PRIV-01) with the site footer (FOOT-01); Google Calendar link on Meetup (MEET-05); postal line in invitation, update and cancellation emails (MAIL-21).",
+      "fill": "orange"
     }
   },
   "designSystems": []

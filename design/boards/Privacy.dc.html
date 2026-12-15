@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lincoln Dads: privacy</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF;color:#141B2D;font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.5}
+a{color:#1F4E9C}a:hover{color:#133266}
+h1,h2,h3{font-family:'Bricolage Grotesque',Inter,sans-serif;letter-spacing:-0.01em;margin:0;line-height:1.15}
+p{margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px;box-sizing:border-box}
+.nav{background:#FFFFFF;border-bottom:1px solid #E2E7EF}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;min-height:72px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#141B2D;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:20px}
+.brand:hover{color:#141B2D}
+.navlinks{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.navlink{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:8px;text-decoration:none;color:#141B2D;font-weight:500}
+.navlink:hover{background:#F0F4FA;color:#141B2D}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;font:600 15px Inter,sans-serif;text-decoration:none;cursor:pointer;border:1px solid transparent;box-sizing:border-box}
+.btn-primary{background:#1F4E9C;color:#FFFFFF}.btn-primary:hover{background:#173D7A;color:#FFFFFF}
+.btn-primary:disabled{background:#9FB1CF;cursor:not-allowed}
+.btn-secondary{background:#FFFFFF;color:#141B2D;border-color:#C9D2DF}.btn-secondary:hover{background:#F0F4FA;color:#141B2D}
+.btn-secondary:disabled{color:#8A93A3;background:#F5F7FB;cursor:not-allowed}
+.btn-danger{background:#A33A2A;color:#FFFFFF}.btn-danger:hover{background:#86301F;color:#FFFFFF}
+.btn-danger:disabled{background:#D9A79F;cursor:not-allowed}
+.btn-ghost-danger{background:#FFFFFF;color:#A33A2A;border-color:#E3B9B1}.btn-ghost-danger:hover{background:#FBEFEC;color:#86301F}
+.card{background:#FFFFFF;border:1px solid #E2E7EF;border-radius:16px;box-sizing:border-box}
+.label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.hint{font-size:13px;color:#566174;margin-top:6px}
+.input{box-sizing:border-box;width:100%;min-height:48px;padding:10px 14px;border:1px solid #AFBACB;border-radius:10px;font:16px Inter,sans-serif;color:#141B2D;background:#FFFFFF}
+.input:focus{outline:3px solid #9DB9E6;border-color:#1F4E9C}
+.input-error{border-color:#A33A2A;border-width:2px}
+textarea.input{min-height:132px;resize:vertical}
+.fielderr{margin-top:6px;font-size:14px;font-weight:600;color:#A33A2A}
+.formerr{margin-top:10px;padding:10px 14px;border-radius:10px;background:#FDF0D5;color:#7A2A1E;font-size:14px;font-weight:600}
+.linkbtn{background:none;border:0;padding:0;font:inherit;color:#1F4E9C;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px}
+.linkbtn-light{color:#FFFFFF}.linkbtn-light:hover{color:#F2B544}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.muted{color:#566174}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:600}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#566174}
+.date{flex:none;width:64px;font-size:15px;font-weight:600;color:#3F4A5A;font-variant-numeric:tabular-nums}
+.row{display:flex;gap:18px;align-items:center;padding:18px 20px;text-decoration:none;color:#141B2D;border-top:1px solid #EBEEF3}
+.row:first-child{border-top:0}
+.row:hover{background:#F7F9FC;color:#141B2D}
+.fact{display:flex;gap:14px;align-items:flex-start}
+.fact svg{flex:none;margin-top:2px}
+.seg{display:flex;gap:4px;padding:4px;border-radius:12px;background:#E4EAE6;flex-wrap:wrap}
+.seg button{flex:1 1 200px;min-height:44px;border:0;border-radius:9px;background:transparent;font:600 15px Inter,sans-serif;color:#3F4A5A;cursor:pointer}
+.tab{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #C9D2DF;background:#FFFFFF;font:600 14px Inter,sans-serif;color:#141B2D;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.pg{min-width:44px;min-height:44px;border-radius:10px;border:1px solid #C9D2DF;background:#FFFFFF;font:600 15px Inter,sans-serif;color:#141B2D;cursor:pointer}
+.section{padding:28px;display:flex;flex-direction:column;gap:18px}
+.line{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:16px 0;border-top:1px solid #EBEEF3}
+.combo{display:flex;max-width:640px}
+.combo .input{flex:1 1 auto;min-width:0;width:auto;min-height:56px;font-size:17px;padding:0 18px;border:0;border-radius:12px 0 0 12px}
+.combo .btn{min-height:56px;padding:0 22px;border-radius:0 12px 12px 0;flex:none}
+.combo-bordered .input{border:1px solid #AFBACB;border-right:0}
+.combo-bordered .btn{background:#1F4E9C;color:#FFFFFF}
+.foot{border-top:1px solid #E2E7EF;font-size:14px}
+.foot-inner{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;padding-top:12px;padding-bottom:12px}
+.foot a{display:inline-flex;align-items:center;min-height:44px}
+.prose h2{font-size:20px !important;margin-top:8px}
+@media (max-width: 640px){.foot-inner{flex-direction:column;align-items:flex-start;gap:0}.wrap{padding-left:16px !important;padding-right:16px !important}h1{font-size:34px !important}h2{font-size:24px !important}.nav-inner{padding-top:8px;padding-bottom:8px}.navlink{padding:0 10px}.row{flex-direction:column;align-items:flex-start;gap:4px}.date{width:auto}.hdate{width:auto !important}.combo .btn{padding:0 14px}}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-direction: column">
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="Main.dc.html">Lincoln Dads</a>
+      <nav class="navlinks" aria-label="Main">
+        <a class="navlink" href="Main.dc.html">Find a chapter</a>
+        <a class="navlink" href="StartChapter.dc.html">Start a chapter</a>
+        <sc-if value="{{ signedIn }}" hint-placeholder-val="{{ false }}">
+          <a class="navlink" href="Profile.dc.html">Alex M.</a>
+        </sc-if>
+        <sc-if value="{{ signedOut }}" hint-placeholder-val="{{ true }}">
+          <a class="btn btn-secondary" href="SignIn.dc.html">Sign in</a>
+        </sc-if>
+      </nav>
+    </div>
+  </header>
+
+  <main style="flex: 1">
+    <article class="wrap prose" style="max-width: 744px; padding-top: 48px; padding-bottom: 72px; display: flex; flex-direction: column; gap: 24px; font-size: 17px; line-height: 1.65">
+      <h1 style="font-size: 48px; font-weight: 800">Privacy</h1>
+      <p style="font-size: 19px">Lincoln Dads keeps as little about you as it can. Here’s what we store, why, and how to remove it.</p>
+      <section style="display: flex; flex-direction: column; gap: 8px">
+        <h2>What we store</h2>
+        <p>Your email address and, if you add one, your display name. The chapters you subscribe to, your RSVPs, and any chapter application you send. A record of which meetup emails we sent you.</p>
+      </section>
+      <section style="display: flex; flex-direction: column; gap: 8px">
+        <h2>Who sees it</h2>
+        <p>Chapter leaders see the display names and RSVP answers for their own chapter’s meetups, and how many people subscribe. Only site administrators see email addresses. Public pages show how many people are going, never who.</p>
+      </section>
+      <section style="display: flex; flex-direction: column; gap: 8px">
+        <h2>What we don’t do</h2>
+        <p>We don’t sell or share your information, show ads, or use tracking cookies. Location searches aren’t saved. One cookie keeps you signed in.</p>
+      </section>
+      <section style="display: flex; flex-direction: column; gap: 8px">
+        <h2>Who handles it for us</h2>
+        <p>The site runs on Cloudflare, the database on Neon, and email goes through {{ provider }}.</p>
+      </section>
+      <section style="display: flex; flex-direction: column; gap: 8px">
+        <h2>Deleting your account</h2>
+        <p>You can delete your account from <a href="Profile.dc.html">your profile</a> at any time. That removes your sign-in, subscriptions, RSVPs, applications and email history. Public meetup pages stay up without your name.</p>
+      </section>
+      <section style="display: flex; flex-direction: column; gap: 8px">
+        <h2>Questions</h2>
+        <p>Email <a href="mailto:hello@lincolndads.com">hello@lincolndads.com</a>.</p>
+      </section>
+      <p class="muted" style="font-size: 14px">Last updated December 14, 2026</p>
+    </article>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <span style="font-weight: 600">Lincoln Dads</span>
+      <a href="Privacy.dc.html">Privacy</a>
+      <a href="mailto:hello@lincolndads.com">hello@lincolndads.com</a>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"signedIn":{"editor":"boolean","default":false},"$preview":{"width":1280,"height":1500}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var signedIn = this.props.signedIn ?? false;
+    return { signedIn: signedIn, signedOut: !signedIn, provider: '{email provider}' };
+  }
+}
+</script>
+</body>
+</html>

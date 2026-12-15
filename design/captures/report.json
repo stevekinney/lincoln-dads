@@ -3166,5 +3166,53 @@
     "errors": [],
     "smallTargets": [],
     "contrast": []
+  },
+  {
+    "label": "Privacy--default",
+    "width": 1280,
+    "overflowPx": 0,
+    "errors": [],
+    "smallTargets": [],
+    "contrast": []
+  },
+  {
+    "label": "Privacy--default",
+    "width": 768,
+    "overflowPx": 0,
+    "errors": [],
+    "smallTargets": [],
+    "contrast": []
+  },
+  {
+    "label": "Privacy--default",
+    "width": 375,
+    "overflowPx": 0,
+    "errors": [],
+    "smallTargets": [],
+    "contrast": []
+  },
+  {
+    "label": "Privacy--default+signedIn-True",
+    "width": 1280,
+    "overflowPx": 0,
+    "errors": [],
+    "smallTargets": [],
+    "contrast": []
+  },
+  {
+    "label": "Privacy--default+signedIn-True",
+    "width": 768,
+    "overflowPx": 0,
+    "errors": [],
+    "smallTargets": [],
+    "contrast": []
+  },
+  {
+    "label": "Privacy--default+signedIn-True",
+    "width": 375,
+    "overflowPx": 0,
+    "errors": [],
+    "smallTargets": [],
+    "contrast": []
   }
 ]
